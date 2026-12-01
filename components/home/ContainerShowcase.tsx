@@ -154,7 +154,7 @@ export default function ContainerShowcase({ locale = 'tr' }: { locale?: Locale }
         </motion.div>
 
         <div className="text-center">
-          <Link href={`/${locale}/konteynerler`}>
+          <Link href={locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`}>
             <Button variant="primary" size="lg" className="!bg-[#0069b4] !bg-none hover:!bg-[#005490] px-12 py-4 text-lg rounded-full transition-all hover:shadow-2xl hover:shadow-blue-500/40">
               {locale === 'tr' ? 'Tüm Konteynerleri İncele' : 'Explore All Containers'}
             </Button>
