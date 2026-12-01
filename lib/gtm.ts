@@ -12,9 +12,11 @@
 //   generate_lead  → form_submit üzerinden zaten gidiyor; doğrudan göndermek çift sayar
 //   add_to_cart / cta_click / form_abandoned / scroll_depth → aynı adlı GA4 etiketleri
 //   phone_click    → GA4 - Phone Click + Google Ads telefon dönüşümü
+//   form_started   → GA4 - Form Started
 const GTM_HANDLED_EVENTS = new Set([
   'whatsapp_click',
   'phone_click',
+  'form_started',
   'form_submit',
   'generate_lead',
   'add_to_cart',
