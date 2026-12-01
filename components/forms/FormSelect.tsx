@@ -1,6 +1,6 @@
 'use client';
 
-import { SelectHTMLAttributes, forwardRef } from 'react';
+import { SelectHTMLAttributes, forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 interface FormSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
@@ -10,15 +10,19 @@ interface FormSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
-  ({ className, label, error, options, ...props }, ref) => {
+  ({ className, label, error, options, id, ...props }, ref) => {
+    const generatedId = useId();
+    const selectId = id ?? generatedId;
+
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-dark-800 mb-2">
+          <label htmlFor={selectId} className="block text-sm font-medium text-dark-800 mb-2">
             {label}
           </label>
         )}
         <select
+          id={selectId}
           ref={ref}
           className={cn(
             'w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all bg-white',

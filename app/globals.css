@@ -133,11 +133,23 @@
   will-change: transform;
 }
 
+@keyframes flag-wave {
+  0%, 100% { transform: skewY(0deg) rotate(0deg); }
+  25% { transform: skewY(1deg) rotate(0.5deg); }
+  75% { transform: skewY(-1deg) rotate(-0.5deg); }
+}
+@media (min-width: 768px) {
+  .md\:animate-flag-wave {
+    animation: flag-wave 6s ease-in-out infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cta-sweep,
   .animate-nudge-x,
   .animate-nudge-y,
-  .animate-bob {
+  .animate-bob,
+  .md\:animate-flag-wave {
     animation: none;
   }
 }

@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/admin', '/studyo'],
+        disallow: ['/api/', '/admin', '/studyo'],
       },
     ],
     sitemap: 'https://pekcon.com/sitemap.xml',

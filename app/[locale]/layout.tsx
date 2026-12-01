@@ -1,20 +1,11 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import ChatWidget from '@/components/widgets/ChatWidget';
 import WhatsAppButton from '@/components/widgets/WhatsAppButton';
 import StickyQuoteBar from '@/components/home/StickyQuoteBar';
+import DeferredWidgets from '@/components/layout/DeferredWidgets';
 import { Inter, Satisfy } from 'next/font/google';
-import GoogleTagManager from '@/components/analytics/GoogleTagManager';
-import AnalyticsEvents from '@/components/analytics/AnalyticsEvents';
-// Microsoft Clarity GTM üzerinden ("Microsoft Clarity - Official" etiketi) yükleniyor;
-// ayrıca bileşenle yüklemek Clarity'yi iki kez çalıştırıyordu.
-import MetaPixel from '@/components/analytics/MetaPixel';
-import { Suspense } from 'react';
-import type { Viewport } from 'next';
-
-import ExitIntentPopup from '@/components/widgets/ExitIntentPopup';
-import { TrackingProvider } from '@/components/TrackingProvider';
+import type { Locale } from '@/lib/i18n';
 
 export const viewport: Viewport = {
   themeColor: '#0069b4',
@@ -31,6 +22,7 @@ const satisfy = Satisfy({
   subsets: ['latin'],
   variable: '--font-satisfy',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -72,7 +64,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Generate static params for locales
 export async function generateStaticParams() {
   return [{ locale: 'tr' }, { locale: 'en' }];
 }
@@ -89,25 +80,16 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${satisfy.variable}`}>
       <head>
-        {/* Preload hero image handled by next/image priority internally — preconnect to domains instead */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://connect.facebook.net" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
       </head>
       <body className="font-sans antialiased">
-        <Suspense fallback={null}>
-          <GoogleTagManager gtmId="GTM-536W5D89" />
-          <MetaPixel />
-          <AnalyticsEvents />
-          <TrackingProvider />
-        </Suspense>
         <Header locale={locale} />
         <main>{children}</main>
         <Footer locale={locale} />
-        <ExitIntentPopup locale={locale as 'tr' | 'en'} />
-        <ChatWidget />
         <StickyQuoteBar locale={locale} />
         <WhatsAppButton />
+        <DeferredWidgets locale={locale as Locale} />
       </body>
     </html>
   );

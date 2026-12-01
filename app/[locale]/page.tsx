@@ -98,7 +98,7 @@ export default async function HomePage({
     name: 'PEKCON Container & Logistics',
     alternateName: 'PEKCON',
     url: 'https://pekcon.com',
-    logo: 'https://pekcon.com/logo.png',
+    logo: 'https://pekcon.com/SVGpekcon_x.svg',
     image: 'https://pekcon.com/x2.webp',
     telephone: '+902122979758',
     email: 'info@pekcon.com',

@@ -9,7 +9,6 @@ import FormSelect from './FormSelect';
 import FormTextarea from './FormTextarea';
 import Button from '../ui/Button';
 import { getTranslations, type Locale } from '@/lib/i18n';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
 import type { ContainerType } from '@/components/home/KonteynerScene';
 import {
@@ -349,13 +348,9 @@ export default function QuoteForm({
 
   if (submitStatus === 'success') {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="p-8 bg-green-50 border border-green-200 rounded-xl text-center"
-      >
+      <div className="p-8 bg-green-50 border border-green-200 rounded-xl text-center animate-scale-in">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Check className="w-8 h-8 text-green-600" />
+          <Check className="w-8 h-8 text-green-600" aria-hidden="true" />
         </div>
         <h3 className="text-2xl font-display font-bold text-green-800 mb-2">
           {f.success}
@@ -363,7 +358,7 @@ export default function QuoteForm({
         <p className="text-green-700">
           {t.quotePage.subtitle}
         </p>
-      </motion.div>
+      </div>
     );
   }
 
@@ -490,64 +485,56 @@ export default function QuoteForm({
             />
           </button>
 
-          <AnimatePresence initial={false}>
-            {showDetails && (
-              <motion.div
-                key="details"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="space-y-4 pt-4">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <FormInput
-                      type="email"
-                      autoComplete="email"
-                      label={`${f.email} (${f.optional})`}
-                      {...register('email')}
-                      error={errors.email?.message}
-                    />
-                    <FormInput
-                      type="text"
-                      autoComplete="organization"
-                      label={`${f.company} (${f.optional})`}
-                      {...register('companyName')}
-                      error={errors.companyName?.message}
-                    />
-                  </div>
-
-                  <FormSelect
-                    label={`${f.region} (${f.optional})`}
-                    {...register('region')}
-                    error={errors.region?.message}
-                    options={[
-                      { value: '', label: f.select },
-                      { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
-                      { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
-                      { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
-                      { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
-                      { value: 'mersin', label: 'Mersin' },
-                      { value: 'gemlik', label: 'Bursa (Gemlik)' },
-                      { value: 'iskenderun', label: 'İskenderun' },
-                      { value: 'samsun', label: 'Samsun' },
-                      { value: 'antalya', label: 'Antalya' },
-                      { value: 'hamburg', label: 'Hamburg (Almanya)' },
-                      { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
-                      { value: 'diger', label: 'Diğer / Belirtilmemiş' },
-                    ]}
+          {showDetails && (
+            <div className="overflow-hidden animate-fade-in">
+              <div className="space-y-4 pt-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <FormInput
+                    type="email"
+                    autoComplete="email"
+                    label={`${f.email} (${f.optional})`}
+                    {...register('email')}
+                    error={errors.email?.message}
                   />
-
-                  <FormTextarea
-                    label={`${f.notes} (${f.optional})`}
-                    placeholder={f.notesPlaceholder}
-                    {...register('notes')}
-                    error={errors.notes?.message}
+                  <FormInput
+                    type="text"
+                    autoComplete="organization"
+                    label={`${f.company} (${f.optional})`}
+                    {...register('companyName')}
+                    error={errors.companyName?.message}
                   />
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+
+                <FormSelect
+                  label={`${f.region} (${f.optional})`}
+                  {...register('region')}
+                  error={errors.region?.message}
+                  options={[
+                    { value: '', label: f.select },
+                    { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
+                    { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
+                    { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
+                    { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
+                    { value: 'mersin', label: 'Mersin' },
+                    { value: 'gemlik', label: 'Bursa (Gemlik)' },
+                    { value: 'iskenderun', label: 'İskenderun' },
+                    { value: 'samsun', label: 'Samsun' },
+                    { value: 'antalya', label: 'Antalya' },
+                    { value: 'hamburg', label: 'Hamburg (Almanya)' },
+                    { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
+                    { value: 'diger', label: 'Diğer / Belirtilmemiş' },
+                  ]}
+                />
+
+                <FormTextarea
+                  label={`${f.notes} (${f.optional})`}
+                  placeholder={f.notesPlaceholder}
+                  {...register('notes')}
+                  error={errors.notes?.message}
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         <Button
@@ -560,13 +547,9 @@ export default function QuoteForm({
         </Button>
 
         {submitStatus === 'error' && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm text-center"
-          >
+          <div className="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm text-center animate-fade-in">
             {f.error}
-          </motion.div>
+          </div>
         )}
       </form>
     </div>

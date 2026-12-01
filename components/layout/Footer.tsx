@@ -17,44 +17,46 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-dark-700 hover:text-primary-500 transition-colors"
+                className="text-dark-700 hover:text-primary-600 transition-colors p-1"
+                aria-label="Instagram"
                 title="Instagram"
               >
-                <Instagram size={22} />
+                <Instagram size={22} aria-hidden="true" />
               </a>
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-dark-700 hover:text-primary-500 transition-colors"
+                className="text-dark-700 hover:text-primary-600 transition-colors p-1"
+                aria-label="LinkedIn"
                 title="LinkedIn"
               >
-                <Linkedin size={22} />
+                <Linkedin size={22} aria-hidden="true" />
               </a>
             </div>
           </div>
 
           {/* Hizmetler */}
           <div className="text-center md:text-left">
-            <h4 className="text-lg font-display font-bold mb-4">{t.footer.services}</h4>
+            <p className="text-lg font-display font-bold mb-4 text-dark-900">{t.footer.services}</p>
             <ul className="space-y-2">
               <li>
-                <Link href={locale === 'en' ? '/en/services' : `/${locale}/hizmetlerimiz`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/services' : `/${locale}/hizmetlerimiz`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {t.footer.seaTransport}
                 </Link>
               </li>
               <li>
-                <Link href={locale === 'en' ? '/en/services' : `/${locale}/hizmetlerimiz`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/services' : `/${locale}/hizmetlerimiz`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {t.footer.landTransport}
                 </Link>
               </li>
               <li>
-                <Link href={locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {t.footer.containerSales}
                 </Link>
               </li>
               <li>
-                <Link href={locale === 'en' ? '/en/cost-calculator' : `/${locale}/maliyet-hesaplayici`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/cost-calculator' : `/${locale}/maliyet-hesaplayici`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {locale === 'en' ? 'Cost Calculator' : 'Maliyet Hesaplayıcı'}
                 </Link>
               </li>
@@ -63,20 +65,20 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
 
           {/* Kurumsal */}
           <div className="text-center md:text-left">
-            <h4 className="text-lg font-display font-bold mb-4">{t.footer.corporate}</h4>
+            <p className="text-lg font-display font-bold mb-4 text-dark-900">{t.footer.corporate}</p>
             <ul className="space-y-2">
               <li>
-                <Link href={locale === 'en' ? '/en/about' : `/${locale}/hakkimizda`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/about' : `/${locale}/hakkimizda`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {t.footer.about}
                 </Link>
               </li>
               <li>
-                <Link href={locale === 'en' ? '/en/contact' : `/${locale}/iletisim`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/contact' : `/${locale}/iletisim`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {t.footer.contactPage}
                 </Link>
               </li>
               <li>
-                <Link href={locale === 'en' ? '/en/quote' : `/${locale}/teklif-al`} className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Link href={locale === 'en' ? '/en/quote' : `/${locale}/teklif-al`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {t.footer.getQuote}
                 </Link>
               </li>
@@ -85,17 +87,17 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
 
           {/* İletişim */}
           <div className="text-center md:text-left">
-            <h4 className="text-lg font-display font-bold mb-4">{t.footer.contact}</h4>
+            <p className="text-lg font-display font-bold mb-4 text-dark-900">{t.footer.contact}</p>
             <ul className="space-y-3">
               <li className="flex items-center justify-center md:justify-start space-x-3">
-                <Phone size={20} className="text-primary-500 flex-shrink-0" />
-                <a href="tel:+902122979758" className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Phone size={20} className="text-primary-600 flex-shrink-0" aria-hidden="true" />
+                <a href="tel:+902122979758" className="text-dark-700 hover:text-primary-600 transition-colors">
                   +90 (212) 297 97 58
                 </a>
               </li>
               <li className="flex items-center justify-center md:justify-start space-x-3">
-                <Mail size={20} className="text-primary-500 flex-shrink-0" />
-                <a href="mailto:info@pekcon.com" className="text-dark-700 hover:text-primary-500 transition-colors">
+                <Mail size={20} className="text-primary-600 flex-shrink-0" aria-hidden="true" />
+                <a href="mailto:info@pekcon.com" className="text-dark-700 hover:text-primary-600 transition-colors">
                   info@pekcon.com
                 </a>
               </li>
@@ -104,8 +106,8 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
                   href={locale === 'en' ? '/en/contact' : `/${locale}/iletisim`}
                   className="flex items-start justify-center md:justify-start space-x-3 group cursor-pointer"
                 >
-                  <MapPin size={20} className="text-primary-500 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="text-dark-700 group-hover:text-primary-500 transition-colors text-center md:text-left">
+                  <MapPin size={20} className="text-primary-600 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true" />
+                  <span className="text-dark-700 group-hover:text-primary-600 transition-colors text-center md:text-left">
                     Dap vadi, Merkez mh. Seçkin sokak<br />
                     no2-4a iç kapı:172, Z Ofis<br />
                     34406 Kağıthane/İstanbul
