@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getKeywordConfig } from '@/lib/keyword-config';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
@@ -41,6 +42,17 @@ export function middleware(request: NextRequest) {
       url.pathname = '/tr/satilik-konteyner';
       return NextResponse.redirect(url, 302);
     }
+  }
+
+  // Google Ads dinamik keyword: /tr?keyword=x → önceden oluşturulmuş
+  // /tr/k/x sayfası (rewrite; adres çubuğundaki URL ve sorgu dizesi değişmez).
+  // Ana sayfa böylece statik kalır, her reklam tıklaması sunucuda render edilmez.
+  const homeMatch = pathname.match(/^\/(tr|en)\/?$/);
+  const keyword = request.nextUrl.searchParams.get('keyword');
+  if (homeMatch && keyword && getKeywordConfig(homeMatch[1], keyword)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${homeMatch[1]}/k/${keyword}`;
+    return NextResponse.rewrite(url);
   }
 
   // Check if pathname already has a locale
