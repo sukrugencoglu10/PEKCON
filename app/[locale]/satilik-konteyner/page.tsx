@@ -9,8 +9,8 @@ import CTASection from '@/components/home/CTASection';
 import ContainerTypeCards, { type ContainerTypeCard } from '@/components/containers/ContainerTypeCards';
 import { getAllContainerImagesGrouped, type ContainerImageTypeKey } from '@/lib/container-images-db';
 
-// ISR: 5 dakika önbellek + admin görsel değişikliğinde anında revalidatePath
-export const revalidate = 300;
+// ISR: günde bir yenilenir; admin görsel değişikliğinde revalidatePath ile anında güncellenir
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
