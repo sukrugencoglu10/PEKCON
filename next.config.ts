@@ -57,6 +57,18 @@ const nextConfig: NextConfig = {
       { source: '/en/maliyet-hesaplayici', destination: '/en/cost-calculator', permanent: true },
       { source: '/en/satilik-konteyner', destination: '/en/containers-for-sale', permanent: true },
       { source: '/en.html', destination: '/en', permanent: true },
+
+      // Search Console (Ara 2026): ana sayfa kalıcı olarak /tr'ye gider
+      // (middleware'in varsayılan 307'si yerine 308 → sinyaller /tr'de birleşir)
+      { source: '/', destination: '/tr', permanent: true },
+
+      // Eski statik site URL'leri — 404 yerine en yakın güncel sayfaya
+      { source: '/index.html',         destination: '/tr',              permanent: true },
+      { source: '/tr/index.html',      destination: '/tr',              permanent: true },
+      { source: '/en/index.html',      destination: '/en',              permanent: true },
+      { source: '/tr/konteynerlar',    destination: '/tr/konteynerler', permanent: true },
+      { source: '/tr/konteynerlar/:path*', destination: '/tr/konteynerler', permanent: true },
+      { source: '/tr/services/:path+', destination: '/tr/hizmetlerimiz', permanent: true },
     ];
   },
   async rewrites() {
