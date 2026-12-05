@@ -1,10 +1,10 @@
 'use client';
 
-import { SelectHTMLAttributes, forwardRef, useId } from 'react';
+import { ReactNode, SelectHTMLAttributes, forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 interface FormSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  label?: string;
+  label?: ReactNode;
   error?: string;
   options: { value: string; label: string }[];
 }
