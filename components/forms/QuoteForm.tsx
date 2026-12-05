@@ -481,16 +481,40 @@ export default function QuoteForm({
           </div>
         </div>
 
-        <FormInput
-          type="number"
-          inputMode="numeric"
-          className="h-12 py-0"
-          label={`${f.quantity} *`}
-          {...register('quantity', { valueAsNumber: true })}
-          error={errors.quantity?.message}
-          min={1}
-          max={1000}
-        />
+        <div className="grid grid-cols-2 gap-4">
+          <FormInput
+            type="number"
+            inputMode="numeric"
+            className="h-12 py-0"
+            label={`${f.quantity} *`}
+            {...register('quantity', { valueAsNumber: true })}
+            error={errors.quantity?.message}
+            min={1}
+            max={1000}
+          />
+
+          <FormSelect
+            label={f.region}
+            className="h-12 py-0"
+            {...register('region')}
+            error={errors.region?.message}
+            options={[
+              { value: '', label: f.select },
+              { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
+              { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
+              { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
+              { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
+              { value: 'mersin', label: 'Mersin' },
+              { value: 'gemlik', label: 'Bursa (Gemlik)' },
+              { value: 'iskenderun', label: 'İskenderun' },
+              { value: 'samsun', label: 'Samsun' },
+              { value: 'antalya', label: 'Antalya' },
+              { value: 'hamburg', label: 'Hamburg (Almanya)' },
+              { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
+              { value: 'diger', label: 'Diğer / Belirtilmemiş' },
+            ]}
+          />
+        </div>
 
         {/* İsteğe bağlı ek bilgiler */}
         <div className="border-t border-gray-100 pt-4">
@@ -526,27 +550,6 @@ export default function QuoteForm({
                     error={errors.companyName?.message}
                   />
                 </div>
-
-                <FormSelect
-                  label={`${f.region} (${f.optional})`}
-                  {...register('region')}
-                  error={errors.region?.message}
-                  options={[
-                    { value: '', label: f.select },
-                    { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
-                    { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
-                    { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
-                    { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
-                    { value: 'mersin', label: 'Mersin' },
-                    { value: 'gemlik', label: 'Bursa (Gemlik)' },
-                    { value: 'iskenderun', label: 'İskenderun' },
-                    { value: 'samsun', label: 'Samsun' },
-                    { value: 'antalya', label: 'Antalya' },
-                    { value: 'hamburg', label: 'Hamburg (Almanya)' },
-                    { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
-                    { value: 'diger', label: 'Diğer / Belirtilmemiş' },
-                  ]}
-                />
 
                 <FormTextarea
                   label={`${f.notes} (${f.optional})`}
