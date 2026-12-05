@@ -426,33 +426,58 @@ export default function QuoteForm({
           />
         </div>
 
-        {/* 7 konteyner tipi — tek tıkla kutucuk seçimi */}
+        {/* 7 konteyner tipi — 2 satır: üstte 4 standart, altta 3 özel tip */}
         <div>
           <p className="block text-sm font-medium text-dark-800 mb-2">
             {f.type}
           </p>
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-            {CONTAINER_TYPE_CHIPS.map((chip) => {
-              const active =
-                containerCategory === chip.category && containerTypeValue === chip.type;
-              return (
-                <button
-                  key={chip.id}
-                  type="button"
-                  onClick={() => {
-                    setValue('containerCategory', chip.category, { shouldDirty: true });
-                    setValue('containerType', chip.type, { shouldDirty: true });
-                  }}
-                  className={`rounded-lg border px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
-                      : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
-                  }`}
-                >
-                  {locale === 'en' ? chip.labelEn : chip.labelTr}
-                </button>
-              );
-            })}
+          <div className="space-y-1.5 sm:space-y-2">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+              {CONTAINER_TYPE_CHIPS.slice(0, 4).map((chip) => {
+                const active =
+                  containerCategory === chip.category && containerTypeValue === chip.type;
+                return (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => {
+                      setValue('containerCategory', chip.category, { shouldDirty: true });
+                      setValue('containerType', chip.type, { shouldDirty: true });
+                    }}
+                    className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
+                        : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
+                    }`}
+                  >
+                    {locale === 'en' ? chip.labelEn : chip.labelTr}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              {CONTAINER_TYPE_CHIPS.slice(4).map((chip) => {
+                const active =
+                  containerCategory === chip.category && containerTypeValue === chip.type;
+                return (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => {
+                      setValue('containerCategory', chip.category, { shouldDirty: true });
+                      setValue('containerType', chip.type, { shouldDirty: true });
+                    }}
+                    className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
+                        : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
+                    }`}
+                  >
+                    {locale === 'en' ? chip.labelEn : chip.labelTr}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
