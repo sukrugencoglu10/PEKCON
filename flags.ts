@@ -4,6 +4,7 @@ import { vercelAdapter } from '@flags-sdk/vercel';
 import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
 
 export type HeroCtaVariant = 'control' | 'fast-price';
+export type SalesPriceBoxVariant = 'control' | 'whatsapp-first';
 
 export interface FlagEntities {
   user?: { id: string };
@@ -34,4 +35,17 @@ export const heroCtaTest = flag<HeroCtaVariant, FlagEntities>({
   adapter: vercelAdapter,
 });
 
+export const salesPriceBoxTest = flag<SalesPriceBoxVariant, FlagEntities>({
+  key: 'sales-price-box-test',
+  description: 'Satilik Konteyner sayfasi WhatsApp fiyat kutusu A/B testi',
+  defaultValue: 'control',
+  options: [
+    { value: 'control', label: 'Kontrol (Mevcut)' },
+    { value: 'whatsapp-first', label: 'WhatsApp Oncelikli + Tip Secimi' },
+  ],
+  identify,
+  adapter: vercelAdapter,
+});
+
 export const homeFlags = [heroCtaTest] as const;
+export const salesPageFlags = [salesPriceBoxTest] as const;

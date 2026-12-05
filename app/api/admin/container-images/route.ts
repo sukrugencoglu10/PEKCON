@@ -19,8 +19,8 @@ const MAX_FILES_PER_REQUEST = 15;
 
 function revalidateSalesPages() {
   try {
-    revalidatePath('/tr/satilik-konteyner');
-    revalidatePath('/en/satilik-konteyner');
+    revalidatePath('/tr/satilik-konteyner', 'layout');
+    revalidatePath('/en/satilik-konteyner', 'layout');
     revalidatePath('/en/containers-for-sale');
   } catch {
     // ignore

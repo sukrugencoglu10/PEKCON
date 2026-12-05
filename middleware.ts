@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { precompute } from 'flags/next';
 import { getKeywordConfig } from '@/lib/keyword-config';
 import { AB_COOKIE_NAME, getOrGenerateVisitorId } from '@/lib/ab-visitor';
-import { homeFlags } from '@/flags';
+import { homeFlags, salesPageFlags } from '@/flags';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
@@ -66,6 +66,26 @@ export async function middleware(request: NextRequest) {
     const code = await precompute(homeFlags);
     const url = request.nextUrl.clone();
     url.pathname = `/${homeMatch[1]}/v/${code}`;
+    const response = NextResponse.rewrite(url);
+    if (!hadCookie) {
+      response.cookies.set(AB_COOKIE_NAME, visitorId, {
+        path: '/',
+        maxAge: 60 * 60 * 24 * 90,
+        sameSite: 'lax',
+      });
+    }
+    return response;
+  }
+
+  // Satılık Konteyner sayfası A/B testi (precompute): statik varyant sayfasına rewrite
+  const isTrSales = pathname === '/tr/satilik-konteyner' || pathname === '/tr/satilik-konteyner/';
+  const isEnSales = pathname === '/en/containers-for-sale' || pathname === '/en/containers-for-sale/';
+  if (isTrSales || isEnSales) {
+    const hadCookie = Boolean(request.cookies.get(AB_COOKIE_NAME)?.value);
+    const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
+    const code = await precompute(salesPageFlags);
+    const url = request.nextUrl.clone();
+    url.pathname = `/${isTrSales ? 'tr' : 'en'}/satilik-konteyner/v/${code}`;
     const response = NextResponse.rewrite(url);
     if (!hadCookie) {
       response.cookies.set(AB_COOKIE_NAME, visitorId, {
