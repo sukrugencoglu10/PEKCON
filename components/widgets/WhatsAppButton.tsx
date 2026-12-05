@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { trackWhatsAppConversion } from '@/lib/gtm';
+import { readClientCookie } from '@/lib/ab-tracking';
+import { AB_STICKY_BAR_COOKIE } from '@/lib/ab-constants';
 import { STICKY_BAR_EVENT } from '@/components/home/StickyQuoteBar';
 
 const BASE_OFFSET = 24; // çubuk yokken alttan boşluk (px)
@@ -12,7 +14,9 @@ const GAP_ABOVE_BAR = 16; // çubuk açıkken çubukla buton arası (px)
 export default function WhatsAppButton() {
   // Alttaki "Teklif Al" çubuğu açıkken onun yüksekliği kadar yukarı kay
   const [barHeight, setBarHeight] = useState(0);
+  const [hideOnMobileBar, setHideOnMobileBar] = useState(false);
   useEffect(() => {
+    setHideOnMobileBar(readClientCookie(AB_STICKY_BAR_COOKIE) === 'whatsapp-bar');
     const onChange = (e: Event) => {
       setBarHeight((e as CustomEvent<{ height: number }>).detail?.height ?? 0);
     };
@@ -63,10 +67,11 @@ export default function WhatsAppButton() {
   };
 
   const shiftY = barHeight > 0 ? barHeight + GAP_ABOVE_BAR - BASE_OFFSET : 0;
+  const hiddenMobileClass = hideOnMobileBar && barHeight > 0 ? 'hidden sm:block' : '';
 
   return (
     <div
-      className="fixed right-6 z-50 transition-transform duration-300 ease-out"
+      className={`fixed right-6 z-50 transition-transform duration-300 ease-out ${hiddenMobileClass}`}
       style={{
         bottom: BASE_OFFSET,
         transform: shiftY > 0 ? `translateY(-${shiftY}px)` : undefined,

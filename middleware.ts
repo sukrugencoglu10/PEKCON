@@ -1,11 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { precompute } from 'flags/next';
 import { getKeywordConfig } from '@/lib/keyword-config';
-import { AB_COOKIE_NAME, getOrGenerateVisitorId } from '@/lib/ab-visitor';
-import { homeFlags, salesPageFlags } from '@/flags';
+import { AB_COOKIE_NAME, AB_STICKY_BAR_COOKIE, getOrGenerateVisitorId } from '@/lib/ab-visitor';
+import { homeFlags, salesPageFlags, stickyBarTest } from '@/flags';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
+
+const COOKIE_OPTS = {
+  path: '/',
+  maxAge: 60 * 60 * 24 * 90,
+  sameSite: 'lax' as const,
+};
+
+function attachAbCookies(
+  request: NextRequest,
+  response: NextResponse,
+  visitorId: string,
+  stickyVariant: string,
+) {
+  if (!request.cookies.get(AB_COOKIE_NAME)?.value) {
+    response.cookies.set(AB_COOKIE_NAME, visitorId, COOKIE_OPTS);
+  }
+  if (request.cookies.get(AB_STICKY_BAR_COOKIE)?.value !== stickyVariant) {
+    response.cookies.set(AB_STICKY_BAR_COOKIE, stickyVariant, COOKIE_OPTS);
+  }
+  return response;
+}
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -53,48 +74,38 @@ export async function middleware(request: NextRequest) {
   const homeMatch = pathname.match(/^\/(tr|en)\/?$/);
   const keyword = request.nextUrl.searchParams.get('keyword');
   if (homeMatch && keyword && getKeywordConfig(homeMatch[1], keyword)) {
+    const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
+    const stickyVariant = await stickyBarTest();
     const url = request.nextUrl.clone();
     url.pathname = `/${homeMatch[1]}/k/${keyword}`;
-    return NextResponse.rewrite(url);
+    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
   }
 
   // Ana sayfa A/B testi (precompute): statik varyant sayfasına rewrite eder,
   // adres çubuğundaki URL (/tr veya /en) ve canonical değişmez.
   if (homeMatch) {
-    const hadCookie = Boolean(request.cookies.get(AB_COOKIE_NAME)?.value);
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const code = await precompute(homeFlags);
+    const [code, stickyVariant] = await Promise.all([
+      precompute(homeFlags),
+      stickyBarTest(),
+    ]);
     const url = request.nextUrl.clone();
     url.pathname = `/${homeMatch[1]}/v/${code}`;
-    const response = NextResponse.rewrite(url);
-    if (!hadCookie) {
-      response.cookies.set(AB_COOKIE_NAME, visitorId, {
-        path: '/',
-        maxAge: 60 * 60 * 24 * 90,
-        sameSite: 'lax',
-      });
-    }
-    return response;
+    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
   }
 
   // Satılık Konteyner sayfası A/B testi (precompute): statik varyant sayfasına rewrite
   const isTrSales = pathname === '/tr/satilik-konteyner' || pathname === '/tr/satilik-konteyner/';
   const isEnSales = pathname === '/en/containers-for-sale' || pathname === '/en/containers-for-sale/';
   if (isTrSales || isEnSales) {
-    const hadCookie = Boolean(request.cookies.get(AB_COOKIE_NAME)?.value);
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const code = await precompute(salesPageFlags);
+    const [code, stickyVariant] = await Promise.all([
+      precompute(salesPageFlags),
+      stickyBarTest(),
+    ]);
     const url = request.nextUrl.clone();
     url.pathname = `/${isTrSales ? 'tr' : 'en'}/satilik-konteyner/v/${code}`;
-    const response = NextResponse.rewrite(url);
-    if (!hadCookie) {
-      response.cookies.set(AB_COOKIE_NAME, visitorId, {
-        path: '/',
-        maxAge: 60 * 60 * 24 * 90,
-        sameSite: 'lax',
-      });
-    }
-    return response;
+    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
   }
 
   // Check if pathname already has a locale
@@ -102,7 +113,11 @@ export async function middleware(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
-  if (pathnameHasLocale) return;
+  if (pathnameHasLocale) {
+    const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
+    const stickyVariant = await stickyBarTest();
+    return attachAbCookies(request, NextResponse.next(), visitorId, stickyVariant);
+  }
 
   // Redirect to default locale if no locale in path
   request.nextUrl.pathname = `/${defaultLocale}${pathname}`;

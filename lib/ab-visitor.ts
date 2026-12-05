@@ -1,7 +1,7 @@
 import { dedupe } from 'flags/next';
+import { AB_COOKIE_NAME, AB_HEADER_NAME } from '@/lib/ab-constants';
 
-export const AB_COOKIE_NAME = 'ab_uid';
-export const AB_HEADER_NAME = 'x-ab-uid';
+export { AB_COOKIE_NAME, AB_HEADER_NAME, AB_STICKY_BAR_COOKIE } from '@/lib/ab-constants';
 
 type CookieReader = { get(name: string): { value: string } | undefined };
 type HeaderReader = { get(name: string): string | null };

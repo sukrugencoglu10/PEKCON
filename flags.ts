@@ -5,6 +5,7 @@ import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
 
 export type HeroCtaVariant = 'control' | 'fast-price';
 export type SalesPriceBoxVariant = 'control' | 'whatsapp-first';
+export type StickyBarVariant = 'control' | 'whatsapp-bar';
 
 export interface FlagEntities {
   user?: { id: string };
@@ -42,6 +43,18 @@ export const salesPriceBoxTest = flag<SalesPriceBoxVariant, FlagEntities>({
   options: [
     { value: 'control', label: 'Kontrol (Mevcut)' },
     { value: 'whatsapp-first', label: 'WhatsApp Oncelikli + Tip Secimi' },
+  ],
+  identify,
+  adapter: vercelAdapter,
+});
+
+export const stickyBarTest = flag<StickyBarVariant, FlagEntities>({
+  key: 'sticky-bar-test',
+  description: 'Alt sabit cubukta WhatsApp butonu A/B testi',
+  defaultValue: 'control',
+  options: [
+    { value: 'control', label: 'Kontrol (Ara + Teklif Al)' },
+    { value: 'whatsapp-bar', label: 'WhatsApp + Ara + Teklif Al' },
   ],
   identify,
   adapter: vercelAdapter,
