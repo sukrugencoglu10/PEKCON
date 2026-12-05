@@ -35,7 +35,7 @@ const QUICK_FORM_CHIPS: {
   { id: '20DC', labelTr: "20' DC", labelEn: "20' DC", category: 'standard_cargo', type: '20DC' },
   { id: '40DC', labelTr: "40' DC", labelEn: "40' DC", category: 'standard_cargo', type: '40DC' },
   { id: '40HC', labelTr: "40' HC", labelEn: "40' HC", category: 'standard_cargo', type: '40HC' },
-  { id: 'REEFER', labelTr: 'Reefer', labelEn: 'Reefer', category: 'refrigerated', type: '40' },
+  { id: '45HC', labelTr: "45' HC", labelEn: "45' HC", category: 'standard_cargo', type: '45HC' },
   { id: 'OTHER', labelTr: 'Diğer', labelEn: 'Other', category: 'custom', type: '' },
 ];
 

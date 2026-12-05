@@ -69,7 +69,7 @@ const WHATSAPP_CHIPS = [
   { id: '20dc', label: "20' DC", trMsg: "Merhaba, 20' DC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 20' DC container?" },
   { id: '40dc', label: "40' DC", trMsg: "Merhaba, 40' DC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 40' DC container?" },
   { id: '40hc', label: "40' HC", trMsg: "Merhaba, 40' HC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 40' HC container?" },
-  { id: 'reefer', label: "40' Reefer", trMsg: "Merhaba, 40' Reefer (soğutmalı) konteyner güncel fiyatını öğrenebilir miyim?", enMsg: "Hello, could you share the current price for a 40' Reefer container?" },
+  { id: '45hc', label: "45' HC", trMsg: "Merhaba, 45' HC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 45' HC container?" },
 ];
 
 const WHATSAPP_SVG_PATH =
