@@ -44,7 +44,22 @@ const FORM_TO_SCENE_TYPE: Record<string, Record<string, ContainerType>> = {
 };
 
 // Konteyner penceresinden gelen ?tip= değerleri (ör. /tr/teklif-al?tip=40HC)
-const PREFILL_STANDARD_TYPES = new Set(['20DC', '40DC', '40HC', '45HC']);
+const CONTAINER_TYPE_CHIPS: {
+  id: string;
+  prefillKey: string;
+  labelTr: string;
+  labelEn: string;
+  category: QuoteFormData['containerCategory'];
+  type: string;
+}[] = [
+  { id: '20DC', prefillKey: '20DC', labelTr: "20' DC", labelEn: "20' DC", category: 'standard_cargo', type: '20DC' },
+  { id: '40DC', prefillKey: '40DC', labelTr: "40' DC", labelEn: "40' DC", category: 'standard_cargo', type: '40DC' },
+  { id: '40HC', prefillKey: '40HC', labelTr: "40' HC", labelEn: "40' HC", category: 'standard_cargo', type: '40HC' },
+  { id: '45HC', prefillKey: '45HC', labelTr: "45' HC", labelEn: "45' HC", category: 'standard_cargo', type: '45HC' },
+  { id: 'REEFER', prefillKey: '40REEFER', labelTr: 'Reefer', labelEn: 'Reefer', category: 'refrigerated', type: '40' },
+  { id: 'OPENTOP', prefillKey: 'OPENTOP', labelTr: 'Open Top', labelEn: 'Open Top', category: 'open_top', type: '40' },
+  { id: 'FLATRACK', prefillKey: 'FLATRACK', labelTr: 'Flat Rack', labelEn: 'Flat Rack', category: 'flat_rack', type: '40' },
+];
 
 const VALID_PHONE = /^\+90[0-9]{10}$/;
 
@@ -144,9 +159,10 @@ export default function QuoteForm({
   useEffect(() => {
     try {
       const tip = new URLSearchParams(window.location.search).get('tip')?.toUpperCase();
-      if (tip && PREFILL_STANDARD_TYPES.has(tip)) {
-        setValue('containerCategory', 'standard_cargo');
-        setValue('containerType', tip);
+      const matched = tip ? CONTAINER_TYPE_CHIPS.find((c) => c.prefillKey === tip || c.id === tip) : undefined;
+      if (matched) {
+        setValue('containerCategory', matched.category);
+        setValue('containerType', matched.type);
       }
     } catch {}
   }, [setValue]);
@@ -410,65 +426,46 @@ export default function QuoteForm({
           />
         </div>
 
-        <FormSelect
-          label={`${f.category} *`}
-          {...register('containerCategory')}
-          error={errors.containerCategory?.message}
-          options={[
-            { value: 'standard_cargo', label: f.standard },
-            { value: 'refrigerated', label: f.refrigerated },
-            { value: 'flat_rack', label: f.flat_rack },
-            { value: 'open_top', label: f.open_top },
-            { value: 'custom', label: f.custom },
-          ]}
-        />
-
-        <div className="grid grid-cols-2 gap-4">
-          {containerCategory === 'standard_cargo' && (
-            <FormSelect
-              label={f.type}
-              className="h-12 py-0"
-              {...register('containerType')}
-              error={errors.containerType?.message}
-              options={[
-                { value: '', label: f.select },
-                { value: '20DC', label: "20' DC" },
-                { value: '40DC', label: "40' DC" },
-                { value: '40HC', label: "40' HC" },
-                { value: '45HC', label: "45' HC" },
-              ]}
-            />
-          )}
-
-          {(containerCategory === 'refrigerated' ||
-            containerCategory === 'flat_rack' ||
-            containerCategory === 'open_top') && (
-            <FormSelect
-              label={f.type}
-              className="h-12 py-0"
-              {...register('containerType')}
-              error={errors.containerType?.message}
-              options={[
-                { value: '', label: f.select },
-                { value: '20', label: "20'" },
-                { value: '40', label: "40'" },
-              ]}
-            />
-          )}
-
-          {containerCategory === 'custom' && <div />}
-
-          <FormInput
-            type="number"
-            inputMode="numeric"
-            className="h-12 py-0"
-            label={`${f.quantity} *`}
-            {...register('quantity', { valueAsNumber: true })}
-            error={errors.quantity?.message}
-            min={1}
-            max={1000}
-          />
+        {/* 7 konteyner tipi — tek tıkla kutucuk seçimi */}
+        <div>
+          <p className="block text-sm font-medium text-dark-800 mb-2">
+            {f.type}
+          </p>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+            {CONTAINER_TYPE_CHIPS.map((chip) => {
+              const active =
+                containerCategory === chip.category && containerTypeValue === chip.type;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => {
+                    setValue('containerCategory', chip.category, { shouldDirty: true });
+                    setValue('containerType', chip.type, { shouldDirty: true });
+                  }}
+                  className={`rounded-lg border px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                    active
+                      ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
+                      : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
+                  }`}
+                >
+                  {locale === 'en' ? chip.labelEn : chip.labelTr}
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        <FormInput
+          type="number"
+          inputMode="numeric"
+          className="h-12 py-0"
+          label={`${f.quantity} *`}
+          {...register('quantity', { valueAsNumber: true })}
+          error={errors.quantity?.message}
+          min={1}
+          max={1000}
+        />
 
         {/* İsteğe bağlı ek bilgiler */}
         <div className="border-t border-gray-100 pt-4">
