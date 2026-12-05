@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/widgets/WhatsAppButton';
 import StickyQuoteBar from '@/components/home/StickyQuoteBar';
 import DeferredWidgets from '@/components/layout/DeferredWidgets';
+import { VercelToolbar } from '@vercel/toolbar/next';
 import { Inter, Satisfy } from 'next/font/google';
 import type { Locale } from '@/lib/i18n';
 
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
         <StickyQuoteBar locale={locale} />
         <WhatsAppButton />
         <DeferredWidgets locale={locale as Locale} />
+        {process.env.NODE_ENV === 'development' && <VercelToolbar />}
       </body>
     </html>
   );

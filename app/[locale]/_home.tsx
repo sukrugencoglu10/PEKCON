@@ -13,6 +13,7 @@ const CTASection = dynamic(() => import('@/components/home/CTASection'));
 
 import { getKeywordConfig } from '@/lib/keyword-config';
 import type { Locale } from '@/lib/i18n';
+import type { HeroCtaVariant } from '@/flags';
 import type { Metadata } from 'next';
 import { containers } from '@/data/containers';
 
@@ -73,7 +74,15 @@ export function buildHomeMetadata(locale: Locale, keyword?: string): Metadata {
 
 // Ana sayfa içeriği. Hem statik /tr-/en sayfası hem de önceden oluşturulmuş
 // keyword sayfaları (/[locale]/k/[keyword]) bunu kullanır.
-export default function HomeContent({ locale, keyword }: { locale: Locale; keyword?: string }) {
+export default function HomeContent({
+  locale,
+  keyword,
+  heroVariant = 'control',
+}: {
+  locale: Locale;
+  keyword?: string;
+  heroVariant?: HeroCtaVariant;
+}) {
 
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -175,7 +184,7 @@ export default function HomeContent({ locale, keyword }: { locale: Locale; keywo
           publisher: { '@type': 'Organization', name: 'PEKCON Container & Logistics', url: 'https://pekcon.com' },
         }}
       />
-      <HeroSection locale={locale} keyword={keyword} />
+      <HeroSection locale={locale} keyword={keyword} heroVariant={heroVariant} />
       <TrustSlider locale={locale} />
       <StatsSection locale={locale} />
       <SegmentationCards locale={locale} />

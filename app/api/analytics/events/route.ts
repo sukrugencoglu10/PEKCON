@@ -1,25 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getClientIp, isRateLimited } from '@/lib/rate-limit';
+import { addFieldEvent, type FieldDwellEvent } from '@/lib/field-events-store';
 
 export const dynamic = 'force-dynamic';
-
-export interface FieldDwellEvent {
-  field_name: string;
-  dwell_ms: number;
-  correction_count: number;
-  step: number;
-  session_id: string;
-  timestamp: string;
-}
-
-// Module-level in-memory store — accumulates across requests within the same instance.
-// Resets on deploy/cold start. Suitable for trend analysis over a session window.
-const fieldEvents: FieldDwellEvent[] = [];
-const MAX_EVENTS = 5000;
-
-export function getFieldEvents(): FieldDwellEvent[] {
-  return fieldEvents;
-}
 
 export async function POST(req: NextRequest) {
   if (isRateLimited(`events:${getClientIp(req)}`, 120, 60 * 1000)) {
@@ -44,9 +27,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'field_name required' }, { status: 400 });
     }
 
-    // Cap buffer size to prevent unbounded growth
-    if (fieldEvents.length >= MAX_EVENTS) fieldEvents.shift();
-    fieldEvents.push(event);
+    addFieldEvent(event);
 
     // Also forward to Google Sheets webhook if configured
     const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;

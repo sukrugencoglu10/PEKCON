@@ -25,22 +25,44 @@ const GTM_HANDLED_EVENTS = new Set([
   'scroll_depth',
 ]);
 
+// Aktif A/B test varyantlarını sessionStorage'dan oku (tüm dönüşümlere eklenir)
+const getExperimentParams = (): Record<string, string> => {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = sessionStorage.getItem('pekcon_ab_variants');
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    const out: Record<string, string> = {};
+    for (const [key, val] of Object.entries(parsed)) {
+      out[`ab_${key.replace(/-/g, '_')}`] = val;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+};
+
 // Base tracking function (dataLayer + gtag)
 export const trackEvent = (event: string, data: Record<string, any> = {}) => {
   if (typeof window === 'undefined') return;
+
+  const enrichedData = {
+    ...getExperimentParams(),
+    ...data,
+  };
 
   // Push to dataLayer
   if (window.dataLayer) {
     window.dataLayer.push({
       event,
       timestamp: new Date().toISOString(),
-      ...data,
+      ...enrichedData,
     });
   }
 
   // GTM'de GA4 etiketi olmayan olaylar için doğrudan gtag ile GA4'e gönder
   if (!GTM_HANDLED_EVENTS.has(event) && typeof window.gtag === 'function') {
-    window.gtag('event', event, data);
+    window.gtag('event', event, enrichedData);
   }
 };
 

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin-auth';
-import { getFieldEvents } from '@/app/api/analytics/events/route';
+import { getFieldEvents } from '@/lib/field-events-store';
 
 export const dynamic = 'force-dynamic';
 

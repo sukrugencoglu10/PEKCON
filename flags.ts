@@ -1,0 +1,37 @@
+import { dedupe, flag } from 'flags/next';
+import type { ReadonlyHeaders, ReadonlyRequestCookies } from 'flags';
+import { vercelAdapter } from '@flags-sdk/vercel';
+import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
+
+export type HeroCtaVariant = 'control' | 'fast-price';
+
+export interface FlagEntities {
+  user?: { id: string };
+}
+
+const identify = dedupe(
+  async ({
+    cookies,
+    headers,
+  }: {
+    cookies: ReadonlyRequestCookies;
+    headers: ReadonlyHeaders;
+  }): Promise<FlagEntities> => {
+    const visitorId = await getOrGenerateVisitorId(cookies, headers);
+    return { user: { id: visitorId } };
+  },
+);
+
+export const heroCtaTest = flag<HeroCtaVariant, FlagEntities>({
+  key: 'hero-cta-test',
+  description: 'Ana sayfa Hero CTA A/B testi',
+  defaultValue: 'control',
+  options: [
+    { value: 'control', label: 'Kontrol (Mevcut)' },
+    { value: 'fast-price', label: 'Hizli Fiyat (2 Dakikada Fiyat Al)' },
+  ],
+  identify,
+  adapter: vercelAdapter,
+});
+
+export const homeFlags = [heroCtaTest] as const;

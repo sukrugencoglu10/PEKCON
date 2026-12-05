@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { precompute } from 'flags/next';
 import { getKeywordConfig } from '@/lib/keyword-config';
+import { AB_COOKIE_NAME, getOrGenerateVisitorId } from '@/lib/ab-visitor';
+import { homeFlags } from '@/flags';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const hostname = request.headers.get('host') ?? '';
 
@@ -55,6 +58,25 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
+  // Ana sayfa A/B testi (precompute): statik varyant sayfasına rewrite eder,
+  // adres çubuğundaki URL (/tr veya /en) ve canonical değişmez.
+  if (homeMatch) {
+    const hadCookie = Boolean(request.cookies.get(AB_COOKIE_NAME)?.value);
+    const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
+    const code = await precompute(homeFlags);
+    const url = request.nextUrl.clone();
+    url.pathname = `/${homeMatch[1]}/v/${code}`;
+    const response = NextResponse.rewrite(url);
+    if (!hadCookie) {
+      response.cookies.set(AB_COOKIE_NAME, visitorId, {
+        path: '/',
+        maxAge: 60 * 60 * 24 * 90,
+        sameSite: 'lax',
+      });
+    }
+    return response;
+  }
+
   // Check if pathname already has a locale
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
@@ -70,6 +92,6 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Skip all internal paths (_next, api, static files, public assets)
-    '/((?!admin|api|_next/static|_next/image|favicon.ico|sitemap\\.xml|robots\\.txt|llms\.txt|images|icons|.*\\.jpg|.*\\.jpeg|.*\\.png|.*\\.svg|.*\\.gif|.*\\.webp|.*\\.ico).*)',
+    '/((?!admin|api|\\.well-known|_next/static|_next/image|favicon.ico|sitemap\\.xml|robots\\.txt|llms\\.txt|images|icons|.*\\.jpg|.*\\.jpeg|.*\\.png|.*\\.svg|.*\\.gif|.*\\.webp|.*\\.ico).*)',
   ],
 };

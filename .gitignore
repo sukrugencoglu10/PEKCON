@@ -42,3 +42,6 @@ local.db
 debug.log
 .git_status_tmp.txt
 .claude/worktrees/
+
+.vercel
+.env*

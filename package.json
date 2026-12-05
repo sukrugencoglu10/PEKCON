@@ -17,7 +17,10 @@
     "node": ">=20.9.0"
   },
   "dependencies": {
+    "@flags-sdk/vercel": "^1.6.2",
     "@libsql/client": "^0.17.2",
+    "@vercel/toolbar": "^0.2.8",
+    "flags": "^4.6.1",
     "next": "^16.1.6",
     "nodemailer": "^8.0.1",
     "react": "^19.2.4",
