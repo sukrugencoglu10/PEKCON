@@ -21,23 +21,6 @@ import {
   trackAddToCart,
   trackFormFieldDwell,
 } from '@/lib/gtm';
-import { readClientCookie, recordExperimentExposure } from '@/lib/ab-tracking';
-import { AB_QUOTE_FORM_COOKIE } from '@/lib/ab-constants';
-import type { QuoteFormVariant } from '@/flags';
-
-const QUICK_FORM_CHIPS: {
-  id: string;
-  labelTr: string;
-  labelEn: string;
-  category: QuoteFormData['containerCategory'];
-  type: string;
-}[] = [
-  { id: '20DC', labelTr: "20' DC", labelEn: "20' DC", category: 'standard_cargo', type: '20DC' },
-  { id: '40DC', labelTr: "40' DC", labelEn: "40' DC", category: 'standard_cargo', type: '40DC' },
-  { id: '40HC', labelTr: "40' HC", labelEn: "40' HC", category: 'standard_cargo', type: '40HC' },
-  { id: '45HC', labelTr: "45' HC", labelEn: "45' HC", category: 'standard_cargo', type: '45HC' },
-  { id: 'OTHER', labelTr: 'Diğer', labelEn: 'Other', category: 'custom', type: '' },
-];
 
 const FORM_TO_SCENE_TYPE: Record<string, Record<string, ContainerType>> = {
   standard_cargo: {
@@ -101,18 +84,8 @@ export default function QuoteForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [showDetails, setShowDetails] = useState(false);
-  const [formVariant, setFormVariant] = useState<QuoteFormVariant>('control');
   const formRef = useRef<HTMLFormElement | null>(null);
   const formTopRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const cookieVariant = readClientCookie(AB_QUOTE_FORM_COOKIE);
-    const resolved: QuoteFormVariant = cookieVariant === 'quick-form' ? 'quick-form' : 'control';
-    setFormVariant(resolved);
-    recordExperimentExposure('quote-form-test', resolved);
-  }, []);
-
-  const isQuickForm = formVariant === 'quick-form';
 
   // Form oturumu durumu (closure'larda bayat kalmaması için ref)
   const interactedRef = useRef(false);
@@ -410,156 +383,92 @@ export default function QuoteForm({
           <span className="font-medium">{f.purchase}</span>
         </label>
 
-        {isQuickForm ? (
-          <>
-            {/* Tek tıkla hızlı konteyner tipi seçimi */}
-            <div>
-              <p className="block text-sm font-medium text-dark-800 mb-2">
-                {locale === 'en' ? 'Container Type' : 'Konteyner Tipi'}
-              </p>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                {QUICK_FORM_CHIPS.map((chip) => {
-                  const active =
-                    containerCategory === chip.category &&
-                    (chip.type === '' || containerTypeValue === chip.type);
-                  return (
-                    <button
-                      key={chip.id}
-                      type="button"
-                      onClick={() => {
-                        setValue('containerCategory', chip.category, { shouldDirty: true });
-                        setValue('containerType', chip.type, { shouldDirty: true });
-                      }}
-                      className={`rounded-lg border px-2 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
-                        active
-                          ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
-                          : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
-                      }`}
-                    >
-                      {locale === 'en' ? chip.labelEn : chip.labelTr}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        {/* İletişim bilgileri en başta: en değerli bilgi önce alınır */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          <FormInput
+            type="text"
+            label={`${f.fullName} *`}
+            autoComplete="name"
+            {...register('fullName')}
+            error={errors.fullName?.message}
+          />
+          <FormInput
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            label={`${f.phone} *`}
+            placeholder="+90 5XX XXX XX XX"
+            {...phoneRegistration}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              let val = e.target.value;
+              if (!val.startsWith('+90')) val = '+90';
+              const digits = val.slice(3).replace(/[^0-9]/g, '').slice(0, 10);
+              e.target.value = '+90' + digits;
+              phoneRegistration.onChange(e);
+            }}
+            error={errors.phone?.message}
+          />
+        </div>
 
-            {/* Sadece 2 zorunlu alan: Ad Soyad + Telefon */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <FormInput
-                type="text"
-                label={`${f.fullName} *`}
-                autoComplete="name"
-                {...register('fullName')}
-                error={errors.fullName?.message}
-              />
-              <FormInput
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel"
-                label={`${f.phone} *`}
-                placeholder="+90 5XX XXX XX XX"
-                {...phoneRegistration}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  let val = e.target.value;
-                  if (!val.startsWith('+90')) val = '+90';
-                  const digits = val.slice(3).replace(/[^0-9]/g, '').slice(0, 10);
-                  e.target.value = '+90' + digits;
-                  phoneRegistration.onChange(e);
-                }}
-                error={errors.phone?.message}
-              />
-            </div>
-          </>
-        ) : (
-          <>
-            {/* İletişim bilgileri en başta: en değerli bilgi önce alınır */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <FormInput
-                type="text"
-                label={`${f.fullName} *`}
-                autoComplete="name"
-                {...register('fullName')}
-                error={errors.fullName?.message}
-              />
-              <FormInput
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel"
-                label={`${f.phone} *`}
-                placeholder="+90 5XX XXX XX XX"
-                {...phoneRegistration}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  let val = e.target.value;
-                  if (!val.startsWith('+90')) val = '+90';
-                  const digits = val.slice(3).replace(/[^0-9]/g, '').slice(0, 10);
-                  e.target.value = '+90' + digits;
-                  phoneRegistration.onChange(e);
-                }}
-                error={errors.phone?.message}
-              />
-            </div>
+        <FormSelect
+          label={`${f.category} *`}
+          {...register('containerCategory')}
+          error={errors.containerCategory?.message}
+          options={[
+            { value: 'standard_cargo', label: f.standard },
+            { value: 'refrigerated', label: f.refrigerated },
+            { value: 'flat_rack', label: f.flat_rack },
+            { value: 'open_top', label: f.open_top },
+            { value: 'custom', label: f.custom },
+          ]}
+        />
 
+        <div className="grid grid-cols-2 gap-4">
+          {containerCategory === 'standard_cargo' && (
             <FormSelect
-              label={`${f.category} *`}
-              {...register('containerCategory')}
-              error={errors.containerCategory?.message}
+              label={f.type}
+              className="h-12 py-0"
+              {...register('containerType')}
+              error={errors.containerType?.message}
               options={[
-                { value: 'standard_cargo', label: f.standard },
-                { value: 'refrigerated', label: f.refrigerated },
-                { value: 'flat_rack', label: f.flat_rack },
-                { value: 'open_top', label: f.open_top },
-                { value: 'custom', label: f.custom },
+                { value: '', label: f.select },
+                { value: '20DC', label: "20' DC" },
+                { value: '40DC', label: "40' DC" },
+                { value: '40HC', label: "40' HC" },
+                { value: '45HC', label: "45' HC" },
               ]}
             />
+          )}
 
-            <div className="grid grid-cols-2 gap-4">
-              {containerCategory === 'standard_cargo' && (
-                <FormSelect
-                  label={f.type}
-                  className="h-12 py-0"
-                  {...register('containerType')}
-                  error={errors.containerType?.message}
-                  options={[
-                    { value: '', label: f.select },
-                    { value: '20DC', label: "20' DC" },
-                    { value: '40DC', label: "40' DC" },
-                    { value: '40HC', label: "40' HC" },
-                    { value: '45HC', label: "45' HC" },
-                  ]}
-                />
-              )}
+          {(containerCategory === 'refrigerated' ||
+            containerCategory === 'flat_rack' ||
+            containerCategory === 'open_top') && (
+            <FormSelect
+              label={f.type}
+              className="h-12 py-0"
+              {...register('containerType')}
+              error={errors.containerType?.message}
+              options={[
+                { value: '', label: f.select },
+                { value: '20', label: "20'" },
+                { value: '40', label: "40'" },
+              ]}
+            />
+          )}
 
-              {(containerCategory === 'refrigerated' ||
-                containerCategory === 'flat_rack' ||
-                containerCategory === 'open_top') && (
-                <FormSelect
-                  label={f.type}
-                  className="h-12 py-0"
-                  {...register('containerType')}
-                  error={errors.containerType?.message}
-                  options={[
-                    { value: '', label: f.select },
-                    { value: '20', label: "20'" },
-                    { value: '40', label: "40'" },
-                  ]}
-                />
-              )}
+          {containerCategory === 'custom' && <div />}
 
-              {containerCategory === 'custom' && <div />}
-
-              <FormInput
-                type="number"
-                inputMode="numeric"
-                className="h-12 py-0"
-                label={`${f.quantity} *`}
-                {...register('quantity', { valueAsNumber: true })}
-                error={errors.quantity?.message}
-                min={1}
-                max={1000}
-              />
-            </div>
-          </>
-        )}
+          <FormInput
+            type="number"
+            inputMode="numeric"
+            className="h-12 py-0"
+            label={`${f.quantity} *`}
+            {...register('quantity', { valueAsNumber: true })}
+            error={errors.quantity?.message}
+            min={1}
+            max={1000}
+          />
+        </div>
 
         {/* İsteğe bağlı ek bilgiler */}
         <div className="border-t border-gray-100 pt-4">
@@ -569,11 +478,7 @@ export default function QuoteForm({
             className="flex w-full items-center justify-between text-sm font-medium text-primary-700 hover:text-primary-800"
             aria-expanded={showDetails}
           >
-            {showDetails
-              ? f.hideDetails
-              : isQuickForm
-                ? (locale === 'en' ? 'Add quantity & details (Optional)' : 'Adet ve ek detay ekle (İsteğe bağlı)')
-                : f.optionalDetails}
+            {showDetails ? f.hideDetails : f.optionalDetails}
             <ChevronDown
               size={18}
               className={`transition-transform ${showDetails ? 'rotate-180' : ''}`}
@@ -583,18 +488,6 @@ export default function QuoteForm({
           {showDetails && (
             <div className="overflow-hidden animate-fade-in">
               <div className="space-y-4 pt-4">
-                {isQuickForm && (
-                  <FormInput
-                    type="number"
-                    inputMode="numeric"
-                    className="h-12 py-0"
-                    label={`${f.quantity} (${f.optional})`}
-                    {...register('quantity', { valueAsNumber: true })}
-                    error={errors.quantity?.message}
-                    min={1}
-                    max={1000}
-                  />
-                )}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <FormInput
                     type="email"
@@ -650,20 +543,8 @@ export default function QuoteForm({
           disabled={isSubmitting}
           className="w-full"
         >
-          {isSubmitting
-            ? f.submitting
-            : isQuickForm
-              ? (locale === 'en' ? 'Get Free Price Now' : 'Hemen Fiyat Al (Ücretsiz)')
-              : f.submit}
+          {isSubmitting ? f.submitting : f.submit}
         </Button>
-
-        {isQuickForm && (
-          <p className="text-center text-xs text-gray-500">
-            {locale === 'en'
-              ? 'Reply within 24 hours • No upfront payment required'
-              : '24 saat içinde dönüş • Ön ödeme gerektirmez'}
-          </p>
-        )}
 
         {submitStatus === 'error' && (
           <div className="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm text-center animate-fade-in">

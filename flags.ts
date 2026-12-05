@@ -5,7 +5,6 @@ import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
 
 export type SalesPriceBoxVariant = 'control' | 'whatsapp-first';
 export type StickyBarVariant = 'control' | 'whatsapp-bar';
-export type QuoteFormVariant = 'control' | 'quick-form';
 
 export interface FlagEntities {
   user?: { id: string };
@@ -43,18 +42,6 @@ export const stickyBarTest = flag<StickyBarVariant, FlagEntities>({
   options: [
     { value: 'control', label: 'Kontrol (Ara + Teklif Al)' },
     { value: 'whatsapp-bar', label: 'WhatsApp + Ara + Teklif Al' },
-  ],
-  identify,
-  adapter: vercelAdapter,
-});
-
-export const quoteFormTest = flag<QuoteFormVariant, FlagEntities>({
-  key: 'quote-form-test',
-  description: 'Teklif formu kisa vs detayli A/B testi',
-  defaultValue: 'control',
-  options: [
-    { value: 'control', label: 'Kontrol (2 Adimli Detayli)' },
-    { value: 'quick-form', label: 'Tek Adim Hizli Form' },
   ],
   identify,
   adapter: vercelAdapter,

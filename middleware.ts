@@ -3,11 +3,10 @@ import { precompute } from 'flags/next';
 import { getKeywordConfig } from '@/lib/keyword-config';
 import {
   AB_COOKIE_NAME,
-  AB_QUOTE_FORM_COOKIE,
   AB_STICKY_BAR_COOKIE,
 } from '@/lib/ab-constants';
 import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
-import { quoteFormTest, salesPageFlags, stickyBarTest } from '@/flags';
+import { salesPageFlags, stickyBarTest } from '@/flags';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
@@ -23,16 +22,12 @@ function attachAbCookies(
   response: NextResponse,
   visitorId: string,
   stickyVariant: string,
-  quoteFormVariant: string,
 ) {
   if (!request.cookies.get(AB_COOKIE_NAME)?.value) {
     response.cookies.set(AB_COOKIE_NAME, visitorId, COOKIE_OPTS);
   }
   if (request.cookies.get(AB_STICKY_BAR_COOKIE)?.value !== stickyVariant) {
     response.cookies.set(AB_STICKY_BAR_COOKIE, stickyVariant, COOKIE_OPTS);
-  }
-  if (request.cookies.get(AB_QUOTE_FORM_COOKIE)?.value !== quoteFormVariant) {
-    response.cookies.set(AB_QUOTE_FORM_COOKIE, quoteFormVariant, COOKIE_OPTS);
   }
   return response;
 }
@@ -84,13 +79,10 @@ export async function middleware(request: NextRequest) {
   const keyword = request.nextUrl.searchParams.get('keyword');
   if (homeMatch && keyword && getKeywordConfig(homeMatch[1], keyword)) {
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const [stickyVariant, quoteFormVariant] = await Promise.all([
-      stickyBarTest(),
-      quoteFormTest(),
-    ]);
+    const stickyVariant = await stickyBarTest();
     const url = request.nextUrl.clone();
     url.pathname = `/${homeMatch[1]}/k/${keyword}`;
-    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant, quoteFormVariant);
+    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
   }
 
   // Satılık Konteyner sayfası A/B testi (precompute): statik varyant sayfasına rewrite
@@ -98,14 +90,13 @@ export async function middleware(request: NextRequest) {
   const isEnSales = pathname === '/en/containers-for-sale' || pathname === '/en/containers-for-sale/';
   if (isTrSales || isEnSales) {
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const [code, stickyVariant, quoteFormVariant] = await Promise.all([
+    const [code, stickyVariant] = await Promise.all([
       precompute(salesPageFlags),
       stickyBarTest(),
-      quoteFormTest(),
     ]);
     const url = request.nextUrl.clone();
     url.pathname = `/${isTrSales ? 'tr' : 'en'}/satilik-konteyner/v/${code}`;
-    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant, quoteFormVariant);
+    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
   }
 
   // Check if pathname already has a locale
@@ -115,11 +106,8 @@ export async function middleware(request: NextRequest) {
 
   if (pathnameHasLocale) {
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const [stickyVariant, quoteFormVariant] = await Promise.all([
-      stickyBarTest(),
-      quoteFormTest(),
-    ]);
-    return attachAbCookies(request, NextResponse.next(), visitorId, stickyVariant, quoteFormVariant);
+    const stickyVariant = await stickyBarTest();
+    return attachAbCookies(request, NextResponse.next(), visitorId, stickyVariant);
   }
 
   // Redirect to default locale if no locale in path
