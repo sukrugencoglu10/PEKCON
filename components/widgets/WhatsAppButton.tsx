@@ -7,7 +7,7 @@ import { trackWhatsAppConversion } from '@/lib/gtm';
 import { STICKY_BAR_EVENT } from '@/components/home/StickyQuoteBar';
 
 const BASE_OFFSET = 24; // çubuk yokken alttan boşluk (px)
-const GAP_ABOVE_BAR = 12; // çubuk açıkken çubukla buton arası (px)
+const GAP_ABOVE_BAR = 16; // çubuk açıkken çubukla buton arası (px)
 
 export default function WhatsAppButton() {
   // Alttaki "Teklif Al" çubuğu açıkken onun yüksekliği kadar yukarı kay
@@ -66,8 +66,11 @@ export default function WhatsAppButton() {
 
   return (
     <div
-      className="fixed right-6 bottom-6 z-50 animate-[fadeInUp_0.3s_ease_forwards] transition-transform duration-300 ease-out"
-      style={{ transform: shiftY > 0 ? `translateY(-${shiftY}px)` : undefined }}
+      className="fixed right-6 z-50 transition-transform duration-300 ease-out"
+      style={{
+        bottom: BASE_OFFSET,
+        transform: shiftY > 0 ? `translateY(-${shiftY}px)` : undefined,
+      }}
     >
       <a
         href={whatsappUrl}

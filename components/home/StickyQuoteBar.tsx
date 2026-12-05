@@ -71,12 +71,23 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
 
   const barRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
+    const publish = () => {
       const height = shown ? barRef.current?.offsetHeight ?? 64 : 0;
       (window as unknown as { __stickyBarHeight?: number }).__stickyBarHeight = height;
       window.dispatchEvent(new CustomEvent(STICKY_BAR_EVENT, { detail: { height } }));
-    });
-    return () => cancelAnimationFrame(id);
+    };
+
+    const id = requestAnimationFrame(publish);
+    const el = barRef.current;
+    let observer: ResizeObserver | undefined;
+    if (shown && el && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(publish);
+      observer.observe(el);
+    }
+    return () => {
+      cancelAnimationFrame(id);
+      observer?.disconnect();
+    };
   }, [shown, isMobile]);
 
   useEffect(() => {
