@@ -7,7 +7,7 @@ import {
   AB_STICKY_BAR_COOKIE,
 } from '@/lib/ab-constants';
 import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
-import { homeFlags, quoteFormTest, salesPageFlags, stickyBarTest } from '@/flags';
+import { quoteFormTest, salesPageFlags, stickyBarTest } from '@/flags';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
@@ -90,20 +90,6 @@ export async function middleware(request: NextRequest) {
     ]);
     const url = request.nextUrl.clone();
     url.pathname = `/${homeMatch[1]}/k/${keyword}`;
-    return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant, quoteFormVariant);
-  }
-
-  // Ana sayfa A/B testi (precompute): statik varyant sayfasına rewrite eder,
-  // adres çubuğundaki URL (/tr veya /en) ve canonical değişmez.
-  if (homeMatch) {
-    const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const [code, stickyVariant, quoteFormVariant] = await Promise.all([
-      precompute(homeFlags),
-      stickyBarTest(),
-      quoteFormTest(),
-    ]);
-    const url = request.nextUrl.clone();
-    url.pathname = `/${homeMatch[1]}/v/${code}`;
     return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant, quoteFormVariant);
   }
 

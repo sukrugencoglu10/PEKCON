@@ -5,9 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations, type Locale } from '@/lib/i18n';
 import { trackCTAClick } from '@/lib/gtm';
-import { recordExperimentExposure } from '@/lib/ab-tracking';
 import { getKeywordConfig } from '@/lib/keyword-config';
-import type { HeroCtaVariant } from '@/flags';
 import QuoteForm from '@/components/forms/QuoteForm';
 import ContainerComparison from './ContainerComparison';
 import { getCategoryFromType, type ContainerType } from './KonteynerScene';
@@ -16,23 +14,11 @@ import { ChevronRight, ChevronDown, Ship } from 'lucide-react';
 
 const MemoQuoteForm = memo(QuoteForm);
 
-export default function HeroSection({
-  locale = 'tr',
-  keyword,
-  heroVariant = 'control',
-}: {
-  locale?: Locale;
-  keyword?: string;
-  heroVariant?: HeroCtaVariant;
-}) {
+export default function HeroSection({ locale = 'tr', keyword }: { locale?: Locale; keyword?: string }) {
   const t = getTranslations(locale);
   const kwConfig = getKeywordConfig(locale, keyword || null);
   const salesHref = locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`;
   const isDesktopRef = useRef<boolean | null>(null);
-  const isFastPrice = heroVariant === 'fast-price';
-  const quoteCtaLabel = isFastPrice
-    ? (locale === 'en' ? 'Get Price in 2 Min' : '2 Dakikada Fiyat Al')
-    : t.nav.quote;
 
   const [animState, setAnimState] = useState<'idle' | 'transforming' | 'swimming'>('idle');
   const { selected: selectedContainer, pick: pickContainer } = useContainerAutoplay('40hc');
@@ -47,8 +33,7 @@ export default function HeroSection({
 
   useEffect(() => {
     isDesktopRef.current = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches;
-    recordExperimentExposure('hero-cta-test', heroVariant);
-  }, [heroVariant]);
+  }, []);
 
   const handleQuoteClick = (e: React.MouseEvent) => {
     if (animState !== 'idle') return;
@@ -103,17 +88,6 @@ export default function HeroSection({
         <div className="max-w-[1400px] mx-auto flex flex-col lg:grid lg:grid-cols-3 items-center lg:items-start gap-8 lg:gap-5 xl:gap-8 -mt-4 lg:mt-0">
           {/* ─── COL 1: Text + Buttons ─── */}
           <div className="text-center lg:text-left lg:self-center order-1 lg:order-1">
-            {isFastPrice && (
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 mb-3 backdrop-blur-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-                <span>
-                  {locale === 'en'
-                    ? 'Live Price in 2 Min • 2–5 Day Delivery from Stock'
-                    : '2 Dakikada Güncel Fiyat • Hazır Stoktan 2–5 Günde Teslim'}
-                </span>
-              </div>
-            )}
-
             <h1 className="text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-display font-black text-white mb-4 leading-[1.1] flex flex-col drop-shadow-lg">
               <span dangerouslySetInnerHTML={{ __html: kwConfig?.heroTitle1 || t.hero.title1 }} />
               <span
@@ -130,24 +104,6 @@ export default function HeroSection({
               dangerouslySetInnerHTML={{ __html: t.hero.heroH2 }}
             />
 
-            {/* Mobil hızlı CTA (yalnızca fast-price varyantı) */}
-            {isFastPrice && (
-              <div className="mt-4 sm:hidden">
-                <a
-                  href="#quote-form"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth' });
-                    trackCTAClick('hero_mobile_fast_price', 'hero');
-                  }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 w-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl text-sm font-bold transition-colors"
-                >
-                  <span>{quoteCtaLabel}</span>
-                  <ChevronDown size={18} aria-hidden="true" />
-                </a>
-              </div>
-            )}
-
             {/* Butonlar: sadece tablet (sm) ve desktop'ta görünür */}
             <div className="hidden sm:flex flex-row items-center lg:justify-start gap-3">
               <Link
@@ -162,15 +118,11 @@ export default function HeroSection({
                   <a
                     href="#quote-form"
                     onClick={handleQuoteClick}
-                    className={`inline-flex items-center justify-center rounded-lg transition-all duration-300 px-8 py-4 w-full sm:min-w-[180px] text-white shadow-2xl text-sm font-bold group relative overflow-hidden ${
-                      isFastPrice
-                        ? 'bg-emerald-600 hover:bg-emerald-500 hover:shadow-emerald-500/40'
-                        : 'bg-primary-600 hover:bg-primary-500 hover:shadow-primary-500/50'
-                    }`}
+                    className="inline-flex items-center justify-center rounded-lg transition-all duration-300 px-8 py-4 w-full sm:min-w-[180px] bg-primary-600 hover:bg-primary-500 text-white shadow-2xl hover:shadow-primary-500/50 text-sm font-bold group relative overflow-hidden"
                   >
                     <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
                     <span className="relative z-20 flex items-center">
-                      {quoteCtaLabel}
+                      {t.nav.quote}
                       <span className="ml-2 inline-flex animate-nudge-x">
                         <ChevronRight size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                       </span>
