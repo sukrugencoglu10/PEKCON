@@ -11,14 +11,17 @@ const CONTAINER_DATA_BY_CATEGORY: Record<ContainerCategory, Array<{
   widthRatio: number;
   heightRatio: number;
   isPopular?: boolean;
+  /** data/containers içinde kaydı olmayan tipler için (değerler: data/container-dimensions) */
+  specs?: { length: number; volume: number; maxPayload: number };
 }>> = {
   standard: [
     { id: '20dc', label: "20' DC", widthRatio: 0.5,  heightRatio: 0.89 },
     { id: '40dc', label: "40' DC", widthRatio: 1.0,  heightRatio: 0.89 },
     { id: '40hc', label: "40' HC", widthRatio: 1.0,  heightRatio: 1.0, isPopular: true },
+    { id: '45hc', label: "45' HC", widthRatio: 1.12, heightRatio: 1.0 },
   ],
   reefer: [
-    { id: '20rf', label: "20' Reefer",    widthRatio: 0.5,  heightRatio: 0.90 },
+    { id: '20rf', label: "20' Reefer",    widthRatio: 0.5,  heightRatio: 0.90, specs: { length: 6.06, volume: 28, maxPayload: 20800 } },
     { id: '40rf', label: "40' HC Reefer", widthRatio: 1.0,  heightRatio: 1.0, isPopular: true },
   ],
   flat_rack: [
@@ -166,9 +169,14 @@ export default function ContainerComparison({
         </h3>
       </div>
 
-      <div className={`grid gap-2 md:gap-3 ${isWide ? 'grid-cols-3' : 'grid-cols-2'}`}>
+      <div className={`grid gap-1.5 xl:gap-2 ${isWide ? 'grid-cols-4' : 'grid-cols-2'}`}>
         {containerData.map((cd) => {
           const data = localeContainers?.find((c: any) => c.id === cd.id);
+          const specs = cd.specs ?? (data && {
+            length: data.dimensions?.external?.length,
+            volume: data.capacity?.volume,
+            maxPayload: data.capacity?.maxPayload ?? 0,
+          });
 
           return (
             <button
@@ -176,7 +184,7 @@ export default function ContainerComparison({
               key={cd.id}
               onClick={() => onSelect?.(cd.id as ContainerType)}
               aria-pressed={selected === cd.id}
-              className={`relative text-left border rounded-xl p-2.5 md:p-3 transition-all duration-200 group cursor-pointer ${
+              className={`relative text-left border rounded-xl p-2 xl:p-2.5 transition-all duration-200 group cursor-pointer ${
                 isDark
                   ? selected === cd.id
                     ? 'bg-white/15 border-primary-400 shadow-md ring-2 ring-primary-400/30'
@@ -208,19 +216,19 @@ export default function ContainerComparison({
                 {cd.label}
               </p>
 
-              {data && (
+              {specs && (
                 <div className="space-y-1.5">
                   <div className={`flex items-center gap-1.5 text-xs ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
                     <Ruler size={12} className={`flex-shrink-0 ${accentTextClass}`} aria-hidden="true" />
-                    <span className="truncate">{data.dimensions?.external?.length}m</span>
+                    <span className="truncate">{specs.length}m</span>
                   </div>
                   <div className={`flex items-center gap-1.5 text-xs ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
                     <Box size={12} className={`flex-shrink-0 ${accentTextClass}`} aria-hidden="true" />
-                    <span className="truncate">{data.capacity?.volume} m&sup3;</span>
+                    <span className="truncate">{specs.volume} m&sup3;</span>
                   </div>
                   <div className={`flex items-center gap-1.5 text-xs ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
                     <Weight size={12} className={`flex-shrink-0 ${accentTextClass}`} aria-hidden="true" />
-                    <span className="truncate">{((data.capacity?.maxPayload ?? 0) / 1000).toFixed(1)}t</span>
+                    <span className="truncate">{(specs.maxPayload / 1000).toFixed(1)}t</span>
                   </div>
                 </div>
               )}

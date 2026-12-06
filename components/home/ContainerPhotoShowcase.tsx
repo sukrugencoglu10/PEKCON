@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import type { ContainerType } from './KonteynerScene';
 
-const AUTOPLAY_ORDER: ContainerType[] = ['40hc', '20dc', '40dc'];
+const AUTOPLAY_ORDER: ContainerType[] = ['40hc', '20dc', '40dc', '45hc'];
 const AUTOPLAY_MS = 4000;
 
 export function useContainerAutoplay(initial: ContainerType = '40hc') {
@@ -34,17 +34,35 @@ export function useContainerAutoplay(initial: ContainerType = '40hc') {
 }
 
 const PHOTOS = {
-  '20dc': { src: '/konteyner/20dc.webp', label: "20' DC", width: 900, height: 836, scale: 0.78 },
-  '40dc': { src: '/konteyner/40dc.webp', label: "40' DC", width: 900, height: 675, scale: 1 },
-  '40hc': { src: '/konteyner/40hc.webp', label: "40' HC", width: 900, height: 755, scale: 1 },
+  '20dc': { src: '/konteyner/20dc.webp', scale: 0.78 },
+  '40dc': { src: '/konteyner/40dc.webp', scale: 1 },
+  '40hc': { src: '/konteyner/40hc.webp', scale: 1 },
+  '45hc': { src: '/konteyner/45hc.webp', scale: 1 },
+  reefer: { src: '/konteyner/40rf.webp', scale: 1 },
+  openTop: { src: '/konteyner/40ot.webp', scale: 1 },
+  flatRack: { src: '/konteyner/40fr.webp', scale: 1 },
 } as const;
+
+const LABELS: Record<ContainerType, string> = {
+  '20dc': "20' DC",
+  '40dc': "40' DC",
+  '40hc': "40' HC",
+  '45hc': "45' HC",
+  '20rf': "20' Reefer",
+  '40rf': "40' HC Reefer",
+  '20fr': "20' Flat Rack",
+  '40fr': "40' Flat Rack",
+  '20ot': "20' Open Top",
+  '40ot': "40' Open Top",
+};
 
 type PhotoKey = keyof typeof PHOTOS;
 
 export function photoKeyFor(type: ContainerType): PhotoKey {
-  if (type.startsWith('20')) return '20dc';
-  if (type === '40hc' || type === '45hc' || type === '40rf') return '40hc';
-  return '40dc';
+  if (type.endsWith('rf')) return 'reefer';
+  if (type.endsWith('ot')) return 'openTop';
+  if (type.endsWith('fr')) return 'flatRack';
+  return type as '20dc' | '40dc' | '40hc' | '45hc';
 }
 
 export default function ContainerPhotoShowcase({
@@ -59,6 +77,7 @@ export default function ContainerPhotoShowcase({
   const isLight = variant === 'light';
   const key = photoKeyFor(containerType);
   const photo = PHOTOS[key];
+  const label = LABELS[containerType];
 
   return (
     <div className="relative w-full h-[200px] md:h-[280px] flex items-center justify-center select-none">
@@ -79,8 +98,8 @@ export default function ContainerPhotoShowcase({
             src={photo.src}
             alt={
               locale === 'en'
-                ? `${photo.label} shipping container for sale - PEKCON`
-                : `Satılık ${photo.label} yük konteyneri - PEKCON`
+                ? `${label} shipping container for sale - PEKCON`
+                : `Satılık ${label} yük konteyneri - PEKCON`
             }
             fill
             quality={75}
@@ -98,14 +117,14 @@ export default function ContainerPhotoShowcase({
 
       {/* Seçili tip rozeti */}
       <span
-        key={`label-${key}`}
+        key={`label-${containerType}`}
         className={`absolute top-2 left-2 md:top-3 md:left-3 rounded-full px-3 py-1 text-xs md:text-sm font-bold shadow transition-opacity duration-300 ${
           isLight
             ? 'bg-white/90 border border-primary-200 text-primary-700'
             : 'bg-white/15 border border-white/25 text-white'
         }`}
       >
-        {photo.label}
+        {label}
       </span>
     </div>
   );

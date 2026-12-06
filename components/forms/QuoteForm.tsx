@@ -380,6 +380,13 @@ export default function QuoteForm({
 
   const phoneRegistration = register('phone');
 
+  const selectChip = (chip: (typeof CONTAINER_TYPE_CHIPS)[number]) => {
+    setValue('containerCategory', chip.category, { shouldDirty: true });
+    setValue('containerType', chip.type, { shouldDirty: true });
+    // Zaten seçili kutucuğa yeniden tıklanınca form değeri değişmez; görseli yine de güncelle
+    onContainerTypeChange?.(FORM_TO_SCENE_TYPE[chip.category]?.[chip.type] ?? null);
+  };
+
   return (
     <div ref={formTopRef} className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
       <form
@@ -440,10 +447,7 @@ export default function QuoteForm({
                   <button
                     key={chip.id}
                     type="button"
-                    onClick={() => {
-                      setValue('containerCategory', chip.category, { shouldDirty: true });
-                      setValue('containerType', chip.type, { shouldDirty: true });
-                    }}
+                    onClick={() => selectChip(chip)}
                     className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
                       active
                         ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
@@ -463,10 +467,7 @@ export default function QuoteForm({
                   <button
                     key={chip.id}
                     type="button"
-                    onClick={() => {
-                      setValue('containerCategory', chip.category, { shouldDirty: true });
-                      setValue('containerType', chip.type, { shouldDirty: true });
-                    }}
+                    onClick={() => selectChip(chip)}
                     className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
                       active
                         ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
