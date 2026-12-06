@@ -70,6 +70,9 @@ const WHATSAPP_CHIPS = [
   { id: '40dc', label: "40' DC", trMsg: "Merhaba, 40' DC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 40' DC container?" },
   { id: '40hc', label: "40' HC", trMsg: "Merhaba, 40' HC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 40' HC container?" },
   { id: '45hc', label: "45' HC", trMsg: "Merhaba, 45' HC satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?", enMsg: "Hello, could you share the current price and photos for a 45' HC container?" },
+  { id: 'reefer', label: 'Reefer', trMsg: 'Merhaba, Reefer (soğutmalı) satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?', enMsg: 'Hello, could you share the current price and photos for a Reefer container?' },
+  { id: 'opentop', label: 'Open Top', trMsg: 'Merhaba, Open Top (üstü açılır) satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?', enMsg: 'Hello, could you share the current price and photos for an Open Top container?' },
+  { id: 'flatrack', label: 'Flat Rack', trMsg: 'Merhaba, Flat Rack satılık konteyner güncel fiyatını ve fotoğraflarını öğrenebilir miyim?', enMsg: 'Hello, could you share the current price and photos for a Flat Rack container?' },
 ];
 
 const WHATSAPP_SVG_PATH =
@@ -293,15 +296,16 @@ export default async function ContainersForSaleContent({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-                  {WHATSAPP_CHIPS.map((chip) => (
+                {/* 7 tip: üstte 4, altta 3 (teklif formundaki düzenle aynı) */}
+                <div className="grid grid-cols-12 gap-1.5 sm:gap-2 mb-4">
+                  {WHATSAPP_CHIPS.map((chip, i) => (
                     <a
                       key={chip.id}
                       href={`https://wa.me/905427179357?text=${encodeURIComponent(locale === 'tr' ? chip.trMsg : chip.enMsg)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cta-location={`price_box_chip_${chip.id}`}
-                      className="flex items-center justify-center gap-1.5 rounded-xl border border-green-200 bg-green-50/70 hover:bg-green-100 hover:border-green-400 text-dark-900 font-bold text-sm py-2.5 px-3 transition-colors"
+                      className={`${i < 4 ? 'col-span-3' : 'col-span-4'} flex items-center justify-center rounded-xl border border-green-200 bg-green-50/70 hover:bg-green-100 hover:border-green-400 text-dark-900 font-bold text-sm whitespace-nowrap py-3 sm:py-2.5 px-1 sm:px-3 transition-colors`}
                     >
                       <span>{chip.label}</span>
                     </a>
@@ -325,7 +329,7 @@ export default async function ContainersForSaleContent({
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href={c.quoteHref}
-                  className="inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 font-semibold text-sm px-6 py-2.5 rounded-xl shadow transition-all"
+                  className="btn-siren inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 font-semibold text-sm px-6 py-2.5 rounded-xl shadow transition-all"
                 >
                   <FileText size={16} /> {c.ctaQuote}
                 </Link>
@@ -342,7 +346,7 @@ export default async function ContainersForSaleContent({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href={c.quoteHref}
-                  className="inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 hover:border-red-700 font-bold text-base px-8 py-3.5 rounded-xl shadow-lg transition-all hover:scale-[1.02]"
+                  className="btn-siren inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 hover:border-red-700 font-bold text-base px-8 py-3.5 rounded-xl shadow-lg transition-all hover:scale-[1.02]"
                 >
                   <FileText size={18} /> {c.ctaQuote}
                 </Link>
