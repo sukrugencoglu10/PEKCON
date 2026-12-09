@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   {locale === 'tr' ? "WhatsApp'tan Yazın" : 'Message on WhatsApp'}
                 </span>
                 <span className="block text-sm text-white/85">
-                  0542 717 93 57 · {locale === 'tr' ? '7/24 fiyat & fotoğraf' : 'Price & photos 24/7'}
+                  0542 717 93 57 · {locale === 'tr' ? 'Fiyat & fotoğraf al' : 'Get price & photos'}
                 </span>
               </span>
             </a>
