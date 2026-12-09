@@ -30,8 +30,11 @@ const STICKY_BAR_VARIANTS = ['control', 'whatsapp-bar'] as const;
 
 export const salesPriceBoxVariantFor = (visitorId: string) =>
   assignVariant(SALES_PRICE_BOX_KEY, visitorId, SALES_PRICE_BOX_VARIANTS);
-export const stickyBarVariantFor = (visitorId: string) =>
-  assignVariant(STICKY_BAR_KEY, visitorId, STICKY_BAR_VARIANTS);
+// Test #3 (alt çubukta WhatsApp) 09.12.2026'da sonlandırıldı: herkes kontrol
+// (Hemen Ara + Teklif Al, WhatsApp yüzen butonda) görür. Middleware mevcut
+// whatsapp-bar çerezlerini de bir sonraki istekte 'control' ile değiştirir.
+export const stickyBarVariantFor = (_visitorId: string): (typeof STICKY_BAR_VARIANTS)[number] =>
+  'control';
 
 function splitDecide<T extends string>(key: string, variants: readonly [T, T]) {
   return ({ entities }: { entities?: FlagEntities }): T => {

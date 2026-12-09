@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, FileText, Package, Phone } from 'lucide-react';
 import { trackStickyBarEvent } from '@/lib/gtm';
-import { readClientCookie, recordExperimentExposure } from '@/lib/ab-tracking';
+import { readClientCookie } from '@/lib/ab-tracking';
 import { AB_STICKY_BAR_COOKIE } from '@/lib/ab-constants';
 import type { StickyBarVariant } from '@/flags';
 
@@ -73,7 +73,7 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
   const impressionFiredRef = useRef(false);
   useEffect(() => {
     if (shown) {
-      recordExperimentExposure('sticky-bar-test', variant);
+      // Test #3 sonlandı (09.12.2026); maruz kalma kaydı artık gönderilmiyor.
       if (!impressionFiredRef.current) {
         impressionFiredRef.current = true;
         trackStickyBarEvent('impression', locale);
