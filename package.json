@@ -17,7 +17,6 @@
     "node": ">=20.9.0"
   },
   "dependencies": {
-    "@flags-sdk/vercel": "^1.6.2",
     "@libsql/client": "^0.17.2",
     "@vercel/toolbar": "^0.2.8",
     "flags": "^4.6.1",
