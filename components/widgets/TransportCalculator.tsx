@@ -225,9 +225,9 @@ export default function TransportCalculator({ locale = 'tr' }: { locale?: Locale
             <Calculator size={15} />
             {locale === 'tr' ? 'Ücretsiz Araç' : 'Free Tool'}
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">
             {c.title}
-          </h2>
+          </h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">{c.subtitle}</p>
         </motion.div>
 

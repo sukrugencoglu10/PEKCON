@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     return {
       title: 'Konteyner Nakliye Maliyet Hesaplayıcı | Ücretsiz Araç | PEKCON',
       description: 'Konteyner nakliye maliyetinizi anlık hesapla. Rota, konteyner tipi ve ağırlığa göre tahmini taşıma ücreti öğrenin. Ücretsiz ve anlık sonuç.',
-      alternates: { canonical: 'https://pekcon.com/tr/maliyet-hesaplayici', languages: { 'tr': 'https://pekcon.com/tr/maliyet-hesaplayici', 'en': 'https://pekcon.com/en/cost-calculator' } },
+      alternates: { canonical: 'https://pekcon.com/tr/maliyet-hesaplayici', languages: { 'tr-TR': 'https://pekcon.com/tr/maliyet-hesaplayici', 'en-US': 'https://pekcon.com/en/cost-calculator', 'x-default': 'https://pekcon.com/tr/maliyet-hesaplayici' } },
       openGraph: {
         title: 'Konteyner Nakliye Maliyet Hesaplayıcı | PEKCON',
         description: 'Konteyner nakliye maliyetinizi anlık hesaplaın.',
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: 'Container Shipping Cost Calculator | Free Tool | PEKCON',
     description: 'Calculate your container shipping cost instantly. Get estimated freight rates by route, container type and weight. Free and instant results.',
-    alternates: { canonical: 'https://pekcon.com/en/cost-calculator', languages: { 'tr': 'https://pekcon.com/tr/maliyet-hesaplayici', 'en': 'https://pekcon.com/en/cost-calculator' } },
+    alternates: { canonical: 'https://pekcon.com/en/cost-calculator', languages: { 'tr-TR': 'https://pekcon.com/tr/maliyet-hesaplayici', 'en-US': 'https://pekcon.com/en/cost-calculator', 'x-default': 'https://pekcon.com/tr/maliyet-hesaplayici' } },
     openGraph: {
       title: 'Container Shipping Cost Calculator | PEKCON',
       description: 'Calculate your container shipping cost instantly with our free tool.',

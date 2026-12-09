@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     return {
       title: 'İletişim | Konteyner Fiyatı Öğren & Teklif Al | PEKCON',
       description: 'PEKCON ile iletişime geçin. Konteyner satış ve lojistik hizmetleri için teklif alın. 7/24 WhatsApp destek: 0542 717 93 57.',
-      alternates: { canonical: 'https://pekcon.com/tr/iletisim', languages: { 'tr': 'https://pekcon.com/tr/iletisim', 'en': 'https://pekcon.com/en/contact' } },
+      alternates: { canonical: 'https://pekcon.com/tr/iletisim', languages: { 'tr-TR': 'https://pekcon.com/tr/iletisim', 'en-US': 'https://pekcon.com/en/contact', 'x-default': 'https://pekcon.com/tr/iletisim' } },
       openGraph: {
         title: 'İletişim | Konteyner Fiyatı Öğren & Teklif Al | PEKCON',
         description: 'Konteyner satış ve lojistik hizmetleri için teklif alın. 7/24 WhatsApp destek.',
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: 'Contact Us | Get Container Price & Quote | PEKCON',
     description: 'Contact PEKCON for container sales and logistics services. Get a free quote. 24/7 WhatsApp support: +90 542 717 93 57.',
-    alternates: { canonical: 'https://pekcon.com/en/contact', languages: { 'tr': 'https://pekcon.com/tr/iletisim', 'en': 'https://pekcon.com/en/contact' } },
+    alternates: { canonical: 'https://pekcon.com/en/contact', languages: { 'tr-TR': 'https://pekcon.com/tr/iletisim', 'en-US': 'https://pekcon.com/en/contact', 'x-default': 'https://pekcon.com/tr/iletisim' } },
     openGraph: {
       title: 'Contact Us | Get Container Price & Quote | PEKCON',
       description: 'Get a free quote for container sales and logistics services.',

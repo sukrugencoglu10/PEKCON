@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     return {
       title: 'Hakkımızda | PEKCON Konteyner & Lojistik',
       description: '2009\'den bu yana Türkiye\'nin güvenilir konteyner ve lojistik çözüm ortağı PEKCON. 500+ mutlu müşteri, 1000+ tamamlanan proje ve 15+ yıllık sektör deneyimi.',
-      alternates: { canonical: 'https://pekcon.com/tr/hakkimizda', languages: { 'tr': 'https://pekcon.com/tr/hakkimizda', 'en': 'https://pekcon.com/en/about' } },
+      alternates: { canonical: 'https://pekcon.com/tr/hakkimizda', languages: { 'tr-TR': 'https://pekcon.com/tr/hakkimizda', 'en-US': 'https://pekcon.com/en/about', 'x-default': 'https://pekcon.com/tr/hakkimizda' } },
       openGraph: {
         title: 'Hakkımızda | PEKCON Konteyner & Lojistik',
         description: '2009\'den bu yana Türkiye\'nin güvenilir konteyner ve lojistik çözüm ortağı.',
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: 'About Us | PEKCON Container & Logistics',
     description: 'PEKCON – Your trusted container and logistics partner since 2009. 500+ clients, 1000+ completed projects, 15+ years of industry expertise in Turkey and globally.',
-    alternates: { canonical: 'https://pekcon.com/en/about', languages: { 'tr': 'https://pekcon.com/tr/hakkimizda', 'en': 'https://pekcon.com/en/about' } },
+    alternates: { canonical: 'https://pekcon.com/en/about', languages: { 'tr-TR': 'https://pekcon.com/tr/hakkimizda', 'en-US': 'https://pekcon.com/en/about', 'x-default': 'https://pekcon.com/tr/hakkimizda' } },
     openGraph: {
       title: 'About Us | PEKCON Container & Logistics',
       description: 'Your trusted container and logistics partner since 2009.',

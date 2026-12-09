@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
       ? "Konteyner Ölçüleri ve Tipleri – 20'lik, 40'lık, HC, Reefer | PEKCON"
       : "Container Dimensions & Types – 20ft, 40ft, HC, Reefer | PEKCON",
     description: locale === 'tr'
-      ? "20'lik, 40'lık, 40 HC, 45 HC, Reefer, Open Top ve Flat Rack konteynerlerin dış/iç ölçüleri, kapı açıklığı, hacim (m³), boş ağırlık ve azami yük kapasitesi. Palet yerleşim planları ve SSS."
-      : 'External/internal dimensions, door opening, volume (m³), tare weight and max payload for 20ft, 40ft, 40 HC, 45 HC, Reefer, Open Top and Flat Rack containers. Pallet loading plans and FAQ.',
+      ? "20'lik, 40'lık, 40 HC, 45 HC, Reefer, Open Top ve Flat Rack konteyner iç/dış ölçüleri, hacim (m³), boş ağırlık, yük kapasitesi ve palet planları."
+      : 'Internal/external dimensions, volume (m³), tare weight, payload and pallet plans for 20ft, 40ft, 40 HC, 45 HC, Reefer, Open Top and Flat Rack.',
     alternates: {
       canonical: locale === 'tr' ? 'https://pekcon.com/tr/konteynerler' : 'https://pekcon.com/en/containers',
       languages: { 'tr-TR': 'https://pekcon.com/tr/konteynerler', 'en-US': 'https://pekcon.com/en/containers', 'x-default': 'https://pekcon.com/tr/konteynerler' },
@@ -49,6 +49,9 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
       <BreadcrumbJsonLd locale={locale} slug="konteynerler" />
       <div className="relative z-10 max-w-7xl mx-auto space-y-14 md:space-y-20">
         <div className="space-y-6 md:space-y-10">
+          <h1 className="text-3xl md:text-5xl font-display font-black text-dark-900 text-center">
+            {locale === 'tr' ? 'Konteyner Ölçüleri ve Tipleri' : 'Container Dimensions & Types'}
+          </h1>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-3 sm:gap-4 shadow-sm">
             <p className="flex-1 text-sm md:text-base text-amber-900 leading-relaxed">
               {locale === 'tr' ? (

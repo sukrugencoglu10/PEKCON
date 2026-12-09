@@ -18,11 +18,11 @@ export function buildSalesMetadata(locale: Locale): Metadata {
     : 'https://pekcon.com/en/containers-for-sale';
   return {
     title: isTr
-      ? 'Satılık Konteyner Fiyatları – Sıfır & İkinci El | 20ft, 40ft, 40HC | PEKCON'
-      : 'Shipping Containers for Sale – New & Used | 20ft, 40ft, 40HC | PEKCON',
+      ? 'Satılık Konteyner Fiyatları – Sıfır & İkinci El | PEKCON'
+      : 'Shipping Containers for Sale – New & Used | PEKCON',
     description: isTr
-      ? "Satılık gemi konteyneri: sıfır ve ikinci el 20ft, 40ft, 40 HC, 45 HC, Reefer, Open Top ve Flat Rack. CSC plakalı, cargo worthy konteynerler için 24 saatte teklif. Türkiye'den 100+ ülkeye tedarik."
-      : 'Shipping containers for sale: new and used 20ft, 40ft, 40 HC, 45 HC, Reefer, Open Top and Flat Rack. CSC-plated, cargo-worthy units with a quote in 24 hours. Supply to 100+ countries from Türkiye.',
+      ? 'Sıfır ve ikinci el 20ft, 40ft, 40 HC, Reefer, Open Top ve Flat Rack satılık konteyner. CSC plakalı, cargo worthy; 24 saatte fiyat teklifi.'
+      : 'New and used 20ft, 40ft, 40 HC, Reefer, Open Top and Flat Rack containers for sale. CSC-plated, cargo worthy; price quote in 24 hours.',
     alternates: {
       canonical,
       languages: {
@@ -55,6 +55,8 @@ type Content = {
   processTitle: string;
   process: { step: string; title: string; desc: string }[];
   specsLink: string;
+  faqTitle: string;
+  faq: { q: string; a: string }[];
   quoteHref: string;
   specsHref: string;
 };
@@ -148,6 +150,29 @@ function buildContent(
         { step: '3', title: 'Teslimat', desc: 'Onay sonrası hazır stoktan 2–5 iş günü içinde teslimat sağlanır.' },
       ],
       specsLink: 'Tüm konteyner ölçüleri ve teknik tablosunu inceleyin',
+      faqTitle: 'Satılık Konteyner Hakkında Sık Sorulanlar',
+      faq: [
+        {
+          q: 'Sıfır ve ikinci el konteyner arasındaki fark nedir?',
+          a: 'Sıfır (üretim) konteyner hiç kullanılmamış, fabrika çıkışlıdır; uzun ömür, kusursuz görünüm ve modifikasyon için en iyi seçimdir. İkinci el konteyner daha uygun maliyetlidir; PEKCON’un ikinci el konteynerleri CSC plakalı ve cargo worthy sertifikalıdır, depolama ve tek yön taşımacılık için ekonomik bir çözümdür.',
+        },
+        {
+          q: "20'lik mi 40'lık mı konteyner almalıyım?",
+          a: "20' DC yaklaşık 33 m³ hacim ve 28 ton civarı yük kapasitesiyle ağır ve genel kuru yük için idealdir. 40' DC yaklaşık 68 m³ hacim sunar; hacimli yükler için uygundur. Hacimli ama hafif yükler için 30 cm daha yüksek olan 40' HC (~76 m³) tercih edilir. Tüm ölçüler için konteyner ölçüleri sayfamıza bakabilirsiniz.",
+        },
+        {
+          q: 'İkinci el konteyner alırken nelere dikkat etmeliyim?',
+          a: 'Konteynerin CSC plakasının bulunmasına, su ve rüzgar geçirmez (wind & watertight) olmasına ve taşımacılığa uygun (cargo worthy) durumda olmasına dikkat edin. Satın almadan önce güncel stok fotoğraflarını WhatsApp üzerinden gönderiyoruz; konteyneri görerek karar verebilirsiniz.',
+        },
+        {
+          q: 'Satılık konteyner ne kadar sürede teslim edilir?',
+          a: 'Teklifiniz 24 saat içinde hazırlanır. Onayın ardından hazır stoktaki konteynerler 2–5 iş günü içinde teslim edilir. Sıfır üretim veya özel talepler için süre siparişe göre belirlenir.',
+        },
+        {
+          q: 'Konteyneri depo olarak kullanabilir miyim?',
+          a: 'Evet. Su geçirmez yapısı sayesinde ikinci el konteynerler şantiye, tarım, işletme ve kişisel depolama için sık tercih edilen, ekonomik bir çözümdür.',
+        },
+      ],
       quoteHref,
       specsHref,
     };
@@ -204,6 +229,29 @@ function buildContent(
       { step: '3', title: 'Delivery', desc: 'After approval, delivery is made from stock within 2–5 business days.' },
     ],
     specsLink: 'See the full container dimensions and technical table',
+    faqTitle: 'Containers for Sale: Frequently Asked Questions',
+    faq: [
+      {
+        q: 'What is the difference between a new and a used container?',
+        a: 'A new (one-trip) container is factory-fresh and never used — the best choice for long life, flawless appearance and modification. A used container is more cost-effective; PEKCON’s used containers are CSC-plated and cargo-worthy certified, an economical solution for storage and one-way transport.',
+      },
+      {
+        q: 'Should I buy a 20ft or a 40ft container?',
+        a: "A 20' DC offers about 33 m³ and roughly 28 t payload, ideal for heavy and general dry cargo. A 40' DC offers about 68 m³ for voluminous cargo. For voluminous but light cargo, the 40' HC is 30 cm taller (~76 m³). See our container dimensions page for full specs.",
+      },
+      {
+        q: 'What should I check when buying a used container?',
+        a: 'Make sure it has a CSC plate, is wind & watertight and is cargo worthy. Before you buy, we send current stock photos on WhatsApp so you can decide having seen the container.',
+      },
+      {
+        q: 'How long does delivery take?',
+        a: 'Your quote is prepared within 24 hours. After approval, in-stock containers are delivered within 2–5 business days. Factory-new or custom orders are scheduled per order.',
+      },
+      {
+        q: 'Can I use a container for storage?',
+        a: 'Yes. Being watertight, used containers are a popular, economical storage solution for construction sites, farms, businesses and personal use.',
+      },
+    ],
     quoteHref,
     specsHref,
   };
@@ -244,6 +292,16 @@ export default async function ContainersForSaleContent({
     url: `${baseUrl}/${c.slug === 'satilik-konteyner' ? 'tr/satilik-konteyner' : 'en/containers-for-sale'}`,
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   const defaultWaHref = `https://wa.me/905427179357?text=${encodeURIComponent(
     locale === 'tr'
       ? 'Merhaba, güncel konteyner fiyatlarını öğrenmek istiyorum.'
@@ -254,6 +312,7 @@ export default async function ContainersForSaleContent({
     <div className="min-h-screen bg-white">
       <ABExposureTracker experimentKey="sales-price-box-test" variant={priceBoxVariant} />
       <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd locale={locale} slug={c.slug} />
 
       {/* Hero */}
@@ -464,6 +523,25 @@ export default async function ContainersForSaleContent({
                 <h3 className="font-bold text-dark-900 text-lg mb-2">{p.title}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{p.desc}</p>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-display font-black text-dark-900 text-center mb-10">{c.faqTitle}</h2>
+          <div className="space-y-3">
+            {c.faq.map((item) => (
+              <details
+                key={item.q}
+                className="group bg-white rounded-xl border border-gray-200 hover:border-primary-300 transition-colors overflow-hidden"
+              >
+                <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between font-semibold text-dark-900 text-base md:text-lg select-none">
+                  <span>{item.q}</span>
+                  <span className="ml-4 text-primary-600 text-2xl leading-none transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <div className="px-5 pb-5 pt-0 text-gray-700 leading-relaxed">{item.a}</div>
+              </details>
             ))}
           </div>
         </section>

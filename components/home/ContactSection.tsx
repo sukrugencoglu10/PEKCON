@@ -102,7 +102,8 @@ export default function ContactSection({ locale = 'tr' }: { locale?: Locale }) {
 
           {/* Heading — centered */}
           <div className="space-y-3 text-center">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-primary-500 leading-tight lg:whitespace-nowrap">
+            {/* Sayfanın tek başlığı: bu bileşen yalnızca /teklif-al'da kullanılıyor */}
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-primary-500 leading-tight lg:whitespace-nowrap">
               {isTr ? (
                 <>
                   Doğru Konteyner,{' '}
@@ -114,7 +115,7 @@ export default function ContactSection({ locale = 'tr' }: { locale?: Locale }) {
                   <span className="text-red-600 italic">Trusted Solution.</span>
                 </>
               )}
-            </h2>
+            </h1>
             <p className="text-gray-500 text-sm leading-relaxed max-w-md mx-auto">
               {isTr
                 ? 'Satılık konteyner ihtiyaçlarınız için 15 yılı aşkın sektör deneyimimizle yanınızdayız. Uzman ekibimizden hemen fiyat teklifi alın.'

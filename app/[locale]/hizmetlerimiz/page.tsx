@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     return {
       title: 'Lojistik Hizmetlerimiz | Denizyolu, Karayolu, Demiryolu | PEKCON',
       description: 'FCL/LCL denizyolu taşımacılığı, karayolu TIR, demiryolu ve intermodal taşımacılık hizmetleri. Gümrük işlemleri ve kapıdan kapıya teslimat. Ücretsiz teklif alın.',
-      alternates: { canonical: 'https://pekcon.com/tr/hizmetlerimiz', languages: { 'tr': 'https://pekcon.com/tr/hizmetlerimiz', 'en': 'https://pekcon.com/en/services' } },
+      alternates: { canonical: 'https://pekcon.com/tr/hizmetlerimiz', languages: { 'tr-TR': 'https://pekcon.com/tr/hizmetlerimiz', 'en-US': 'https://pekcon.com/en/services', 'x-default': 'https://pekcon.com/tr/hizmetlerimiz' } },
       openGraph: {
         title: 'Lojistik Hizmetlerimiz | Denizyolu, Karayolu, Demiryolu | PEKCON',
         description: 'FCL/LCL denizyolu, karayolu TIR, demiryolu ve intermodal taşımacılık hizmetleri.',
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: 'Logistics Services | Sea, Road & Rail Freight | PEKCON',
     description: 'FCL/LCL sea freight, road freight (TIR), rail and intermodal transport services. Customs clearance and door-to-door delivery. Get a free quote.',
-    alternates: { canonical: 'https://pekcon.com/en/services', languages: { 'tr': 'https://pekcon.com/tr/hizmetlerimiz', 'en': 'https://pekcon.com/en/services' } },
+    alternates: { canonical: 'https://pekcon.com/en/services', languages: { 'tr-TR': 'https://pekcon.com/tr/hizmetlerimiz', 'en-US': 'https://pekcon.com/en/services', 'x-default': 'https://pekcon.com/tr/hizmetlerimiz' } },
     openGraph: {
       title: 'Logistics Services | Sea, Road & Rail Freight | PEKCON',
       description: 'FCL/LCL sea freight, road freight, rail and intermodal transport services.',
