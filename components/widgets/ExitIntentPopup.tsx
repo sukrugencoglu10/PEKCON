@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { X } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations, type Locale } from '@/lib/i18n';
+import { CONTACTED_EVENT, hasContactedRecently } from '@/lib/gtm';
 
 const COOKIE_NAME = 'pekcon_exit_shown';
 const DISMISSED_NAME = 'pekcon_exit_dismissed';
@@ -11,7 +12,20 @@ const DISMISSED_NAME = 'pekcon_exit_dismissed';
 export default function ExitIntentPopup({ locale = 'tr' }: { locale?: Locale }) {
   const [show, setShow] = useState(false);
   const [hasTriggered, setHasTriggered] = useState(false);
+  // WhatsApp / telefon / form ile iletişime geçen ziyaretçiye pop-up gösterilmez
+  const contactedRef = useRef(false);
   const t = getTranslations(locale);
+
+  useEffect(() => {
+    const onContacted = () => {
+      contactedRef.current = true;
+      setShow(false);
+    };
+    window.addEventListener(CONTACTED_EVENT, onContacted);
+    return () => window.removeEventListener(CONTACTED_EVENT, onContacted);
+  }, []);
+
+  const isContacted = () => contactedRef.current || hasContactedRecently();
   const e = t.exitPopup;
 
   const wasDismissed = useCallback(() => {
@@ -53,14 +67,14 @@ export default function ExitIntentPopup({ locale = 'tr' }: { locale?: Locale }) 
   };
 
   useEffect(() => {
-    if (wasDismissed() || wasRecentlyShown()) return;
+    if (wasDismissed() || wasRecentlyShown() || isContacted()) return;
 
     let removeMouseLeave: (() => void) | undefined;
     let removeVisibility: (() => void) | undefined;
 
     const minTimeTimer = setTimeout(() => {
       const handleMouseLeave = (ev: MouseEvent) => {
-        if (ev.clientY <= 0 && !hasTriggered) {
+        if (ev.clientY <= 0 && !hasTriggered && !isContacted()) {
           setHasTriggered(true);
           setShow(true);
         }
@@ -72,11 +86,12 @@ export default function ExitIntentPopup({ locale = 'tr' }: { locale?: Locale }) 
 
     const mobileTimer = setTimeout(() => {
       const handleVisibility = () => {
-        if (document.visibilityState === 'hidden' && !hasTriggered) {
+        if (document.visibilityState === 'hidden' && !hasTriggered && !isContacted()) {
           setHasTriggered(true);
           const handleReturn = () => {
             if (document.visibilityState === 'visible') {
-              setShow(true);
+              // WhatsApp'a / aramaya gidip dönen ziyaretçi: gösterme
+              if (!isContacted()) setShow(true);
               document.removeEventListener('visibilitychange', handleReturn);
             }
           };

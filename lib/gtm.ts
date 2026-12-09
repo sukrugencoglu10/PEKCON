@@ -44,6 +44,31 @@ const getExperimentParams = (): Record<string, string> => {
   }
 };
 
+// "İletişime geçti" işareti: WhatsApp / telefon tıklaması veya form gönderiminden
+// sonra çıkış pop-up'ı gösterilmez (mobilde WhatsApp'tan dönen ziyaretçi sekmeye
+// geri döndüğü için pop-up'ı tetikliyordu).
+export const CONTACTED_KEY = 'pekcon_contacted_at';
+export const CONTACTED_EVENT = 'pekcon-contacted';
+const CONTACTED_TTL_MS = 24 * 60 * 60 * 1000;
+
+export const markContacted = () => {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(CONTACTED_KEY, Date.now().toString());
+  } catch { /* ignore */ }
+  window.dispatchEvent(new Event(CONTACTED_EVENT));
+};
+
+export const hasContactedRecently = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    const at = parseInt(localStorage.getItem(CONTACTED_KEY) || '', 10);
+    return !Number.isNaN(at) && Date.now() - at < CONTACTED_TTL_MS;
+  } catch {
+    return false;
+  }
+};
+
 // Base tracking function (dataLayer + gtag)
 export const trackEvent = (event: string, data: Record<string, any> = {}) => {
   if (typeof window === 'undefined') return;
@@ -83,6 +108,7 @@ export const trackLeadConversion = (formData: QuoteFormData) => {
 // WhatsApp conversion — Google Ads conversion event
 export const trackWhatsAppConversion = (locale: string) => {
   if (typeof window === 'undefined') return;
+  markContacted();
 
   // localStorage'dan UTM / gclid verilerini oku
   const tracking = (() => {
@@ -121,6 +147,7 @@ export const trackWhatsAppConversion = (locale: string) => {
 // Google Ads telefon dönüşümüne iletir.
 export const trackPhoneClick = (phoneNumber: string, ctaLocation: string) => {
   if (typeof window === 'undefined') return;
+  markContacted();
   trackEvent('phone_click', {
     method: 'phone',
     phone_number: phoneNumber,
@@ -164,6 +191,7 @@ export const estimateLeadValue = (formData: QuoteFormData): number => {
 };
 
 export const trackQuoteFormSubmit = (formData: QuoteFormData) => {
+  markContacted();
   // Split fullName into first and last name for Enhanced Conversions
   const nameParts = formData.fullName?.split(' ') || [];
   const firstName = nameParts[0] || '';

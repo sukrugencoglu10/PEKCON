@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { trackPhoneClick } from '@/lib/gtm';
+import { markContacted, trackPhoneClick } from '@/lib/gtm';
 
 export default function AnalyticsEvents() {
   useEffect(() => {
@@ -88,6 +88,8 @@ export default function AnalyticsEvents() {
         // Kendi ölçümünü yapan linkler (ör. yüzen WhatsApp butonu) burada
         // tekrar sayılmaz; aksi halde whatsapp_click iki kez gider.
         if (link.dataset.waTracked === 'self') return;
+
+        markContacted();
 
         if (typeof window.dataLayer !== 'undefined') {
              window.dataLayer.push({
