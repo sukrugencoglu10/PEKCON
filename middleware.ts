@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { precompute } from 'flags/next';
+import { serialize } from 'flags/next';
 import { getKeywordConfig } from '@/lib/keyword-config';
 import {
   AB_COOKIE_NAME,
   AB_STICKY_BAR_COOKIE,
 } from '@/lib/ab-constants';
 import { getOrGenerateVisitorId } from '@/lib/ab-visitor';
-import { salesPageFlags, stickyBarTest } from '@/flags';
+import { salesPageFlags, salesPriceBoxVariantFor, stickyBarVariantFor } from '@/flags';
 
 const locales = ['tr', 'en'];
 const defaultLocale = 'tr';
+
+// Varyantlar ziyaretçi kimliğinden doğrudan hesaplanır (flags.ts). Eskiden
+// flag'ler middleware'de istek olmadan çağrılıyordu: identify çerezi göremiyor,
+// her istekte rastgele kimlik üretiyor, aynı ziyaretçi farklı varyant görüyordu.
 
 const COOKIE_OPTS = {
   path: '/',
@@ -79,7 +83,7 @@ export async function middleware(request: NextRequest) {
   const keyword = request.nextUrl.searchParams.get('keyword');
   if (homeMatch && keyword && getKeywordConfig(homeMatch[1], keyword)) {
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const stickyVariant = await stickyBarTest();
+    const stickyVariant = stickyBarVariantFor(visitorId);
     const url = request.nextUrl.clone();
     url.pathname = `/${homeMatch[1]}/k/${keyword}`;
     return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
@@ -90,10 +94,8 @@ export async function middleware(request: NextRequest) {
   const isEnSales = pathname === '/en/containers-for-sale' || pathname === '/en/containers-for-sale/';
   if (isTrSales || isEnSales) {
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const [code, stickyVariant] = await Promise.all([
-      precompute(salesPageFlags),
-      stickyBarTest(),
-    ]);
+    const stickyVariant = stickyBarVariantFor(visitorId);
+    const code = await serialize(salesPageFlags, [salesPriceBoxVariantFor(visitorId)]);
     const url = request.nextUrl.clone();
     url.pathname = `/${isTrSales ? 'tr' : 'en'}/satilik-konteyner/v/${code}`;
     return attachAbCookies(request, NextResponse.rewrite(url), visitorId, stickyVariant);
@@ -106,7 +108,7 @@ export async function middleware(request: NextRequest) {
 
   if (pathnameHasLocale) {
     const visitorId = await getOrGenerateVisitorId(request.cookies, request.headers);
-    const stickyVariant = await stickyBarTest();
+    const stickyVariant = stickyBarVariantFor(visitorId);
     return attachAbCookies(request, NextResponse.next(), visitorId, stickyVariant);
   }
 

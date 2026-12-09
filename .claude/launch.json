@@ -7,6 +7,12 @@
       "runtimeArgs": ["/c", "npm", "run", "dev"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "PEKCON Prod",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "npx", "next", "start", "-p", "3001"],
+      "port": 3001
     }
   ]
 }

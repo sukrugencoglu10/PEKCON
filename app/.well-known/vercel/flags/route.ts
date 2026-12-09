@@ -1,7 +1,7 @@
-import { createFlagsDiscoveryEndpoint } from 'flags/next';
-import { getProviderData } from '@flags-sdk/vercel';
-import * as flags from '../../../../flags';
+import { createFlagsDiscoveryEndpoint, getProviderData } from 'flags/next';
+import { salesPriceBoxTest, stickyBarTest } from '../../../../flags';
 
+// Flag tanımları yerelden okunur (Vercel Flags API'sine istek atılmaz).
 export const GET = createFlagsDiscoveryEndpoint(async () => {
-  return getProviderData(flags);
+  return getProviderData({ salesPriceBoxTest, stickyBarTest });
 });
