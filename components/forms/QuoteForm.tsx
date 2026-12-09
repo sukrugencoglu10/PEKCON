@@ -18,7 +18,6 @@ import {
   trackFormError,
   trackFormStarted,
   trackFormAbandoned,
-  trackAddToCart,
   trackFormFieldDwell,
 } from '@/lib/gtm';
 
@@ -336,8 +335,9 @@ export default function QuoteForm({
 
       // Fire tracking only after successful submission
       const trackingPayload = { ...data, email: payload.email };
+      // Not: add_to_cart artık gönderilmiyor; sitede sepet yok ve form gönderimini
+      // form_submit/generate_lead ile çift sayıyordu.
       trackQuoteFormSubmit(trackingPayload);
-      trackAddToCart(trackingPayload);
       trackLeadConversion(trackingPayload);
 
       setSubmitStatus('success');

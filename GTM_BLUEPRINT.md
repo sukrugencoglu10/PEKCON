@@ -92,7 +92,6 @@ last_name         → (Enhanced Conversions)
 
 **Ayrıca tetiklenir:**
 - `generate_lead` (GA4) — currency, value, method, user_type
-- `add_to_cart` (GA4) — ecommerce formatında
 - Meta Pixel `Lead` eventi (client-side + CAPI server-side)
 
 ---

@@ -10,7 +10,9 @@
 //   whatsapp_click → GA4 - WhatsApp Click
 //   form_submit    → GA4 - Generate Lead (Main Site)  (GA4'e generate_lead olarak)
 //   generate_lead  → form_submit üzerinden zaten gidiyor; doğrudan göndermek çift sayar
-//   add_to_cart / cta_click / form_abandoned / scroll_depth → aynı adlı GA4 etiketleri
+//   cta_click / form_abandoned / scroll_depth → aynı adlı GA4 etiketleri
+//   add_to_cart    → artık gönderilmiyor (form gönderimini çift sayıyordu);
+//                    GTM'deki "GA4 - Add to Cart" etiketi kaldırılabilir
 //   phone_click    → GA4 - Phone Click + Google Ads telefon dönüşümü
 //   form_started   → GA4 - Form Started
 const GTM_HANDLED_EVENTS = new Set([
@@ -273,21 +275,6 @@ export const trackViewItem = (containerType: string, containerCategory: string) 
         item_id: containerType,
         item_name: `Container ${containerType}`,
         item_category: containerCategory,
-      },
-    ],
-  });
-};
-
-export const trackAddToCart = (formData: QuoteFormData) => {
-  trackEvent('add_to_cart', {
-    currency: 'TRY',
-    value: estimateLeadValue(formData),
-    items: [
-      {
-        item_id: formData.containerType || 'unknown',
-        item_name: `Container ${formData.containerType || 'unknown'}`,
-        item_category: formData.containerCategory,
-        quantity: formData.quantity,
       },
     ],
   });

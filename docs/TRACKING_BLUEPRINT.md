@@ -55,7 +55,6 @@ window.dataLayer.push({
 | Event | Tür | Tetiklenme |
 |-------|-----|-----------|
 | `generate_lead` | GA4 Standard | Yalnızca teklif formu gönderimi |
-| `add_to_cart` | GA4 Standard | Form submit (estimated value) |
 | `view_item` | GA4 Standard | Konteyner tipi görüntüleme |
 | `begin_checkout` | GA4 Standard | Teklif akışı başlatma |
 | `scroll_depth` | Custom | 25%, 50%, 75%, 90%, 100% |
