@@ -345,12 +345,16 @@ export default async function ContainersForSaleContent({
             <>
               {/* Varyant B: WhatsApp öncelikli fiyat kutusu + hızlı tip seçimi */}
               <div className="mx-auto max-w-2xl rounded-2xl bg-white/95 border-2 border-green-400 shadow-2xl p-5 sm:p-6 text-left">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-green-100 text-green-800 text-xs font-bold px-3 py-1">
+                {/* Mobilde de tek satır: rozetin uzun kısmı yalnızca sm+ ekranda */}
+                <div className="flex flex-wrap min-[360px]:flex-nowrap items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-green-100 text-green-800 text-xs font-bold px-3 py-1 whitespace-nowrap">
                     <span className="w-2 h-2 rounded-full bg-green-600 animate-pulse" aria-hidden="true" />
-                    {locale === 'tr' ? 'Stoklar Güncel • 2 Dakikada Fiyat & Fotoğraf' : 'Live Stock • Price & Photos in 2 Min'}
+                    {locale === 'tr' ? 'Stoklar Güncel' : 'Live Stock'}
+                    <span className="hidden sm:inline">
+                      {locale === 'tr' ? '• 2 Dakikada Fiyat & Fotoğraf' : '• Price & Photos in 2 Min'}
+                    </span>
                   </span>
-                  <span className="text-xs font-medium text-gray-500">
+                  <span className="text-xs font-medium text-gray-500 whitespace-nowrap">
                     {locale === 'tr' ? 'Hangi boyu arıyorsunuz?' : 'Which size do you need?'}
                   </span>
                 </div>
@@ -376,7 +380,7 @@ export default async function ContainersForSaleContent({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="price_box_hero"
-                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-base px-6 py-3.5 shadow-md transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-[15px] sm:text-base min-[360px]:whitespace-nowrap px-4 sm:px-6 py-3.5 shadow-md transition-colors"
                 >
                   <svg viewBox="0 0 24 24" className="w-5 h-5 flex-shrink-0" fill="currentColor" aria-hidden="true">
                     <path d={WHATSAPP_SVG_PATH} />

@@ -72,7 +72,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         opens: '09:00',
         closes: '18:00',
       },
@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   {locale === 'tr' ? "WhatsApp'tan Yazın" : 'Message on WhatsApp'}
                 </span>
                 <span className="block text-sm text-white/85">
-                  0542 717 93 57 · {locale === 'tr' ? 'Fiyat & fotoğraf al' : 'Get price & photos'}
+                  0542 717 93 57 · {locale === 'tr' ? 'Fiyat & Fotoğraf Al' : 'Get Price & Photos'}
                 </span>
               </span>
             </a>
@@ -146,7 +146,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   {locale === 'tr' ? 'Hemen Arayın' : 'Call Us Now'}
                 </span>
                 <span className="block text-sm text-white/85">
-                  +90 (212) 297 97 58 · {locale === 'tr' ? 'Hafta içi 09:00–18:00' : 'Weekdays 09:00–18:00'}
+                  {locale === 'tr' ? 'Pazar hariç 09:00–18:00' : 'Mon–Sat 09:00–18:00'}
                 </span>
               </span>
             </a>
