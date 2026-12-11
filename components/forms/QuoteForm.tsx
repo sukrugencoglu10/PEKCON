@@ -577,6 +577,10 @@ export default function QuoteForm({
           {isSubmitting ? f.submitting : f.submit}
         </Button>
 
+        <p className="text-xs text-gray-500 text-center leading-relaxed">
+          {f.dataNotice}
+        </p>
+
         {submitStatus === 'error' && (
           <div className="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm text-center animate-fade-in">
             {f.error}
