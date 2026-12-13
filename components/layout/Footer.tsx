@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 import { getTranslations, type Locale } from '@/lib/i18n';
 import FooterLogo from './FooterLogo';
 
@@ -10,30 +10,22 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Şirket */}
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center md:items-start">
             <FooterLogo />
-            <div className="flex space-x-6">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-dark-700 hover:text-primary-600 transition-colors p-1"
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <Instagram size={22} aria-hidden="true" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-dark-700 hover:text-primary-600 transition-colors p-1"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <Linkedin size={22} aria-hidden="true" />
-              </a>
-            </div>
+            <p className="text-sm text-gray-600 text-center md:text-left mb-4 max-w-xs">
+              {locale === 'en'
+                ? 'New & used CSC-certified shipping containers and global logistics solutions.'
+                : 'Sıfır ve ikinci el CSC sertifikalı yük konteynerleri ve küresel lojistik çözümleri.'}
+            </p>
+            <a
+              href="https://wa.me/905427179357"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-green-50 border border-green-200 px-3.5 py-2 text-sm font-semibold text-green-800 hover:bg-green-100 transition-colors"
+            >
+              <MessageCircle size={17} aria-hidden="true" />
+              <span>{locale === 'en' ? 'WhatsApp Support Line' : 'WhatsApp Destek Hattı'}</span>
+            </a>
           </div>
 
           {/* Hizmetler */}
@@ -108,9 +100,9 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
                 >
                   <MapPin size={20} className="text-primary-600 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true" />
                   <span className="text-dark-700 group-hover:text-primary-600 transition-colors text-center md:text-left">
-                    Dap vadi, Merkez mh. Seçkin sokak<br />
-                    no2-4a iç kapı:172, Z Ofis<br />
-                    34406 Kağıthane/İstanbul
+                    Dap Vadi, Merkez Mah. Seçkin Sok.<br />
+                    No: 2-4A İç Kapı: 172, Z Ofis<br />
+                    34406 Kağıthane / İstanbul
                   </span>
                 </Link>
               </li>

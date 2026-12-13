@@ -25,10 +25,11 @@ export default function ContainerTypeCards({ types, locale }: { types: Container
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {types.map((t) => {
+        {types.map((t, cardIdx) => {
           const gallery = t.images && t.images.length > 0 ? t.images : t.image ? [t.image] : [];
           const activeIdx = gallery.length > 0 ? (slideIndexes[t.name] ?? 0) % gallery.length : 0;
           const activeSrc = gallery[activeIdx];
+          const isOrphanLast = cardIdx === types.length - 1 && types.length % 3 === 1;
 
           const open = () =>
             setSelected({
@@ -37,7 +38,7 @@ export default function ContainerTypeCards({ types, locale }: { types: Container
               images: gallery.length > 0 ? gallery : undefined,
               initialIndex: activeIdx,
               type: t.type,
-              desc: gallery.length > 0 ? undefined : t.desc,
+              desc: t.desc,
             });
 
           const stepSlide = (delta: number) => {
@@ -51,7 +52,9 @@ export default function ContainerTypeCards({ types, locale }: { types: Container
             <article
               key={t.name}
               onClick={open}
-              className="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:border-primary-300 transition-shadow p-5 cursor-pointer flex flex-col"
+              className={`group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:border-primary-300 transition-all p-5 cursor-pointer flex flex-col ${
+                isOrphanLast ? 'lg:col-start-2' : ''
+              }`}
             >
               {activeSrc && (
                 <div className="relative w-full aspect-[16/10] mb-4 rounded-xl overflow-hidden bg-gray-100">
@@ -134,7 +137,11 @@ export default function ContainerTypeCards({ types, locale }: { types: Container
                   </button>
                 </h3>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">{t.desc}</p>
+              <p className="text-sm text-gray-600 leading-relaxed flex-grow">{t.desc}</p>
+              <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-sm font-semibold text-primary-600 group-hover:text-secondary-500 transition-colors">
+                <span>{locale === 'tr' ? 'İncele & Fiyat Al' : 'View & Get Price'}</span>
+                <ChevronRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+              </div>
             </article>
           );
         })}

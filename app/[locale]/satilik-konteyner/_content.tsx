@@ -137,7 +137,7 @@ function buildContent(
         'Sıfır ve ikinci el seçenekleriyle her bütçeye uygun stok',
         '24 saat içinde net teklif, hazır stoktan 2–5 iş gününde teslimat',
         'Türkiye genelinde ve 100+ ülkeye lojistik desteğiyle tedarik',
-        '20 yılı aşkın tecrübe ve küresel depo ağı',
+        '15 yılı aşkın tecrübe ve küresel depo ağı',
       ],
       priceTitle: 'Satılık Konteyner Fiyatları',
       priceBody:
@@ -216,7 +216,7 @@ function buildContent(
       'New and used options to suit every budget',
       'Clear quote within 24 hours, delivery in 2–5 business days from stock',
       'Supply across Türkiye and to 100+ countries with logistics support',
-      'Over 20 years of experience and a global depot network',
+      'Over 15 years of experience and a global depot network',
     ],
     priceTitle: 'Shipping Container Prices',
     priceBody:
@@ -316,7 +316,7 @@ export default async function ContainersForSaleContent({
       <BreadcrumbJsonLd locale={locale} slug={c.slug} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-dark-900 pt-28 md:pt-32 pb-16 px-4">
+      <section className="relative overflow-hidden bg-dark-900 pt-12 md:pt-16 pb-16 px-4">
         <Image
           src="/satilik-konteyner-hero.jpg"
           alt=""
@@ -392,7 +392,7 @@ export default async function ContainersForSaleContent({
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href={c.quoteHref}
-                  className="btn-siren inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 font-semibold text-sm px-6 py-2.5 rounded-xl shadow transition-all"
+                  className="inline-flex items-center gap-2 bg-secondary-500 border border-secondary-500 text-white hover:bg-secondary-600 font-semibold text-sm px-6 py-2.5 rounded-xl shadow transition-all"
                 >
                   <FileText size={16} /> {c.ctaQuote}
                 </Link>
@@ -409,7 +409,7 @@ export default async function ContainersForSaleContent({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href={c.quoteHref}
-                  className="btn-siren inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 hover:border-red-700 font-bold text-base px-8 py-3.5 rounded-xl shadow-lg transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 bg-secondary-500 border border-secondary-500 text-white hover:bg-secondary-600 hover:border-secondary-600 font-bold text-base px-8 py-3.5 rounded-xl shadow-lg transition-all hover:scale-[1.02]"
                 >
                   <FileText size={18} /> {c.ctaQuote}
                 </Link>

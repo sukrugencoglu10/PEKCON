@@ -7,23 +7,8 @@
     overflow-x: hidden;
     max-width: 100%;
   }
-  /* Scale down the entire site by replacing the root font-size on desktop.
-     Since Tailwind uses 'rem' for everything, changing the root font size from 16px to 11px
-     effectively applies a ~68% zoom-out universally without breaking standard CSS layouts. */
   html {
-    font-size: 16px; /* Mobil için varsayılan büyüklük korunsun */
-  }
-  
-  @media (min-width: 1024px) {
-    html {
-      font-size: 10px; /* Masaüstünde biraz daha küçültme (~%62 zoom out) */
-    }
-  }
-
-  @media (min-width: 1536px) {
-    html {
-      font-size: 11px; /* 2K ve üzeri çok geniş ekranlarda dengeli küçültme */
-    }
+    font-size: 16px;
   }
 }
 @layer utilities {
@@ -144,42 +129,7 @@
   }
 }
 
-/* Polis sireni efekti: kırmızı ve mavi ışık katmanları sırayla yanar.
-   Sadece opacity canlandırılır. Saniyede 3'ten fazla yanıp sönme ışığa duyarlı
-   kişilerde nöbet tetikleyebilir (WCAG 2.3.1); süreyi 0.7s altına düşürmeyin. */
-@keyframes siren {
-  0%, 40% { opacity: 1; }
-  50%, 90% { opacity: 0; }
-  100% { opacity: 1; }
-}
-.btn-siren {
-  position: relative;
-  isolation: isolate;
-}
-.btn-siren::before,
-.btn-siren::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  animation: siren 1s linear infinite;
-}
-.btn-siren::before {
-  background: #dc2626;
-  box-shadow: 0 0 10px 2px rgba(255, 60, 60, 0.95), 0 0 32px 10px rgba(255, 30, 30, 0.65);
-}
-.btn-siren::after {
-  background: #1d4ed8;
-  box-shadow: 0 0 10px 2px rgba(70, 130, 255, 0.95), 0 0 32px 10px rgba(40, 100, 255, 0.7);
-  animation-delay: -0.5s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .btn-siren::before,
-  .btn-siren::after,
   .animate-cta-sweep,
   .animate-nudge-x,
   .animate-nudge-y,

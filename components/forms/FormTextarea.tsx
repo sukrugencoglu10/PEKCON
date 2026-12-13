@@ -12,6 +12,7 @@ const FormTextarea = forwardRef<HTMLTextAreaElement, FormTextareaProps>(
   ({ className, label, error, id, ...props }, ref) => {
     const generatedId = useId();
     const textareaId = id ?? generatedId;
+    const errorId = `${textareaId}-error`;
 
     return (
       <div className="w-full">
@@ -23,6 +24,8 @@ const FormTextarea = forwardRef<HTMLTextAreaElement, FormTextareaProps>(
         <textarea
           id={textareaId}
           ref={ref}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           className={cn(
             'w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all resize-none',
             error && 'border-red-500 focus:border-red-500 focus:ring-red-200',
@@ -31,7 +34,11 @@ const FormTextarea = forwardRef<HTMLTextAreaElement, FormTextareaProps>(
           rows={4}
           {...props}
         />
-        {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+        {error && (
+          <p id={errorId} role="alert" className="mt-1 text-sm text-red-600">
+            {error}
+          </p>
+        )}
       </div>
     );
   }

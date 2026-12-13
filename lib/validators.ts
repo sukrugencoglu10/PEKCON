@@ -13,7 +13,7 @@ export const quoteFormSchema = z.object({
   region: z.string().optional(),
   fullName: z.string().min(2, 'Ad soyad gereklidir'),
   companyName: z.string().optional(),
-  phone: z.string().regex(/^\+90[0-9]{10}$/, '+90 ile başlayan 10 haneli numara giriniz'),
+  phone: z.string().regex(/^\+[1-9][0-9]{6,14}$/, 'Geçerli bir telefon numarası giriniz (örn. +905XXXXXXXXX)'),
   // E-posta isteğe bağlı: boş bırakılabilir, doldurulursa geçerli olmalı
   email: z.union([z.literal(''), z.string().trim().email('Geçerli bir e-posta adresi giriniz')]).optional(),
   notes: z.string().optional(),
@@ -45,7 +45,7 @@ export const contactFormSchema = z.object({
 
 // Yarım kalan teklif formu: kullanıcı telefonunu yazıp formu göndermeden ayrıldığında
 export const partialQuoteSchema = z.object({
-  phone: z.string().regex(/^\+90[0-9]{10}$/),
+  phone: z.string().regex(/^\+[1-9][0-9]{6,14}$/),
   fullName: z.string().max(100).optional(),
   containerCategory: z.string().max(40).optional(),
   containerType: z.string().max(20).optional(),

@@ -60,7 +60,7 @@ const CONTAINER_TYPE_CHIPS: {
   { id: 'FLATRACK', prefillKey: 'FLATRACK', labelTr: 'Flat Rack', labelEn: 'Flat Rack', category: 'flat_rack', type: '40' },
 ];
 
-const VALID_PHONE = /^\+90[0-9]{10}$/;
+const VALID_PHONE = /^\+[1-9][0-9]{6,14}$/;
 
 function readTrackingData(): Record<string, string> {
   try {
@@ -134,7 +134,7 @@ export default function QuoteForm({
       transactionType: 'purchase',
       containerCategory: 'standard_cargo',
       quantity: 1,
-      phone: '+90',
+      phone: locale === 'en' ? '+' : '+90',
       email: '',
     },
     mode: 'onTouched',
@@ -341,18 +341,6 @@ export default function QuoteForm({
       trackLeadConversion(trackingPayload);
 
       setSubmitStatus('success');
-
-      // Başarı mesajından sonra formu yeni bir oturum olarak sıfırla
-      setTimeout(() => {
-        reset();
-        setShowDetails(false);
-        interactedRef.current = false;
-        submittedRef.current = false;
-        exitHandledRef.current = false;
-        eventIdRef.current =
-          typeof crypto !== 'undefined' ? crypto.randomUUID() : Math.random().toString(36).slice(2);
-        setSubmitStatus('idle');
-      }, 5000);
     } catch (error) {
       console.error('Form submission error:', error);
       setSubmitStatus('error');
@@ -362,18 +350,50 @@ export default function QuoteForm({
     }
   };
 
+  const handleNewRequest = () => {
+    reset();
+    setShowDetails(false);
+    interactedRef.current = false;
+    submittedRef.current = false;
+    exitHandledRef.current = false;
+    eventIdRef.current =
+      typeof crypto !== 'undefined' ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+    setSubmitStatus('idle');
+  };
+
   if (submitStatus === 'success') {
     return (
-      <div className="p-8 bg-green-50 border border-green-200 rounded-xl text-center animate-scale-in">
+      <div className="p-8 bg-green-50 border border-green-200 rounded-2xl text-center animate-scale-in">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
           <Check className="w-8 h-8 text-green-600" aria-hidden="true" />
         </div>
         <h3 className="text-2xl font-display font-bold text-green-800 mb-2">
           {f.success}
         </h3>
-        <p className="text-green-700">
+        <p className="text-green-700 mb-6">
           {t.quotePage.subtitle}
         </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={`https://wa.me/905427179357?text=${encodeURIComponent(
+              locale === 'en'
+                ? 'Hello, I just submitted a quote request on pekcon.com.'
+                : 'Merhaba, pekcon.com üzerinden teklif talebi ilettim.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-green-700 hover:bg-green-800 text-white font-semibold text-sm px-5 py-2.5 transition-colors"
+          >
+            {locale === 'en' ? 'Speed up on WhatsApp' : "WhatsApp'tan Hızlandır"}
+          </a>
+          <button
+            type="button"
+            onClick={handleNewRequest}
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg border border-green-300 bg-white hover:bg-green-100/60 text-green-800 font-semibold text-sm px-5 py-2.5 transition-colors"
+          >
+            {locale === 'en' ? 'New Quote Request' : 'Yeni Teklif İste'}
+          </button>
+        </div>
       </div>
     );
   }
@@ -395,16 +415,16 @@ export default function QuoteForm({
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
-        {/* Yalnızca satın alma hizmeti verildiği için tek seçenek: tam genişlik ve her zaman seçili */}
-        <label className="relative flex w-full items-center justify-center p-4 border-2 rounded-xl border-primary-500 bg-primary-50 text-primary-700 cursor-default">
-          <input
-            type="radio"
-            value="purchase"
-            {...register('transactionType')}
-            className="sr-only"
-          />
-          <span className="font-medium">{f.purchase}</span>
-        </label>
+        <input type="hidden" value="purchase" {...register('transactionType')} />
+
+        <div className="flex items-center justify-between gap-2 pb-1 border-b border-gray-100">
+          <p className="text-base font-display font-bold text-dark-900">
+            {locale === 'en' ? 'Get a Free Container Quote' : 'Ücretsiz Konteyner Teklifi Alın'}
+          </p>
+          <span className="text-xs font-semibold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-full whitespace-nowrap">
+            {locale === 'en' ? '24h Response' : '24 Saatte Dönüş'}
+          </span>
+        </div>
 
         {/* İletişim bilgileri en başta: en değerli bilgi önce alınır */}
         <div className="grid sm:grid-cols-2 gap-4">
@@ -417,16 +437,21 @@ export default function QuoteForm({
           />
           <FormInput
             type="tel"
-            inputMode="numeric"
+            inputMode="tel"
             autoComplete="tel"
             label={`${f.phone} *`}
-            placeholder="+90 5XX XXX XX XX"
+            placeholder={locale === 'en' ? '+44 7XXX XXXXXX' : '+90 5XX XXX XX XX'}
             {...phoneRegistration}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               let val = e.target.value;
-              if (!val.startsWith('+90')) val = '+90';
-              const digits = val.slice(3).replace(/[^0-9]/g, '').slice(0, 10);
-              e.target.value = '+90' + digits;
+              if (locale === 'tr') {
+                if (!val.startsWith('+90')) val = '+90';
+                const digits = val.slice(3).replace(/[^0-9]/g, '').slice(0, 10);
+                e.target.value = '+90' + digits;
+              } else {
+                const digits = val.replace(/[^0-9]/g, '').slice(0, 15);
+                e.target.value = '+' + digits;
+              }
               phoneRegistration.onChange(e);
             }}
             error={errors.phone?.message}
@@ -447,8 +472,9 @@ export default function QuoteForm({
                   <button
                     key={chip.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => selectChip(chip)}
-                    className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                    className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                       active
                         ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
                         : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
@@ -467,8 +493,9 @@ export default function QuoteForm({
                   <button
                     key={chip.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => selectChip(chip)}
-                    className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                    className={`rounded-lg border px-1.5 sm:px-2 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                       active
                         ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
                         : 'bg-gray-50 border-gray-200 text-dark-800 hover:border-primary-400 hover:bg-primary-50/40'
@@ -504,21 +531,39 @@ export default function QuoteForm({
             className="h-12 py-0"
             {...register('region')}
             error={errors.region?.message}
-            options={[
-              { value: '', label: f.select },
-              { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
-              { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
-              { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
-              { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
-              { value: 'mersin', label: 'Mersin' },
-              { value: 'gemlik', label: 'Bursa (Gemlik)' },
-              { value: 'iskenderun', label: 'İskenderun' },
-              { value: 'samsun', label: 'Samsun' },
-              { value: 'antalya', label: 'Antalya' },
-              { value: 'hamburg', label: 'Hamburg (Almanya)' },
-              { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
-              { value: 'diger', label: 'Diğer / Belirtilmemiş' },
-            ]}
+            options={
+              locale === 'en'
+                ? [
+                    { value: '', label: f.select },
+                    { value: 'istanbul_avrupa', label: 'Istanbul (Europe)' },
+                    { value: 'istanbul_anadolu', label: 'Istanbul (Asia)' },
+                    { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
+                    { value: 'izmir_aliaga', label: 'Izmir (Aliaga)' },
+                    { value: 'mersin', label: 'Mersin' },
+                    { value: 'gemlik', label: 'Bursa (Gemlik)' },
+                    { value: 'iskenderun', label: 'Iskenderun' },
+                    { value: 'samsun', label: 'Samsun' },
+                    { value: 'antalya', label: 'Antalya' },
+                    { value: 'hamburg', label: 'Hamburg (Germany)' },
+                    { value: 'rotterdam', label: 'Rotterdam (Netherlands)' },
+                    { value: 'diger', label: 'Other / Unspecified' },
+                  ]
+                : [
+                    { value: '', label: f.select },
+                    { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
+                    { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
+                    { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
+                    { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
+                    { value: 'mersin', label: 'Mersin' },
+                    { value: 'gemlik', label: 'Bursa (Gemlik)' },
+                    { value: 'iskenderun', label: 'İskenderun' },
+                    { value: 'samsun', label: 'Samsun' },
+                    { value: 'antalya', label: 'Antalya' },
+                    { value: 'hamburg', label: 'Hamburg (Almanya)' },
+                    { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
+                    { value: 'diger', label: 'Diğer / Belirtilmemiş' },
+                  ]
+            }
           />
         </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations, type Locale } from '@/lib/i18n';
@@ -10,7 +10,7 @@ import QuoteForm from '@/components/forms/QuoteForm';
 import ContainerComparison from './ContainerComparison';
 import { getCategoryFromType, type ContainerType } from './KonteynerScene';
 import ContainerPhotoShowcase, { useContainerAutoplay } from './ContainerPhotoShowcase';
-import { ChevronRight, ChevronDown, Ship } from 'lucide-react';
+import { ChevronRight, ChevronDown } from 'lucide-react';
 
 const MemoQuoteForm = memo(QuoteForm);
 
@@ -18,9 +18,7 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
   const t = getTranslations(locale);
   const kwConfig = getKeywordConfig(locale, keyword || null);
   const salesHref = locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`;
-  const isDesktopRef = useRef<boolean | null>(null);
 
-  const [animState, setAnimState] = useState<'idle' | 'transforming' | 'swimming'>('idle');
   const { selected: selectedContainer, pick: pickContainer } = useContainerAutoplay('40hc');
   const containerCategory = getCategoryFromType(selectedContainer);
 
@@ -31,37 +29,14 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
     [pickContainer]
   );
 
-  useEffect(() => {
-    isDesktopRef.current = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches;
-  }, []);
-
   const handleQuoteClick = (e: React.MouseEvent) => {
-    if (animState !== 'idle') return;
-
     e.preventDefault();
-
-    if (isDesktopRef.current) {
-      document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth' });
-      trackCTAClick('hero_quote_scroll', 'hero');
-      return;
-    }
-
-    setAnimState('transforming');
-
-    setTimeout(() => {
-      setAnimState('swimming');
-
-      setTimeout(() => {
-        document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth' });
-        trackCTAClick('hero_quote_ship_swim', 'hero');
-
-        setTimeout(() => setAnimState('idle'), 1500);
-      }, 1000);
-    }, 600);
+    document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth' });
+    trackCTAClick('hero_quote_scroll', 'hero');
   };
 
   return (
-    <section className="relative min-h-fit lg:min-h-screen flex items-start justify-center overflow-hidden py-10 md:py-16 lg:pt-28 lg:pb-8">
+    <section className="relative min-h-fit lg:min-h-[calc(100vh-110px)] flex items-center justify-center overflow-hidden py-10 md:py-14 lg:py-12">
       <div className="absolute inset-0">
         <Image
           src="/hero-bg.webp"
@@ -108,40 +83,24 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
             <div className="hidden sm:flex flex-row items-center lg:justify-start gap-3">
               <Link
                 href={salesHref}
-                className="inline-flex items-center justify-center rounded-lg px-8 py-4 w-full sm:w-auto sm:min-w-[180px] bg-red-600 border border-red-600 text-white hover:bg-red-700 transition-all duration-300 shadow-xl hover:shadow-red-600/30 text-sm font-bold"
+                className="inline-flex items-center justify-center rounded-lg px-6 py-3.5 w-full sm:w-auto sm:min-w-[165px] bg-secondary-500 border border-secondary-500 text-white hover:bg-secondary-600 transition-all duration-200 shadow-lg hover:shadow-secondary-500/30 text-sm font-bold whitespace-nowrap"
               >
                 {t.hero.cta3}
               </Link>
 
-              <div className="w-full sm:w-auto relative">
-                {animState === 'idle' && (
-                  <a
-                    href="#quote-form"
-                    onClick={handleQuoteClick}
-                    className="inline-flex items-center justify-center rounded-lg transition-all duration-300 px-8 py-4 w-full sm:min-w-[180px] bg-primary-600 hover:bg-primary-500 text-white shadow-2xl hover:shadow-primary-500/50 text-sm font-bold group relative overflow-hidden"
-                  >
-                    <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
-                    <span className="relative z-20 flex items-center">
-                      {t.nav.quote}
-                      <span className="ml-2 inline-flex animate-nudge-x">
-                        <ChevronRight size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
-                      </span>
-                    </span>
-                  </a>
-                )}
-                {animState === 'transforming' && (
-                  <div className="flex items-center justify-center py-4 animate-scale-in">
-                    <div className="relative">
-                      <Ship size={48} className="text-white fill-primary-400 drop-shadow-2xl" aria-hidden="true" />
-                    </div>
-                  </div>
-                )}
-                {animState === 'swimming' && (
-                  <div className="flex items-center justify-center py-4 text-primary-400 transition-transform duration-1000 translate-x-24 opacity-50">
-                    <Ship size={48} className="text-white fill-primary-400 drop-shadow-2xl" aria-hidden="true" />
-                  </div>
-                )}
-              </div>
+              <a
+                href="#quote-form"
+                onClick={handleQuoteClick}
+                className="inline-flex items-center justify-center rounded-lg transition-all duration-200 px-6 py-3.5 w-full sm:w-auto sm:min-w-[165px] bg-primary-600 hover:bg-primary-500 text-white shadow-lg hover:shadow-primary-500/40 text-sm font-bold group relative overflow-hidden whitespace-nowrap"
+              >
+                <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
+                <span className="relative z-20 flex items-center">
+                  {t.nav.quote}
+                  <span className="ml-1.5 inline-flex animate-nudge-x">
+                    <ChevronRight size={18} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
 
@@ -174,38 +133,24 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
           <div className="sm:hidden order-3 w-full flex flex-col items-center gap-3">
             <Link
               href={salesHref}
-              className="inline-flex items-center justify-center rounded-lg px-8 py-4 w-full bg-red-600 border border-red-600 text-white hover:bg-red-700 transition-all duration-300 shadow-xl hover:shadow-red-600/30 text-sm font-bold"
+              className="inline-flex items-center justify-center rounded-lg px-8 py-4 w-full bg-secondary-500 border border-secondary-500 text-white hover:bg-secondary-600 transition-all duration-200 shadow-lg text-sm font-bold"
             >
               {t.hero.cta3}
             </Link>
 
-            <div className="w-full relative">
-              {animState === 'idle' && (
-                <a
-                  href="#quote-form"
-                  onClick={handleQuoteClick}
-                  className="inline-flex items-center justify-center rounded-lg transition-all duration-300 px-8 py-4 w-full bg-primary-600 hover:bg-primary-500 text-white shadow-2xl hover:shadow-primary-500/50 text-sm font-bold group relative overflow-hidden"
-                >
-                  <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
-                  <span className="relative z-20 flex items-center justify-center">
-                    {t.nav.quote}
-                    <span className="ml-2 inline-flex animate-nudge-y">
-                      <ChevronDown size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
-                    </span>
-                  </span>
-                </a>
-              )}
-              {animState === 'transforming' && (
-                <div className="flex items-center justify-center py-4 animate-scale-in">
-                  <Ship size={48} className="text-white fill-primary-400 drop-shadow-2xl" aria-hidden="true" />
-                </div>
-              )}
-              {animState === 'swimming' && (
-                <div className="flex items-center justify-center py-4 text-primary-400 transition-transform duration-1000 translate-y-12 opacity-50">
-                  <Ship size={48} className="text-white fill-primary-400 drop-shadow-2xl rotate-90" aria-hidden="true" />
-                </div>
-              )}
-            </div>
+            <a
+              href="#quote-form"
+              onClick={handleQuoteClick}
+              className="inline-flex items-center justify-center rounded-lg transition-all duration-200 px-8 py-4 w-full bg-primary-600 hover:bg-primary-500 text-white shadow-lg text-sm font-bold group relative overflow-hidden"
+            >
+              <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
+              <span className="relative z-20 flex items-center justify-center">
+                {t.nav.quote}
+                <span className="ml-2 inline-flex animate-nudge-y">
+                  <ChevronDown size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </div>

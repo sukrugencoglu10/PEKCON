@@ -40,6 +40,28 @@ export default function ContainerQuoteModal({
     setShareMsg('');
   }, [item]);
 
+  useEffect(() => {
+    if (!item) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowLeft' && gallery.length > 1) {
+        setActiveIdx((i) => (i - 1 + gallery.length) % gallery.length);
+      } else if (e.key === 'ArrowRight' && gallery.length > 1) {
+        setActiveIdx((i) => (i + 1) % gallery.length);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [item, gallery.length, onClose]);
+
   const getShareUrl = () =>
     typeof window !== 'undefined'
       ? window.location.href
@@ -101,8 +123,9 @@ export default function ContainerQuoteModal({
             aria-label={item.name}
           >
             <button
+              type="button"
               onClick={onClose}
-              className="absolute top-3 right-3 z-20 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors"
+              className="absolute top-3 right-3 z-20 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label={isTr ? 'Kapat' : 'Close'}
             >
               <X className="w-6 h-6" />
@@ -201,7 +224,7 @@ export default function ContainerQuoteModal({
               <div className="flex flex-col gap-3">
                 <Link
                   href={quoteHref}
-                  className="inline-flex items-center justify-center rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-3 transition-colors"
+                  className="inline-flex items-center justify-center rounded-xl bg-secondary-500 hover:bg-secondary-600 text-white font-semibold px-5 py-3 transition-colors"
                 >
                   {isTr ? 'Teklif Al' : 'Get a Quote'}
                 </Link>

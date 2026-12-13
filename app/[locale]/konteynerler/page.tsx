@@ -31,7 +31,7 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
   const salesHref = locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`;
 
   return (
-    <div className="relative min-h-screen pt-5 md:pt-32 pb-16 px-4 overflow-hidden">
+    <div className="relative min-h-screen pt-8 md:pt-14 pb-16 px-4 overflow-x-clip">
       <div className="fixed inset-0 -z-10 pointer-events-none">
         <Image
           src="/satilik-konteyner-hero.jpg"
@@ -77,7 +77,7 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
           <div className="flex justify-center">
             <Link
               href={salesHref}
-              className="inline-flex items-center justify-center rounded-lg px-8 py-4 w-full sm:w-auto sm:min-w-[220px] bg-red-600 border border-red-600 text-white hover:bg-red-700 transition-all duration-300 shadow-xl hover:shadow-red-600/30 text-sm font-bold"
+              className="inline-flex items-center justify-center rounded-lg px-8 py-4 w-full sm:w-auto sm:min-w-[220px] bg-secondary-500 border border-secondary-500 text-white hover:bg-secondary-600 transition-all duration-200 shadow-lg text-sm font-bold"
             >
               {t.hero.cta3}
             </Link>

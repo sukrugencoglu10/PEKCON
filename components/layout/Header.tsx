@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, Phone, Mail, ChevronDown, Calculator, Layers, Lock } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronDown, Calculator, Layers, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getTranslations, type Locale } from "@/lib/i18n";
 import { trackLanguageSwitch } from "@/lib/gtm";
@@ -20,6 +20,29 @@ interface NavLink {
   href: string;
   label: string;
   dropdown?: DropdownItem[];
+}
+
+const ROUTE_PAIRS: [string, string][] = [
+  ['/tr/satilik-konteyner', '/en/containers-for-sale'],
+  ['/tr/konteynerler', '/en/containers'],
+  ['/tr/hizmetlerimiz', '/en/services'],
+  ['/tr/maliyet-hesaplayici', '/en/cost-calculator'],
+  ['/tr/hakkimizda', '/en/about'],
+  ['/tr/iletisim', '/en/contact'],
+  ['/tr/teklif-al', '/en/quote'],
+];
+
+function getLocalizedHref(pathname: string, targetLocale: 'tr' | 'en'): string {
+  const clean = pathname.replace(/\/$/, '') || '/';
+  for (const [trPath, enPath] of ROUTE_PAIRS) {
+    if (targetLocale === 'en' && (clean === trPath || clean.startsWith(`${trPath}/`))) {
+      return enPath;
+    }
+    if (targetLocale === 'tr' && (clean === enPath || clean.startsWith(`${enPath}/`))) {
+      return trPath;
+    }
+  }
+  return `/${targetLocale}`;
 }
 
 export default function Header({ locale = "tr" }: { locale?: string }) {
@@ -44,8 +67,18 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
         setOpenDropdown(null);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const servicesDropdown: DropdownItem[] = locale === 'en' ? [
@@ -72,14 +105,20 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
     },
   ];
 
+  const quoteHref = locale === 'en' ? '/en/quote' : `/${locale}/teklif-al`;
+  const trHref = getLocalizedHref(pathname, 'tr');
+  const enHref = getLocalizedHref(pathname, 'en');
+
   const navLinks: NavLink[] = locale === 'en' ? [
     { href: `/en`, label: t.nav.home },
+    { href: `/en/containers-for-sale`, label: 'For Sale' },
     { href: `/en/containers`, label: t.nav.containers },
     { href: `/en/services`, label: t.nav.services, dropdown: servicesDropdown },
     { href: `/en/about`, label: t.nav.about },
     { href: `/en/contact`, label: t.nav.contact },
   ] : [
     { href: `/${locale}`, label: t.nav.home },
+    { href: `/${locale}/satilik-konteyner`, label: 'Satılık Konteyner' },
     { href: `/${locale}/konteynerler`, label: t.nav.containers },
     { href: `/${locale}/hizmetlerimiz`, label: t.nav.services, dropdown: servicesDropdown },
     { href: `/${locale}/hakkimizda`, label: t.nav.about },
@@ -125,7 +164,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                   alt="PEKCON Container & Logistics"
                   width={207}
                   height={69}
-                  className="h-14 md:h-[70px] w-auto select-none"
+                  className="h-11 md:h-12 w-auto select-none"
                   draggable={false}
                   onDoubleClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push('/admin'); }}
                 />
@@ -150,45 +189,70 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-5" aria-label={locale === 'en' ? 'Main navigation' : 'Ana menü'} ref={dropdownRef}>
+            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label={locale === 'en' ? 'Main navigation' : 'Ana menü'} ref={dropdownRef}>
               {navLinks.map((link) => (
                 <div key={link.href} className="relative">
                   {link.dropdown ? (
                     <div
                       onMouseEnter={() => setOpenDropdown(link.href)}
                       onMouseLeave={() => setOpenDropdown(null)}
+                      onFocus={() => setOpenDropdown(link.href)}
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                          setOpenDropdown(null);
+                        }
+                      }}
                     >
-                      <Link
-                        href={link.href}
-                        className={cn(
-                          "px-3 py-1.5 text-lg rounded-md font-medium transition-all duration-300",
-                          isActive(link.href)
-                            ? "bg-secondary-500 text-white"
-                            : "text-secondary-500 hover:bg-secondary-500 hover:text-white"
-                        )}
-                      >
-                        {link.label}
-                      </Link>
+                      <div className="inline-flex items-center">
+                        <Link
+                          href={link.href}
+                          aria-haspopup="menu"
+                          aria-expanded={openDropdown === link.href}
+                          className={cn(
+                            "inline-flex items-center gap-1 px-3 py-2 text-sm xl:text-[15px] rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                            isActive(link.href)
+                              ? "bg-secondary-500 text-white"
+                              : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
+                          )}
+                        >
+                          <span>{link.label}</span>
+                          <ChevronDown
+                            size={15}
+                            aria-hidden="true"
+                            className={cn(
+                              "transition-transform duration-200",
+                              openDropdown === link.href ? "rotate-180" : ""
+                            )}
+                          />
+                        </Link>
+                      </div>
 
                       {openDropdown === link.href && (
-                        <div className="absolute top-full left-0 mt-1 min-w-[280px] bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden z-50 animate-fade-in">
-                          {link.dropdown.map((item) => (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              className={cn(
-                                "flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all duration-150",
-                                isActive(item.href)
-                                  ? "bg-secondary-50 text-secondary-600"
-                                  : "text-gray-700 hover:bg-secondary-50 hover:text-secondary-600"
-                              )}
-                            >
-                              {item.icon && (
-                                <span className="flex-shrink-0 text-secondary-500">{item.icon}</span>
-                              )}
-                              {item.label}
-                            </Link>
-                          ))}
+                        <div
+                          role="menu"
+                          className="absolute top-full left-0 pt-1 min-w-[280px] z-50 animate-fade-in"
+                        >
+                          <div className="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
+                            {link.dropdown.map((item) => (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                role="menuitem"
+                                onClick={() => setOpenDropdown(null)}
+                                className={cn(
+                                  "flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:bg-secondary-50",
+                                  isActive(item.href)
+                                    ? "bg-secondary-50 text-secondary-600"
+                                    : "text-gray-700 hover:bg-secondary-50 hover:text-secondary-600"
+                                )}
+                              >
+                                {item.icon && (
+                                  <span className="flex-shrink-0 text-secondary-500">{item.icon}</span>
+                                )}
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -196,10 +260,10 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                     <Link
                       href={link.href}
                       className={cn(
-                        "px-3 py-1.5 text-lg rounded-md font-medium transition-all duration-300",
+                        "inline-flex items-center px-3 py-2 text-sm xl:text-[15px] rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         isActive(link.href)
                           ? "bg-secondary-500 text-white"
-                          : "text-secondary-500 hover:bg-secondary-500 hover:text-white"
+                          : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
                       )}
                     >
                       {link.label}
@@ -210,10 +274,17 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
             </nav>
 
             {/* CTA & Language Switcher */}
-            <div className="hidden lg:flex items-center">
-              <div className="flex items-center space-x-2 ml-[20px]">
+            <div className="hidden lg:flex items-center gap-4">
+              <Link
+                href={quoteHref}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-secondary-500 hover:bg-secondary-600 text-white text-sm font-semibold px-4 py-2 shadow-sm hover:shadow-md transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              >
+                <FileText size={15} aria-hidden="true" />
+                <span>{t.nav.quote}</span>
+              </Link>
+              <div className="flex items-center space-x-2">
                 <Link
-                  href="/tr"
+                  href={trHref}
                   aria-label="Türkçe"
                   onClick={() => trackLanguageSwitch(locale, 'tr')}
                   className={cn(
@@ -223,10 +294,10 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                       : "border-2 border-transparent opacity-70 hover:opacity-100 hover:scale-105",
                   )}
                 >
-                  <TRFlag className="w-[36px] h-[24px]" />
+                  <TRFlag className="w-[30px] h-[20px]" />
                 </Link>
                 <Link
-                  href="/en"
+                  href={enHref}
                   aria-label="English"
                   onClick={() => trackLanguageSwitch(locale, 'en')}
                   className={cn(
@@ -236,7 +307,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                       : "border-2 border-transparent opacity-70 hover:opacity-100 hover:scale-105",
                   )}
                 >
-                  <UKFlag className="w-[36px] h-[24px]" />
+                  <UKFlag className="w-[30px] h-[20px]" />
                 </Link>
               </div>
             </div>
@@ -327,19 +398,19 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                     )}
                   </div>
                 ))}
-                <div className="flex justify-start mt-2 pt-3 border-t border-gray-100">
+                <div className="pt-3 mt-2 border-t border-gray-100">
                   <Link
-                    href="/admin"
+                    href={quoteHref}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center gap-1.5 px-2 py-1 text-xs text-gray-600 hover:text-gray-800 transition-colors"
+                    className="flex items-center justify-center gap-2 w-full rounded-lg bg-secondary-500 hover:bg-secondary-600 text-white font-semibold py-3 px-4 shadow-sm transition-colors"
                   >
-                    <Lock size={11} aria-hidden="true" />
-                    <span>Yönetici</span>
+                    <FileText size={16} aria-hidden="true" />
+                    <span>{t.nav.quote}</span>
                   </Link>
                 </div>
                 <div className="flex items-center justify-center space-x-3 mt-4">
                   <Link
-                    href="/tr"
+                    href={trHref}
                     aria-label="Türkçe"
                     className={cn(
                       "inline-flex p-0 text-sm font-medium rounded transition-all",
@@ -352,10 +423,10 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                       setIsMobileMenuOpen(false);
                     }}
                   >
-                    <TRFlag className="w-[47px] h-[31px]" />
+                    <TRFlag className="w-[40px] h-[27px]" />
                   </Link>
                   <Link
-                    href="/en"
+                    href={enHref}
                     aria-label="English"
                     className={cn(
                       "inline-flex p-0 text-sm font-medium rounded transition-all",
@@ -368,7 +439,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                       setIsMobileMenuOpen(false);
                     }}
                   >
-                    <UKFlag className="w-[47px] h-[31px]" />
+                    <UKFlag className="w-[40px] h-[27px]" />
                   </Link>
                 </div>
               </nav>

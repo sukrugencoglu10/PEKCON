@@ -5,7 +5,7 @@ import WhatsAppButton from '@/components/widgets/WhatsAppButton';
 import StickyQuoteBar from '@/components/home/StickyQuoteBar';
 import DeferredWidgets from '@/components/layout/DeferredWidgets';
 import { VercelToolbar } from '@vercel/toolbar/next';
-import { Inter, Satisfy } from 'next/font/google';
+import { Inter, Outfit, Satisfy } from 'next/font/google';
 import type { Locale } from '@/lib/i18n';
 
 export const viewport: Viewport = {
@@ -15,6 +15,13 @@ export const viewport: Viewport = {
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  weight: ['600', '700', '800', '900'],
+  subsets: ['latin'],
+  variable: '--font-outfit',
   display: 'swap',
 });
 
@@ -79,14 +86,20 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale} className={`${inter.variable} ${satisfy.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${outfit.variable} ${satisfy.variable}`}>
       <head>
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
       </head>
       <body className="font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          {locale === 'en' ? 'Skip to main content' : 'Ana içeriğe atla'}
+        </a>
         <Header locale={locale} />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer locale={locale} />
         <StickyQuoteBar locale={locale} />
         <WhatsAppButton />

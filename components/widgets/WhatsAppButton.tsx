@@ -83,7 +83,7 @@ export default function WhatsAppButton() {
         rel="noopener noreferrer"
         onClick={handleClick}
         data-wa-tracked="self"
-        className="relative w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all group md:hover:scale-110 md:active:scale-95 animate-heartbeat md:animate-none"
+        className="relative w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all group md:hover:scale-110 md:active:scale-95"
         aria-label={locale === 'en' ? 'Contact us on WhatsApp' : 'WhatsApp ile iletişime geç'}
       >
         {/* WhatsApp Logo SVG */}

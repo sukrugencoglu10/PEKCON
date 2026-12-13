@@ -65,9 +65,9 @@ export default function SegmentationCards({ locale = 'tr' }: { locale?: Locale }
                 <Link
                   href={card.href}
                   className={
-                    card.color === 'primary'
-                      ? 'inline-flex items-center justify-center rounded-lg font-medium px-6 py-3 text-base w-full bg-white border-2 border-[#aa1917] text-[#aa1917] hover:bg-[#aa1917] hover:text-white transition-all duration-300'
-                      : 'inline-flex items-center justify-center rounded-lg font-medium px-6 py-3 text-base w-full border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white transition-all duration-300'
+                    card.color === 'secondary'
+                      ? 'inline-flex items-center justify-center rounded-lg font-semibold px-6 py-3 text-base w-full bg-white border-2 border-secondary-500 text-secondary-500 hover:bg-secondary-500 hover:text-white transition-all duration-200'
+                      : 'inline-flex items-center justify-center rounded-lg font-semibold px-6 py-3 text-base w-full border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white transition-all duration-200'
                   }
                 >
                   {card.cta}

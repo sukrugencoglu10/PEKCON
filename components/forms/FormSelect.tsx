@@ -13,6 +13,7 @@ const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
   ({ className, label, error, options, id, ...props }, ref) => {
     const generatedId = useId();
     const selectId = id ?? generatedId;
+    const errorId = `${selectId}-error`;
 
     return (
       <div className="w-full">
@@ -24,6 +25,8 @@ const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
         <select
           id={selectId}
           ref={ref}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           className={cn(
             'w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all bg-white',
             error && 'border-red-500 focus:border-red-500 focus:ring-red-200',
@@ -37,7 +40,11 @@ const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
             </option>
           ))}
         </select>
-        {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+        {error && (
+          <p id={errorId} role="alert" className="mt-1 text-sm text-red-600">
+            {error}
+          </p>
+        )}
       </div>
     );
   }

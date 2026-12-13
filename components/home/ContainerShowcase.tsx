@@ -130,7 +130,7 @@ export default function ContainerShowcase({ locale = 'tr' }: { locale?: Locale }
 
                 <Link
                   href={`/${locale}/${locale === 'en' ? 'containers' : 'konteynerler'}#${container.id}`}
-                  className="mt-auto inline-flex items-center justify-center rounded-lg font-medium px-6 py-3 text-base w-full bg-red-600 text-white hover:bg-red-700 transition-all hover:shadow-xl hover:shadow-red-500/40"
+                  className="mt-auto inline-flex items-center justify-center rounded-lg font-semibold px-6 py-3 text-base w-full bg-secondary-500 text-white hover:bg-secondary-600 transition-all hover:shadow-xl hover:shadow-secondary-500/30"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {locale === 'tr' ? 'Detayları Görüntüle' : 'View Details'}
@@ -143,7 +143,7 @@ export default function ContainerShowcase({ locale = 'tr' }: { locale?: Locale }
         <div className="text-center">
           <Link
             href={locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`}
-            className="inline-flex items-center justify-center font-medium bg-[#0069b4] hover:bg-[#005490] text-white px-12 py-4 text-lg rounded-full transition-all hover:shadow-2xl hover:shadow-blue-500/40"
+            className="inline-flex items-center justify-center font-semibold bg-primary-600 hover:bg-primary-700 text-white px-10 py-4 text-base md:text-lg rounded-full transition-all hover:shadow-2xl hover:shadow-primary-500/40"
           >
             {locale === 'tr' ? 'Tüm Konteynerleri İncele' : 'Explore All Containers'}
           </Link>

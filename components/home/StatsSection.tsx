@@ -47,28 +47,40 @@ export default function StatsSection({ locale = 'tr' }: { locale?: Locale }) {
       value: 15,
       label: t.stats.experience || 'Yıl Tecrübe',
       suffix: '+',
-      description: 'Lojistik sektöründe güvenilir çözüm ortağı',
+      description:
+        locale === 'en'
+          ? 'Trusted partner in global logistics'
+          : 'Lojistik sektöründe güvenilir çözüm ortağı',
     },
     {
       id: 2,
-      value: 80,
+      value: 100,
       label: t.stats.countries || 'Ülkeye Hizmet',
       suffix: '+',
-      description: 'Dünya genelinde geniş acente ağı',
+      description:
+        locale === 'en'
+          ? 'Extensive worldwide agency network'
+          : 'Dünya genelinde geniş acente ağı',
     },
     {
       id: 3,
       value: 5000,
       label: t.stats.containers || 'Konteyner/Yıl',
       suffix: '+',
-      description: 'Yıllık ortalama konteyner hareketi',
+      description:
+        locale === 'en'
+          ? 'Average annual container volume'
+          : 'Yıllık ortalama konteyner hareketi',
     },
     {
       id: 4,
       value: 100,
       label: t.stats.satisfaction || 'Müşteri Memnuniyeti',
       suffix: '%',
-      description: 'Koşulsuz müşteri memnuniyeti ilkesi',
+      description:
+        locale === 'en'
+          ? 'Unconditional customer satisfaction'
+          : 'Koşulsuz müşteri memnuniyeti ilkesi',
     },
   ];
 
@@ -118,7 +130,7 @@ export default function StatsSection({ locale = 'tr' }: { locale?: Locale }) {
                 {stat.label}
               </h3>
 
-              <p className="text-sm text-gray-600 max-w-[200px] mx-auto hidden md:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+              <p className="text-xs md:text-sm text-gray-600 max-w-[220px] mx-auto">
                 {stat.description}
               </p>
             </div>

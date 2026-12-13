@@ -11,14 +11,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', ...props }, ref) => {
     const baseStyles =
-      'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed';
+      'inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2';
 
     const variants = {
       primary:
-        'bg-gradient-to-r from-primary-500 to-accent-500 text-white hover:shadow-lg hover:shadow-primary-500/50 hover:scale-105',
-      secondary: 'bg-secondary-500 text-white hover:bg-secondary-600 hover:scale-105',
+        'bg-secondary-500 text-white hover:bg-secondary-600 shadow-sm hover:shadow-md',
+      secondary:
+        'bg-primary-600 text-white hover:bg-primary-700 shadow-sm hover:shadow-md',
       outline:
-        'border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white',
+        'border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white',
       ghost: 'text-dark-800 hover:bg-gray-100',
     };
 

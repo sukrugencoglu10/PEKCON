@@ -15,8 +15,9 @@ const LOGOS = [
 
 function LogoItem({ name }: { name: string }) {
   return (
-    <div className="flex items-center justify-center h-12 px-8 mx-4 flex-shrink-0 select-none">
-      <span className="text-gray-600 text-sm font-semibold tracking-wider whitespace-nowrap">
+    <div className="flex items-center justify-center h-11 px-5 mx-2.5 flex-shrink-0 select-none rounded-full border border-gray-200/80 bg-gray-50/70">
+      <span className="w-1.5 h-1.5 rounded-full bg-primary-500 mr-2.5 flex-shrink-0" aria-hidden="true" />
+      <span className="text-dark-700 text-sm font-semibold tracking-wide whitespace-nowrap">
         {name}
       </span>
     </div>
@@ -34,7 +35,7 @@ export default function TrustSlider({ locale = 'tr' }: { locale?: Locale }) {
       <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-      <div className="flex animate-scroll-left">
+      <div className="flex animate-scroll-left hover:[animation-play-state:paused]">
         {items.map((logo, i) => (
           <LogoItem key={`${logo.name}-${i}`} name={logo.name} />
         ))}
