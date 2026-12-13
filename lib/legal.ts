@@ -17,7 +17,7 @@
  */
 
 export const LEGAL_INFO = {
-  companyLegalName: '[ŞİRKET TAM UNVANI]',
+  companyLegalName: 'PEKCON Denizcilik Konteyner ve Lojistik Ticaret Limited Şirketi',
   mersisNo: '[MERSİS NO]',
   address: 'Dap Vadi, Merkez Mah. Seçkin Sok. No: 2-4A İç Kapı: 172, Z Ofis, 34406 Kağıthane / İstanbul',
   email: 'info@pekcon.com',
@@ -169,8 +169,8 @@ const privacyTr: LegalDoc = {
         {
           type: 'list',
           items: [
-            'Satışa dönüşmeyen teklif talepleri: [SÜRE, ör. 2 yıl]',
-            'Satışa dönüşen müşteri kayıtları: ilgili mevzuat gereği [SÜRE, ör. 10 yıl]',
+            'Teklif talepleri: 5 yıl',
+            'Satışa dönüşen müşteri ve fatura kayıtları: ilgili mevzuat gereği 10 yıl',
             'Gönderilmemiş (yarım) form kayıtları: [SÜRE, ör. 6 ay]',
             'Çerez verileri: Çerez Politikası’nda belirtilen süreler',
           ],
@@ -332,8 +332,8 @@ const privacyEn: LegalDoc = {
         {
           type: 'list',
           items: [
-            'Quote requests that did not result in a sale: [PERIOD, e.g. 2 years]',
-            'Customer records of completed sales: as required by law [PERIOD, e.g. 10 years]',
+            'Quote requests: 5 years',
+            'Customer and invoice records of completed sales: 10 years, as required by law',
             'Unsubmitted (partial) form records: [PERIOD, e.g. 6 months]',
             'Cookie data: the periods stated in the Cookie Policy',
           ],
