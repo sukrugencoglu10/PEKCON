@@ -52,6 +52,9 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const managerLabelRef = useRef<HTMLDivElement>(null);
+  const [managerLabelLeft, setManagerLabelLeft] = useState(true);
   const pathname = usePathname();
   const router = useRouter();
   const t = getTranslations(locale as Locale);
@@ -82,6 +85,20 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  // Logo hover ismi: logonun solunda isme yetecek boşluk varsa solda, yoksa sağda göster
+  useEffect(() => {
+    const update = () => {
+      const logo = logoRef.current;
+      const label = managerLabelRef.current;
+      if (!logo || !label) return;
+      setManagerLabelLeft(logo.getBoundingClientRect().left >= label.offsetWidth + 16);
+    };
+    update();
+    document.fonts?.ready.then(update); // imza fontu yüklenince genişlik değişebilir
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [locale]);
 
   const servicesDropdown: DropdownItem[] = locale === 'en' ? [
     {
@@ -131,7 +148,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
     <header className="sticky top-0 left-0 right-0 z-50 transition-all duration-300 bg-white">
       {/* Top Bar */}
       <div className="bg-secondary-500 text-white py-2">
-        <div className="container mx-auto px-4 lg:px-12 xl:px-20">
+        <div className="container mx-auto px-4 lg:px-6 xl:px-12 2xl:px-20">
           <div className="flex flex-wrap justify-center md:justify-end items-center gap-x-4 gap-y-1 md:space-x-4 text-[12px] sm:text-[13px] md:text-sm font-medium">
             <a
               href="tel:+902122979758"
@@ -153,14 +170,14 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
 
       {/* Main Header */}
       <div className="bg-white border-b-2 border-gray-300 shadow-md py-3.5 md:py-3.5">
-        <div className="container mx-auto px-4 lg:px-12 xl:px-20">
+        <div className="container mx-auto px-4 lg:px-6 xl:px-12 2xl:px-20">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link
               href={`/${locale}`}
-              className="flex items-center p-0 m-0 overflow-visible group"
+              className="flex shrink-0 items-center p-0 m-0 overflow-visible group"
             >
-              <div className="relative origin-left flex items-center md:animate-flag-wave">
+              <div ref={logoRef} className="relative origin-left flex items-center md:animate-flag-wave">
                 <Image
                   src="/SVGpekcon_x.svg"
                   alt="PEKCON Container & Logistics"
@@ -170,8 +187,16 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                   draggable={false}
                   onDoubleClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push('/admin'); }}
                 />
-                <div className="absolute left-[105%] top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-[-10px] group-hover:translate-x-0 pointer-events-none min-w-[150px]" aria-hidden="true">
-                  <div className="flex flex-col leading-[1.1]">
+                {/* Hover'da isim logonun solunda belirir (logoya binmeden); solda yer yoksa sağda */}
+                <div
+                  ref={managerLabelRef}
+                  className={cn(
+                    "absolute top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:translate-x-0 pointer-events-none w-max",
+                    managerLabelLeft ? "right-[105%] translate-x-[10px]" : "left-[105%] translate-x-[-10px]",
+                  )}
+                  aria-hidden="true"
+                >
+                  <div className={cn("flex flex-col leading-[1.1]", managerLabelLeft && "items-end text-right")}>
                     {t.manager.split("\n").map((line, idx, arr) => (
                       <span
                         key={idx}
@@ -191,7 +216,8 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label={locale === 'en' ? 'Main navigation' : 'Ana menü'} ref={dropdownRef}>
+            {/* xl+: tüm menü butonları en geniş butonun genişliğinde (grid auto-cols-fr) */}
+            <nav className="hidden lg:flex xl:grid xl:grid-flow-col xl:auto-cols-fr items-center space-x-1 xl:space-x-0 xl:gap-0.5" aria-label={locale === 'en' ? 'Main navigation' : 'Ana menü'} ref={dropdownRef}>
               {navLinks.map((link) => (
                 <div key={link.href} className="relative">
                   {link.dropdown ? (
@@ -205,27 +231,30 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                         }
                       }}
                     >
-                      <div className="inline-flex items-center">
+                      <div className="inline-flex xl:flex items-center">
                         <Link
                           href={link.href}
                           aria-haspopup="menu"
                           aria-expanded={openDropdown === link.href}
                           className={cn(
-                            "inline-flex items-center gap-1 px-3 py-2 text-sm xl:text-[15px] rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                            "inline-flex items-center px-2 2xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] xl:w-full xl:justify-center rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                             isActive(link.href)
                               ? "bg-secondary-500 text-white"
                               : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
                           )}
                         >
-                          <span>{link.label}</span>
-                          <ChevronDown
-                            size={15}
-                            aria-hidden="true"
-                            className={cn(
-                              "transition-transform duration-200",
-                              openDropdown === link.href ? "rotate-180" : ""
-                            )}
-                          />
+                          {/* xl+: ok işareti yazının sağına asılır, böylece yazının kendisi kutuda ortalanır */}
+                          <span className="relative inline-flex items-center gap-1">
+                            {link.label}
+                            <ChevronDown
+                              size={15}
+                              aria-hidden="true"
+                              className={cn(
+                                "transition-transform duration-200 xl:absolute xl:left-full xl:top-1/2 xl:-translate-y-1/2 xl:ml-0.5",
+                                openDropdown === link.href ? "rotate-180" : ""
+                              )}
+                            />
+                          </span>
                         </Link>
                       </div>
 
@@ -262,7 +291,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                     <Link
                       href={link.href}
                       className={cn(
-                        "inline-flex items-center px-3 py-2 text-sm xl:text-[15px] rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                        "inline-flex items-center px-2 2xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] xl:w-full xl:justify-center rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         isActive(link.href)
                           ? "bg-secondary-500 text-white"
                           : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
