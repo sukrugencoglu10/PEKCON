@@ -629,7 +629,7 @@ export default function QuoteForm({
           type="submit"
           variant="primary"
           disabled={isSubmitting}
-          className="w-full"
+          className="w-full bg-gradient-to-r from-primary-500 to-accent-500 hover:from-primary-600 hover:to-accent-600 hover:shadow-lg hover:shadow-primary-500/40"
         >
           {isSubmitting ? f.submitting : f.submit}
         </Button>
