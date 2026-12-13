@@ -239,7 +239,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                           className={cn(
                             "inline-flex items-center px-2 2xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] xl:w-full xl:justify-center rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                             isActive(link.href)
-                              ? "bg-secondary-500 text-white"
+                              ? "text-secondary-600 underline decoration-2 underline-offset-[6px] decoration-secondary-500"
                               : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
                           )}
                         >
@@ -293,7 +293,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                       className={cn(
                         "inline-flex items-center px-2 2xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] xl:w-full xl:justify-center rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         isActive(link.href)
-                          ? "bg-secondary-500 text-white"
+                          ? "text-secondary-600 underline decoration-2 underline-offset-[6px] decoration-secondary-500"
                           : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
                       )}
                     >
