@@ -22,6 +22,7 @@ import EmailTemplatePreview from './EmailTemplatePreview';
 import SendProgress from './SendProgress';
 import ContainerImagesManager from './ContainerImagesManager';
 import ContainerCraneGame from './ContainerCraneGame';
+import TirBridgeGame from './TirBridgeGame';
 import type { StockRow, Contact } from '@/lib/send-session';
 
 const STEPS = [
@@ -38,6 +39,7 @@ export default function AdminDashboard() {
   const router = useRouter();
 
   const [activeSection, setActiveSection] = useState<AdminSection>('email');
+  const [activeGame, setActiveGame] = useState<'crane' | 'bridge'>('bridge');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sessionId, setSessionId] = useState('');
   const [currentStep, setCurrentStep] = useState(1);
@@ -381,19 +383,51 @@ export default function AdminDashboard() {
             </>
           ) : (
             <>
-              <div className="mb-8">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-amber-700 bg-amber-100 px-3 py-1 rounded-full mb-3">
-                  <Gamepad2 size={13} />
-                  Beta • Yalnızca Admin
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                  PEKCON Liman Vinci — Konteyner İstifleme
-                </h1>
-                <p className="text-slate-500 mt-2 text-sm sm:text-base leading-relaxed">
-                  Olgunlaştığında herkese açılabilecek PEKCON konteyner arcade oyunu.
-                </p>
+              <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-amber-700 bg-amber-100 px-3 py-1 rounded-full mb-3">
+                    <Gamepad2 size={13} />
+                    Beta • Yalnızca Admin
+                  </span>
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                    {activeGame === 'bridge'
+                      ? 'PEKCON TIR — 3. Köprü Seferi'
+                      : 'PEKCON Liman Vinci — Konteyner İstifleme'}
+                  </h1>
+                  <p className="text-slate-500 mt-1.5 text-sm sm:text-base leading-relaxed">
+                    {activeGame === 'bridge'
+                      ? 'Önce konteyneri TIR dorsesine yükle, sonra Yavuz Sultan Selim Köprüsü’nden Anadolu Yakası’na sür!'
+                      : 'Olgunlaştığında herkese açılabilecek PEKCON konteyner arcade oyunları.'}
+                  </p>
+                </div>
+
+                {/* Oyun Seçici */}
+                <div className="inline-flex rounded-xl bg-slate-200/80 p-1 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => setActiveGame('bridge')}
+                    className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+                      activeGame === 'bridge'
+                        ? 'bg-[#0069b4] text-white shadow-sm'
+                        : 'text-slate-700 hover:text-slate-900'
+                    }`}
+                  >
+                    3. Köprü TIR Seferi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveGame('crane')}
+                    className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+                      activeGame === 'crane'
+                        ? 'bg-[#0069b4] text-white shadow-sm'
+                        : 'text-slate-700 hover:text-slate-900'
+                    }`}
+                  >
+                    Liman Vinci
+                  </button>
+                </div>
               </div>
-              <ContainerCraneGame />
+              {activeGame === 'bridge' ? <TirBridgeGame /> : <ContainerCraneGame />}
             </>
           )}
         </main>
