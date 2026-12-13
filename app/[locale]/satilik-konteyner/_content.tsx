@@ -9,6 +9,7 @@ import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import CTASection from '@/components/home/CTASection';
 import ABExposureTracker from '@/components/analytics/ABExposureTracker';
 import ContainerTypeCards, { type ContainerTypeCard } from '@/components/containers/ContainerTypeCards';
+import FloatingStockWhatsAppCard from '@/components/containers/FloatingStockWhatsAppCard';
 import { getAllContainerImagesGrouped, type ContainerImageTypeKey } from '@/lib/container-images-db';
 
 export function buildSalesMetadata(locale: Locale): Metadata {
@@ -552,6 +553,7 @@ export default async function ContainersForSaleContent({
       </div>
 
       <CTASection locale={locale} />
+      <FloatingStockWhatsAppCard locale={locale} desktopOnly />
     </div>
   );
 }
