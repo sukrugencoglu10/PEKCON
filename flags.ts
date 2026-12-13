@@ -28,8 +28,10 @@ const SALES_PRICE_BOX_VARIANTS = ['control', 'whatsapp-first'] as const;
 const STICKY_BAR_KEY = 'sticky-bar-test';
 const STICKY_BAR_VARIANTS = ['control', 'whatsapp-bar'] as const;
 
-export const salesPriceBoxVariantFor = (visitorId: string) =>
-  assignVariant(SALES_PRICE_BOX_KEY, visitorId, SALES_PRICE_BOX_VARIANTS);
+// Satılık Konteyner fiyat kutusu A/B testi sonlandırıldı: herkes 7 konteyner
+// tipli büyük WhatsApp fiyat kutusunu ('whatsapp-first') görür.
+export const salesPriceBoxVariantFor = (_visitorId: string): (typeof SALES_PRICE_BOX_VARIANTS)[number] =>
+  'whatsapp-first';
 // Test #3 (alt çubukta WhatsApp) 09.12.2026'da sonlandırıldı: herkes kontrol
 // (Hemen Ara + Teklif Al, WhatsApp yüzen butonda) görür. Middleware mevcut
 // whatsapp-bar çerezlerini de bir sonraki istekte 'control' ile değiştirir.
@@ -66,13 +68,13 @@ const identify = dedupe(
 export const salesPriceBoxTest = flag<SalesPriceBoxVariant, FlagEntities>({
   key: SALES_PRICE_BOX_KEY,
   description: 'Satilik Konteyner sayfasi WhatsApp fiyat kutusu A/B testi',
-  defaultValue: 'control',
+  defaultValue: 'whatsapp-first',
   options: [
     { value: 'control', label: 'Kontrol (Mevcut)' },
     { value: 'whatsapp-first', label: 'WhatsApp Oncelikli + Tip Secimi' },
   ],
   identify,
-  decide: splitDecide(SALES_PRICE_BOX_KEY, SALES_PRICE_BOX_VARIANTS),
+  decide: () => 'whatsapp-first',
 });
 
 export const stickyBarTest = flag<StickyBarVariant, FlagEntities>({

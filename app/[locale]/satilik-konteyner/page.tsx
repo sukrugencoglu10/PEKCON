@@ -20,5 +20,5 @@ export default async function ContainersForSalePage({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  return <ContainersForSaleContent locale={locale} priceBoxVariant="control" />;
+  return <ContainersForSaleContent locale={locale} priceBoxVariant="whatsapp-first" />;
 }
