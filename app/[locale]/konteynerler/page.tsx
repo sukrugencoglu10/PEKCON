@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { getTranslations, type Locale } from '@/lib/i18n';
+import { type Locale } from '@/lib/i18n';
 import ContainerDimensionsSection from '@/components/containers/ContainerDimensionsSection';
 import ContainerSpecsTable from '@/components/containers/ContainerSpecsTable';
 import ContainerFAQ from '@/components/containers/ContainerFAQ';
+import FloatingStockWhatsAppCard from '@/components/containers/FloatingStockWhatsAppCard';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
@@ -27,8 +27,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 export default async function ContainersPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
-  const t = getTranslations(locale);
-  const salesHref = locale === 'en' ? '/en/containers-for-sale' : `/${locale}/satilik-konteyner`;
 
   return (
     <div className="relative min-h-screen pt-8 md:pt-14 pb-16 px-4 overflow-x-clip">
@@ -52,42 +50,13 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
           <h1 className="text-3xl md:text-5xl font-display font-black text-dark-900 text-center">
             {locale === 'tr' ? 'Konteyner Ölçüleri ve Tipleri' : 'Container Dimensions & Types'}
           </h1>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-3 sm:gap-4 shadow-sm">
-            <p className="flex-1 text-sm md:text-base text-amber-900 leading-relaxed">
-              {locale === 'tr' ? (
-                <>
-                  <strong>Stoklarımız anlık değişiyor.</strong> Güncel konteyner fotoğrafları ve fiyat bilgisi için bizimle WhatsApp iletişim hattımızdan hemen iletişime geçebilirsiniz.
-                </>
-              ) : (
-                <>
-                  <strong>Our stock changes constantly.</strong> For the latest container photos and pricing, contact us on our WhatsApp line.
-                </>
-              )}
-            </p>
-            <a
-              href={`https://wa.me/905427179357?text=${encodeURIComponent(locale === 'tr' ? 'Merhaba, güncel konteyner fotoğrafları ve fiyatları hakkında bilgi almak istiyorum.' : 'Hello, I would like to get the latest container photos and prices.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl bg-green-700 hover:bg-green-800 text-white font-semibold text-sm px-5 py-2.5 transition-colors whitespace-nowrap"
-            >
-              {locale === 'tr' ? "WhatsApp'tan Yazın" : 'Message on WhatsApp'}
-            </a>
-          </div>
-
-          <div className="flex justify-center">
-            <Link
-              href={salesHref}
-              className="inline-flex items-center justify-center rounded-lg px-8 py-4 w-full sm:w-auto sm:min-w-[220px] bg-secondary-500 border border-secondary-500 text-white hover:bg-secondary-600 transition-all duration-200 shadow-lg text-sm font-bold"
-            >
-              {t.hero.cta3}
-            </Link>
-          </div>
 
           <ContainerSpecsTable locale={locale} />
         </div>
         <ContainerDimensionsSection locale={locale} />
         <ContainerFAQ locale={locale} />
       </div>
+      <FloatingStockWhatsAppCard locale={locale} />
     </div>
   );
 }
