@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { type Locale } from '@/lib/i18n';
 import ContainerDimensionsSection from '@/components/containers/ContainerDimensionsSection';
+import ContainerSizeMorph from '@/components/containers/ContainerSizeMorph';
 import ContainerSpecsTable from '@/components/containers/ContainerSpecsTable';
 import ContainerFAQ from '@/components/containers/ContainerFAQ';
 import FloatingStockWhatsAppCard from '@/components/containers/FloatingStockWhatsAppCard';
@@ -59,6 +60,7 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
                 : 'Filter by category to inspect technical drawings, internal/external dimensions and pallet plans for each container type.'}
             </p>
           </div>
+          <ContainerSizeMorph locale={locale} />
           <ContainerDimensionsSection locale={locale} />
         </div>
 
