@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations, type Locale } from '@/lib/i18n';
@@ -21,6 +21,14 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
 
   const { selected: selectedContainer, pick: pickContainer } = useContainerAutoplay('40hc');
   const containerCategory = getCategoryFromType(selectedContainer);
+  const [formSpotlight, setFormSpotlight] = useState(false);
+  const spotlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
+    };
+  }, []);
 
   const handleContainerTypeChange = useCallback(
     (type: ContainerType | null | undefined) => {
@@ -31,6 +39,22 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
 
   const handleQuoteClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    const isDesktop =
+      typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+
+    if (isDesktop) {
+      setFormSpotlight(true);
+      if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
+      spotlightTimerRef.current = setTimeout(() => setFormSpotlight(false), 1200);
+
+      const firstInput = document.querySelector<HTMLInputElement>(
+        '#quote-form input[name="fullName"]'
+      );
+      firstInput?.focus({ preventScroll: true });
+      trackCTAClick('hero_quote_desktop_spotlight', 'hero');
+      return;
+    }
+
     document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth' });
     trackCTAClick('hero_quote_scroll', 'hero');
   };
@@ -110,12 +134,20 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
               <a
                 href="#quote-form"
                 onClick={handleQuoteClick}
-                className="inline-flex items-center justify-center rounded-xl transition-all duration-200 px-5 py-3 bg-primary-600 hover:bg-primary-500 text-white shadow-lg hover:shadow-primary-500/40 text-sm font-bold group relative overflow-hidden whitespace-nowrap"
+                className={`inline-flex items-center justify-center rounded-xl transition-all duration-300 px-5 py-3 bg-primary-600 hover:bg-primary-500 text-white shadow-lg hover:shadow-primary-500/40 text-sm font-bold group relative overflow-hidden whitespace-nowrap ${
+                  formSpotlight
+                    ? 'lg:scale-95 lg:ring-4 lg:ring-primary-300/70 lg:shadow-[0_0_28px_rgba(51,150,207,0.75)]'
+                    : ''
+                }`}
               >
                 <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
                 <span className="relative z-20 flex items-center">
                   {t.nav.quote}
-                  <span className="ml-1 inline-flex animate-nudge-x">
+                  <span
+                    className={`ml-1 inline-flex transition-transform duration-300 ${
+                      formSpotlight ? 'lg:translate-x-2' : 'animate-nudge-x'
+                    }`}
+                  >
                     <ChevronRight size={16} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                   </span>
                 </span>
@@ -125,9 +157,23 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
 
           {/* ─── COL 2: Compact Quote Form ─── */}
           <div className="w-full lg:col-span-4 order-4 lg:order-2" id="quote-form">
-            <div className="relative group">
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000" />
-              <div className="relative bg-white rounded-2xl shadow-2xl p-0 overflow-hidden">
+            <div
+              className={`relative group transition-transform duration-500 ease-out ${
+                formSpotlight ? 'lg:scale-[1.03]' : ''
+              }`}
+            >
+              <div
+                className={`absolute rounded-2xl blur transition-all duration-500 ${
+                  formSpotlight
+                    ? '-inset-3 bg-gradient-to-r from-primary-400 via-white/70 to-secondary-500 opacity-85'
+                    : '-inset-1.5 bg-gradient-to-r from-primary-600 to-accent-600 opacity-20 group-hover:opacity-40'
+                }`}
+              />
+              <div
+                className={`relative bg-white rounded-2xl shadow-2xl p-0 overflow-hidden transition-all duration-500 ${
+                  formSpotlight ? 'lg:ring-4 lg:ring-primary-400' : ''
+                }`}
+              >
                 <MemoQuoteForm
                   locale={locale}
                   compact
