@@ -10,6 +10,7 @@ const ContainerShowcase = dynamic(() => import('@/components/home/ContainerShowc
 const ServicesOverview = dynamic(() => import('@/components/home/ServicesOverview'));
 const FAQSection = dynamic(() => import('@/components/home/FAQSection'));
 const CTASection = dynamic(() => import('@/components/home/CTASection'));
+const FloatingStockWhatsAppCard = dynamic(() => import('@/components/containers/FloatingStockWhatsAppCard'));
 
 import { getKeywordConfig } from '@/lib/keyword-config';
 import type { Locale } from '@/lib/i18n';
@@ -183,6 +184,7 @@ export default function HomeContent({ locale, keyword }: { locale: Locale; keywo
       <ServicesOverview locale={locale} />
       <FAQSection locale={locale} />
       <CTASection locale={locale} />
+      <FloatingStockWhatsAppCard locale={locale} desktopOnly />
     </>
   );
 }

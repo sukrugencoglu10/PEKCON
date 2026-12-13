@@ -11,7 +11,13 @@ const WA_SVG_PATH =
 const BASE_OFFSET = 24;
 const GAP_ABOVE_BAR = 16;
 
-export default function FloatingStockWhatsAppCard({ locale }: { locale: Locale }) {
+export default function FloatingStockWhatsAppCard({
+  locale,
+  desktopOnly = false,
+}: {
+  locale: Locale;
+  desktopOnly?: boolean;
+}) {
   const [dismissed, setDismissed] = useState(false);
   const [barHeight, setBarHeight] = useState(0);
 
@@ -38,7 +44,7 @@ export default function FloatingStockWhatsAppCard({ locale }: { locale: Locale }
   return (
     <aside
       aria-label={isTr ? 'Güncel stok ve WhatsApp bilgisi' : 'Live stock and WhatsApp info'}
-      className="fixed left-4 sm:left-auto sm:right-6 bottom-6 sm:bottom-[104px] z-40 w-[calc(100vw-6.5rem)] sm:w-[330px] max-w-[330px] transition-transform duration-300 ease-out animate-fade-in"
+      className={`${desktopOnly ? 'hidden lg:block ' : ''}fixed left-4 sm:left-auto sm:right-6 bottom-6 sm:bottom-[104px] z-40 w-[calc(100vw-6.5rem)] sm:w-[330px] max-w-[330px] transition-transform duration-300 ease-out animate-fade-in`}
       style={{
         transform: shiftY > 0 ? `translateY(-${shiftY}px)` : undefined,
       }}
