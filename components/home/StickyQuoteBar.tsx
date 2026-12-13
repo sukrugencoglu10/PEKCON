@@ -207,7 +207,7 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
                 tabIndex={shown ? 0 : -1}
                 onClick={() => trackStickyBarEvent('cta_click', locale)}
                 aria-label={t.sales}
-                className="pointer-events-auto shadow-lg shadow-black/30 flex-1 flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-[13px] px-2.5 py-3 rounded-xl transition-colors duration-150 whitespace-nowrap"
+                className="pointer-events-auto shadow-lg shadow-black/30 flex-1 flex items-center justify-center gap-1.5 bg-white hover:bg-gray-50 border-2 border-secondary-500 text-primary-600 font-bold text-[13px] px-2.5 py-[10px] rounded-xl transition-colors duration-150 whitespace-nowrap"
               >
                 <Package size={16} className="flex-shrink-0" aria-hidden="true" />
                 <span className="relative inline-flex h-[18px] overflow-hidden items-start">
