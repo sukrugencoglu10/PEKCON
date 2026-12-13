@@ -151,18 +151,18 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
   return (
     <section
       aria-label={isTr ? 'İnteraktif konteyner ebat karşılaştırması' : 'Interactive container size comparison'}
-      className="rounded-3xl bg-gradient-to-br from-[#0A1628] via-[#0f223d] to-[#0A1628] border border-white/10 shadow-2xl p-5 sm:p-8 text-white overflow-hidden"
+      className="rounded-3xl bg-white border border-gray-200 shadow-xl p-5 sm:p-8 text-dark-900 overflow-hidden"
     >
       {/* Header + Selector Pills */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-sky-300 bg-sky-400/10 border border-sky-400/20 px-3 py-1 rounded-full mb-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1 rounded-full mb-2">
             {isTr ? 'Canlı Ölçekli Karşılaştırma' : 'Live True-to-Scale Comparison'}
           </span>
-          <h3 className="text-xl sm:text-2xl font-display font-black tracking-tight text-white">
+          <h3 className="text-xl sm:text-2xl font-display font-black tracking-tight text-dark-900">
             {isTr ? 'Konteyner Ebat Farkını Canlı Görün' : 'See Container Size Differences Live'}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+          <p className="text-xs sm:text-sm text-gray-600 mt-1">
             {isTr
               ? 'Tiplere tıklayın; konteynerin gerçek oranlarda nasıl büyüyüp küçüldüğünü izleyin.'
               : 'Click each type to watch the container smoothly grow and shrink to true scale.'}
@@ -179,10 +179,10 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                 type="button"
                 aria-pressed={selected}
                 onClick={() => handleSelect(spec.id)}
-                className={`relative px-3 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`relative px-3 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                   selected
-                    ? 'text-white shadow-lg scale-[1.03]'
-                    : 'bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10'
+                    ? 'text-white shadow-md scale-[1.03]'
+                    : 'bg-gray-100 text-dark-800 border border-gray-200 hover:bg-gray-200/80'
                 }`}
                 style={selected ? { backgroundColor: spec.color } : undefined}
               >
@@ -194,13 +194,13 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
       </div>
 
       {/* Live Morphing Blueprint Stage */}
-      <div className="relative rounded-2xl bg-slate-950/60 border border-white/10 px-4 sm:px-8 pt-8 pb-10 overflow-hidden">
-        {/* Blueprint grid background */}
+      <div className="relative rounded-2xl bg-slate-50 border border-slate-200 px-4 sm:px-8 pt-6 pb-10 overflow-hidden">
+        {/* Light blueprint grid background */}
         <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(15,23,42,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.06) 1px, transparent 1px)',
             backgroundSize: '28px 28px',
           }}
         />
@@ -216,15 +216,15 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               transition={{ duration: 0.25 }}
               className="relative z-10 mb-4 flex flex-wrap items-center justify-center sm:justify-end gap-2 text-xs font-bold"
             >
-              <span className="text-slate-400 font-medium">
+              <span className="text-slate-600 font-semibold">
                 {prev.label} → {active.label}:
               </span>
               {lengthDiff !== 0 && (
                 <span
-                  className={`px-2.5 py-1 rounded-full ${
+                  className={`px-2.5 py-1 rounded-full border ${
                     lengthDiff > 0
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                      : 'bg-rose-500/20 text-rose-300 border border-rose-400/30'
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                      : 'bg-rose-50 text-rose-800 border-rose-200'
                   }`}
                 >
                   {lengthDiff > 0 ? `+${fmt(lengthDiff)} m` : `${fmt(lengthDiff)} m`}{' '}
@@ -233,10 +233,10 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               )}
               {heightDiffCm !== 0 && (
                 <span
-                  className={`px-2.5 py-1 rounded-full ${
+                  className={`px-2.5 py-1 rounded-full border ${
                     heightDiffCm > 0
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
-                      : 'bg-rose-500/20 text-rose-300 border border-rose-400/30'
+                      ? 'bg-amber-50 text-amber-900 border-amber-300'
+                      : 'bg-rose-50 text-rose-800 border-rose-200'
                   }`}
                 >
                   {heightDiffCm > 0 ? `+${heightDiffCm} cm` : `${heightDiffCm} cm`}{' '}
@@ -244,12 +244,12 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                 </span>
               )}
               {volumeDiff !== 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                <span className="px-2.5 py-1 rounded-full bg-primary-50 text-primary-800 border border-primary-200">
                   {volumeDiff > 0 ? `+${volumeDiff}` : volumeDiff} m³
                 </span>
               )}
               {palletDiff !== 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-200 border border-orange-400/30">
+                <span className="px-2.5 py-1 rounded-full bg-orange-50 text-orange-900 border border-orange-200">
                   {palletDiff > 0 ? `+${palletDiff}` : palletDiff}{' '}
                   {isTr ? 'palet' : 'pallets'}
                 </span>
@@ -267,8 +267,8 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               aria-pressed={showPallets}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
                 showPallets
-                  ? 'bg-amber-500/20 border-amber-400/40 text-amber-200'
-                  : 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/10'
+                  ? 'bg-amber-50 border-amber-300 text-amber-900'
+                  : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-100'
               }`}
             >
               {showPallets ? <Eye size={13} /> : <EyeOff size={13} />}
@@ -276,12 +276,12 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             </button>
 
             {showPallets && (
-              <div className="inline-flex rounded-lg bg-white/5 border border-white/10 p-0.5 text-[11px] font-semibold">
+              <div className="inline-flex rounded-lg bg-white border border-gray-200 p-0.5 text-[11px] font-semibold shadow-xs">
                 <button
                   type="button"
                   onClick={() => setPalletType('euro')}
                   className={`px-2.5 py-1 rounded-md transition-colors ${
-                    palletType === 'euro' ? 'bg-sky-500 text-white' : 'text-slate-300 hover:text-white'
+                    palletType === 'euro' ? 'bg-primary-600 text-white' : 'text-gray-600 hover:text-dark-900'
                   }`}
                 >
                   Euro (120×80)
@@ -290,7 +290,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                   type="button"
                   onClick={() => setPalletType('std')}
                   className={`px-2.5 py-1 rounded-md transition-colors ${
-                    palletType === 'std' ? 'bg-sky-500 text-white' : 'text-slate-300 hover:text-white'
+                    palletType === 'std' ? 'bg-primary-600 text-white' : 'text-gray-600 hover:text-dark-900'
                   }`}
                 >
                   {isTr ? 'Standart (120×100)' : 'ISO (120×100)'}
@@ -300,7 +300,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
           </div>
 
           {showPallets && (
-            <span className="text-xs font-mono text-amber-300 font-bold">
+            <span className="text-xs font-mono text-amber-800 font-bold">
               {isTr
                 ? `Tek Kat: ${activePalletCount} • Çift Kat: ${totalStackedPallets} Palet`
                 : `1-Tier: ${activePalletCount} • 2-Tier: ${totalStackedPallets} Pallets`}
@@ -309,18 +309,18 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
         </div>
 
         {/* Stage Row: Human Reference + Scaling Container Area */}
-        <div className="relative z-10 flex items-end gap-3 sm:gap-5 h-[145px] sm:h-[185px] md:h-[210px] border-b-2 border-slate-600/80 pb-0.5">
+        <div className="relative z-10 flex items-end gap-3 sm:gap-5 h-[145px] sm:h-[185px] md:h-[210px] border-b-2 border-slate-300 pb-0.5">
           {/* 1.78m Human Scale Silhouette */}
           <div
             className="relative flex flex-col items-center justify-end shrink-0 w-7 sm:w-9 select-none"
             style={{ height: `${humanHeightPct}%` }}
             title={isTr ? 'İnsan boyu referansı (1,78 m)' : 'Human height reference (1.78 m)'}
           >
-            <svg viewBox="0 0 32 76" className="w-full h-full text-sky-300/80" fill="currentColor" aria-hidden="true">
+            <svg viewBox="0 0 32 76" className="w-full h-full text-primary-700" fill="currentColor" aria-hidden="true">
               <circle cx="16" cy="9" r="6.5" />
               <path d="M9 20c0-2.5 2-4 7-4s7 1.5 7 4l2 22h-4l-1-14v46h-4V49h-2v25h-4V28l-1 14H7l2-22z" />
             </svg>
-            <span className="absolute -bottom-6 text-[10px] font-mono text-slate-400 whitespace-nowrap">
+            <span className="absolute -bottom-6 text-[10px] font-mono font-semibold text-slate-600 whitespace-nowrap">
               1,78m
             </span>
           </div>
@@ -331,13 +331,13 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             {prevWidthPct !== null && prevHeightPct !== null && (
               <div
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 rounded-md border-2 border-dashed border-white/25 bg-white/[0.03] pointer-events-none transition-all duration-300"
+                className="absolute bottom-0 left-0 rounded-md border-2 border-dashed border-slate-400/80 bg-slate-200/40 pointer-events-none transition-all duration-300"
                 style={{
                   width: `${prevWidthPct}%`,
                   height: `${prevHeightPct}%`,
                 }}
               >
-                <span className="absolute top-1.5 right-2 text-[10px] font-mono text-white/40">
+                <span className="absolute top-1.5 right-2 text-[10px] font-mono font-bold text-slate-600">
                   {prev?.label}
                 </span>
               </div>
@@ -485,24 +485,24 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
               {/* Height ruler on the right edge */}
               <div className="absolute -right-12 sm:-right-14 inset-y-0 flex flex-col items-center justify-between py-0.5 pointer-events-none">
-                <span className="w-2.5 h-[1.5px] bg-amber-300" />
-                <span className="w-[1.5px] flex-1 bg-amber-300/70" />
-                <span className="px-1.5 py-0.5 rounded bg-slate-900/90 border border-amber-400/40 text-[10px] sm:text-xs font-mono font-bold text-amber-300 whitespace-nowrap">
+                <span className="w-2.5 h-[1.5px] bg-amber-600" />
+                <span className="w-[1.5px] flex-1 bg-amber-600/70" />
+                <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-[10px] sm:text-xs font-mono font-bold text-amber-900 whitespace-nowrap shadow-xs">
                   {fmt(active.heightM)}m
                 </span>
-                <span className="w-[1.5px] flex-1 bg-amber-300/70" />
-                <span className="w-2.5 h-[1.5px] bg-amber-300" />
+                <span className="w-[1.5px] flex-1 bg-amber-600/70" />
+                <span className="w-2.5 h-[1.5px] bg-amber-600" />
               </div>
 
               {/* Length ruler along the bottom */}
               <div className="absolute -bottom-8 inset-x-0 flex items-center justify-between px-0.5 pointer-events-none">
-                <span className="h-2.5 w-[1.5px] bg-sky-300" />
-                <span className="h-[1.5px] flex-1 bg-sky-300/70" />
-                <span className="px-2 py-0.5 rounded bg-slate-900/90 border border-sky-400/40 text-[10px] sm:text-xs font-mono font-bold text-sky-300 whitespace-nowrap">
+                <span className="h-2.5 w-[1.5px] bg-primary-600" />
+                <span className="h-[1.5px] flex-1 bg-primary-600/70" />
+                <span className="px-2 py-0.5 rounded bg-primary-50 border border-primary-300 text-[10px] sm:text-xs font-mono font-bold text-primary-900 whitespace-nowrap shadow-xs">
                   {fmt(active.lengthM)} m
                 </span>
-                <span className="h-[1.5px] flex-1 bg-sky-300/70" />
-                <span className="h-2.5 w-[1.5px] bg-sky-300" />
+                <span className="h-[1.5px] flex-1 bg-primary-600/70" />
+                <span className="h-2.5 w-[1.5px] bg-primary-600" />
               </div>
             </motion.div>
           </div>
@@ -518,20 +518,20 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="relative z-10 mt-11 pt-4 border-t border-white/10"
+              className="relative z-10 mt-11 pt-4 border-t border-slate-200"
             >
-              <div className="flex items-center justify-between text-[11px] text-slate-300 mb-2">
+              <div className="flex items-center justify-between text-[11px] text-dark-800 mb-2">
                 <span className="font-semibold">
                   {isTr ? 'Kuş Bakışı Taban Palet Dizilimi' : 'Top-Down Floor Pallet Layout'}
                 </span>
-                <span className="font-mono text-amber-300 font-bold">
+                <span className="font-mono text-amber-800 font-bold">
                   {activePalletCount} {isTr ? 'Adet' : 'Units'}
                 </span>
               </div>
               <motion.div
                 animate={{ width: `${widthPct}%` }}
                 transition={{ type: 'spring', stiffness: 170, damping: 22 }}
-                className="rounded-lg border border-white/20 bg-slate-900/90 p-1.5"
+                className="rounded-lg border border-slate-300 bg-white p-1.5 shadow-inner"
               >
                 <div className="grid grid-flow-col grid-rows-2 gap-1">
                   {Array.from({ length: activePalletCount }).map((_, idx) => (
@@ -559,41 +559,41 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
       {/* Bottom Live Stats Strip */}
       <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-semibold uppercase">
-            <ArrowLeftRight size={13} className="text-sky-400" />
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <ArrowLeftRight size={13} className="text-primary-600" />
             {isTr ? 'Dış / İç Uzunluk' : 'Ext / Int Length'}
           </div>
-          <div className="text-base sm:text-lg font-black text-white mt-1 tabular-nums">
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {fmt(active.lengthM)} m{' '}
-            <span className="text-xs font-medium text-slate-400">/ {fmt(active.internalLengthM)} m</span>
+            <span className="text-xs font-medium text-slate-500">/ {fmt(active.internalLengthM)} m</span>
           </div>
         </div>
 
-        <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-semibold uppercase">
-            <ArrowUpDown size={13} className="text-amber-400" />
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <ArrowUpDown size={13} className="text-amber-600" />
             {isTr ? 'Dış / İç Yükseklik' : 'Ext / Int Height'}
           </div>
-          <div className="text-base sm:text-lg font-black text-white mt-1 tabular-nums">
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {fmt(active.heightM)} m{' '}
-            <span className="text-xs font-medium text-slate-400">/ {fmt(active.internalHeightM)} m</span>
+            <span className="text-xs font-medium text-slate-500">/ {fmt(active.internalHeightM)} m</span>
           </div>
         </div>
 
-        <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-semibold uppercase">
-            <Box size={13} className="text-emerald-400" />
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <Box size={13} className="text-emerald-600" />
             {isTr ? 'İç Hacim' : 'Internal Volume'}
           </div>
-          <div className="text-base sm:text-lg font-black text-white mt-1 tabular-nums">
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {active.volume} m³
           </div>
         </div>
 
-        <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-semibold uppercase">
-            <Layers size={13} className="text-rose-400" />
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <Layers size={13} className="text-secondary-500" />
             {palletType === 'euro'
               ? isTr
                 ? 'Euro Palet (1 / 2 Kat)'
@@ -602,16 +602,16 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               ? 'Standart Palet (1 / 2 Kat)'
               : 'ISO Pallets (1 / 2 Tier)'}
           </div>
-          <div className="text-base sm:text-lg font-black text-white mt-1 tabular-nums">
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {activePalletCount}{' '}
-            <span className="text-xs font-semibold text-amber-300">/ {totalStackedPallets} {isTr ? 'Adet' : 'Units'}</span>
+            <span className="text-xs font-bold text-amber-700">/ {totalStackedPallets} {isTr ? 'Adet' : 'Units'}</span>
           </div>
         </div>
       </div>
 
       {/* Explanatory note */}
-      <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-slate-300 bg-white/5 rounded-xl px-4 py-3 border border-white/10">
-        <span className="font-semibold text-white">{isTr ? active.badgeTr : active.badgeEn}:</span>
+      <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-dark-700 bg-primary-50/70 rounded-xl px-4 py-3 border border-primary-200/80">
+        <span className="font-bold text-primary-900">{isTr ? active.badgeTr : active.badgeEn}:</span>
         <span className="flex-1">{isTr ? active.noteTr : active.noteEn}</span>
       </div>
     </section>
