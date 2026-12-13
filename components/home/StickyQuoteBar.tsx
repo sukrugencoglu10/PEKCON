@@ -21,6 +21,7 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
   const [isMobile, setIsMobile] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [variant, setVariant] = useState<StickyBarVariant>('control');
+  const [salesWordIdx, setSalesWordIdx] = useState(0);
   const pathname = usePathname();
 
   const cleanPath = pathname?.replace(/\/$/, '') ?? '';
@@ -54,6 +55,16 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
   const t = texts[locale as keyof typeof texts] ?? texts.tr;
   const showSalesMidBtn = isMobile && isContainersPage;
   const isCompactThree = variant === 'whatsapp-bar' || showSalesMidBtn;
+  const salesWords = locale === 'en' ? ['For Sale', 'Containers'] : ['Satılık', 'Konteyner'];
+
+  useEffect(() => {
+    if (!showSalesMidBtn || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => {
+      setSalesWordIdx((i) => (i + 1) % 2);
+    }, 2400);
+    return () => clearInterval(id);
+  }, [showSalesMidBtn]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -195,10 +206,22 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
                 data-cta-location="sticky_bar_sales"
                 tabIndex={shown ? 0 : -1}
                 onClick={() => trackStickyBarEvent('cta_click', locale)}
-                className="pointer-events-auto shadow-lg shadow-black/30 flex-1 flex items-center justify-center gap-1.5 bg-dark-900 hover:bg-dark-800 text-white font-semibold text-[13px] px-2.5 py-3 rounded-xl transition-colors duration-150 whitespace-nowrap"
+                aria-label={t.sales}
+                className="pointer-events-auto shadow-lg shadow-black/30 flex-1 flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-[13px] px-2.5 py-3 rounded-xl transition-colors duration-150 whitespace-nowrap"
               >
                 <Package size={16} className="flex-shrink-0" aria-hidden="true" />
-                <span>{locale === 'en' ? 'For Sale' : 'Satılık'}</span>
+                <span className="relative inline-flex h-[18px] overflow-hidden items-start">
+                  <span
+                    className="flex flex-col transition-transform duration-300 ease-out"
+                    style={{ transform: `translateY(-${salesWordIdx * 18}px)` }}
+                  >
+                    {salesWords.map((word) => (
+                      <span key={word} className="h-[18px] leading-[18px] text-center">
+                        {word}
+                      </span>
+                    ))}
+                  </span>
+                </span>
               </a>
             )}
 
