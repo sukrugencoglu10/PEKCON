@@ -417,16 +417,20 @@ export default function QuoteForm({
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
-        <input type="hidden" value="purchase" {...register('transactionType')} />
-
-        <div className="flex items-center justify-between gap-2 pb-1 border-b border-gray-100">
-          <p className="text-base font-display font-bold text-dark-900">
-            {locale === 'en' ? 'Get a Free Container Quote' : 'Ücretsiz Konteyner Teklifi Alın'}
-          </p>
-          <span className="text-xs font-semibold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-full whitespace-nowrap">
-            {locale === 'en' ? '24h Response' : '24 Saatte Dönüş'}
-          </span>
-        </div>
+        {/* Yalnızca satın alma hizmeti verildiği için tek seçenek: tam genişlik ve her zaman seçili */}
+        <label
+          className={`relative flex w-full items-center justify-center border-2 rounded-xl border-primary-500 bg-primary-50 text-primary-700 cursor-default ${
+            compact ? 'p-2.5 text-sm' : 'p-4'
+          }`}
+        >
+          <input
+            type="radio"
+            value="purchase"
+            {...register('transactionType')}
+            className="sr-only"
+          />
+          <span className="font-medium">{f.purchase}</span>
+        </label>
 
         {/* İletişim bilgileri en başta: en değerli bilgi önce alınır */}
         <div className={compact ? 'grid sm:grid-cols-2 gap-2.5' : 'grid sm:grid-cols-2 gap-4'}>
