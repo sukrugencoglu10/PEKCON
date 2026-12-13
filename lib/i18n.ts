@@ -4,7 +4,7 @@ export const translations = {
     hero: {
       title1: 'Satılık Yük Konteynerleri',
       title2: 'Sıfır & İkinci El',
-      title3: 'Türkiye\'nin Lider Konteyner Tedarikçisi',
+      title3: 'Türkiye\'nin Lider<br /><span class="whitespace-nowrap">Konteyner Tedarikçisi</span>',
       heroH2: 'Her Ebatta Yüksek Kondisyonlu Konteyner<br class="sm:hidden" /> Hızlı Teklif, Hazır Stok',
       description: 'Sıfır ve ikinci el yük konteynerleri — 20ft, 40ft ve 40HC dahil her ebatta yüksek kondisyon. Türkiye\'den dünyaya hızlı teklif ve kesintisiz tedarik.',
       cta1: 'Hemen Teklif Al',
