@@ -23,7 +23,7 @@ export const LEGAL_INFO = {
   email: 'info@pekcon.com',
   kepAddress: '[KEP ADRESİ]',
   phone: '+90 (212) 297 97 58',
-  lastUpdated: { tr: '[GG.AA.YYYY]', en: '[DD.MM.YYYY]' },
+  lastUpdated: { tr: '14.12.2026', en: '14.12.2026' },
 } as const;
 
 export type LegalBlock =
@@ -171,7 +171,7 @@ const privacyTr: LegalDoc = {
           items: [
             'Teklif talepleri: 5 yıl',
             'Satışa dönüşen müşteri ve fatura kayıtları: ilgili mevzuat gereği 10 yıl',
-            'Gönderilmemiş (yarım) form kayıtları: [SÜRE, ör. 6 ay]',
+            'Gönderilmemiş (yarım) form kayıtları: 5 yıl',
             'Çerez verileri: Çerez Politikası’nda belirtilen süreler',
           ],
         },
@@ -334,7 +334,7 @@ const privacyEn: LegalDoc = {
           items: [
             'Quote requests: 5 years',
             'Customer and invoice records of completed sales: 10 years, as required by law',
-            'Unsubmitted (partial) form records: [PERIOD, e.g. 6 months]',
+            'Unsubmitted (partial) form records: 5 years',
             'Cookie data: the periods stated in the Cookie Policy',
           ],
         },
