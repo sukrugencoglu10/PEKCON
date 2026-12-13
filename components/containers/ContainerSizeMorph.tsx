@@ -13,11 +13,28 @@ import {
   Scale,
   Weight,
   DoorOpen,
+  Snowflake,
 } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 
+type MorphId =
+  | '20dc'
+  | '40dc'
+  | '40hc'
+  | '45hc'
+  | '20ot'
+  | '40ot'
+  | '20fr'
+  | '40fr'
+  | '20rf'
+  | '40rf';
+
+type MorphKind = 'standard' | 'opentop' | 'flatrack' | 'reefer';
+
 interface MorphSpec {
-  id: '20dc' | '40dc' | '40hc' | '45hc';
+  id: MorphId;
+  kind: MorphKind;
+  group: 'dry' | 'special';
   label: string;
   lengthM: number;
   widthM: number;
@@ -25,16 +42,15 @@ interface MorphSpec {
   internalLengthM: number;
   internalWidthM: number;
   internalHeightM: number;
-  doorW: number;
-  doorH: number;
-  volume: number;
+  doorW: number | null;
+  doorH: number | null;
+  volume: number | null;
   euroPallets: number;
   stdPallets: number;
   sideSlots: number;
   tareKg: number;
   payloadKg: number;
   color: string;
-  ribColor: string;
   badgeTr: string;
   badgeEn: string;
   noteTr: string;
@@ -44,6 +60,8 @@ interface MorphSpec {
 const SPECS: MorphSpec[] = [
   {
     id: '20dc',
+    kind: 'standard',
+    group: 'dry',
     label: "20' DC",
     lengthM: 6.06,
     widthM: 2.44,
@@ -60,7 +78,6 @@ const SPECS: MorphSpec[] = [
     tareKg: 2300,
     payloadKg: 28180,
     color: '#0069b4',
-    ribColor: '#00528c',
     badgeTr: 'Kompakt & Ağır Yük',
     badgeEn: 'Compact & Heavy Cargo',
     noteTr: 'Standart 6,06 m uzunluk, 2,59 m yükseklik — en yaygın kuru yük konteyneri.',
@@ -68,6 +85,8 @@ const SPECS: MorphSpec[] = [
   },
   {
     id: '40dc',
+    kind: 'standard',
+    group: 'dry',
     label: "40' DC",
     lengthM: 12.19,
     widthM: 2.44,
@@ -84,7 +103,6 @@ const SPECS: MorphSpec[] = [
     tareKg: 3750,
     payloadKg: 26730,
     color: '#aa1917',
-    ribColor: '#881412',
     badgeTr: "20' DC'nin 2 Katı Uzunluk",
     badgeEn: "2× Length of 20' DC",
     noteTr: "20' DC ile aynı yükseklikte (2,59 m), iki katı uzunlukta (12,19 m) ve 2× hacim.",
@@ -92,6 +110,8 @@ const SPECS: MorphSpec[] = [
   },
   {
     id: '40hc',
+    kind: 'standard',
+    group: 'dry',
     label: "40' HC",
     lengthM: 12.19,
     widthM: 2.44,
@@ -108,7 +128,6 @@ const SPECS: MorphSpec[] = [
     tareKg: 3900,
     payloadKg: 26580,
     color: '#0f766e',
-    ribColor: '#115e59',
     badgeTr: '+31 cm Ekstra Yükseklik',
     badgeEn: '+31 cm Extra Height',
     noteTr: "40' DC ile aynı uzunlukta (12,19 m), +31 cm daha yüksek (2,90 m) — +8,6 m³ fazla hacim.",
@@ -116,6 +135,8 @@ const SPECS: MorphSpec[] = [
   },
   {
     id: '45hc',
+    kind: 'standard',
+    group: 'dry',
     label: "45' HC",
     lengthM: 13.72,
     widthM: 2.5,
@@ -132,23 +153,171 @@ const SPECS: MorphSpec[] = [
     tareKg: 4800,
     payloadKg: 25680,
     color: '#d97706',
-    ribColor: '#b45309',
     badgeTr: '+1,53 m Ekstra Uzunluk',
     badgeEn: '+1.53 m Extra Length',
     noteTr: "40' HC ile aynı yükseklikte (2,90 m), +1,53 m daha uzun (13,72 m) — maksimum 86 m³ hacim.",
     noteEn: "Same height as 40' HC (2.90 m), +1.53 m longer (13.72 m) — maximum 86 m³ volume.",
   },
+  {
+    id: '20ot',
+    kind: 'opentop',
+    group: 'special',
+    label: "20' Open Top",
+    lengthM: 6.06,
+    widthM: 2.44,
+    heightM: 2.59,
+    internalLengthM: 5.9,
+    internalWidthM: 2.35,
+    internalHeightM: 2.38,
+    doorW: 2.34,
+    doorH: 2.28,
+    volume: 33.2,
+    euroPallets: 11,
+    stdPallets: 10,
+    sideSlots: 5,
+    tareKg: 2350,
+    payloadKg: 28130,
+    color: '#b45309',
+    badgeTr: 'Üstü Açılır (Branda Tavan)',
+    badgeEn: 'Removable Tarpaulin Roof',
+    noteTr: 'Vinçle üstten yüklenen yüksek veya ağır makineler için çıkarılabilir brandalı 20’lik gövde.',
+    noteEn: '20ft body with removable tarpaulin roof for top-loaded crane cargo and tall machinery.',
+  },
+  {
+    id: '40ot',
+    kind: 'opentop',
+    group: 'special',
+    label: "40' Open Top",
+    lengthM: 12.19,
+    widthM: 2.44,
+    heightM: 2.59,
+    internalLengthM: 12.03,
+    internalWidthM: 2.35,
+    internalHeightM: 2.38,
+    doorW: 2.34,
+    doorH: 2.28,
+    volume: 67.7,
+    euroPallets: 25,
+    stdPallets: 21,
+    sideSlots: 10,
+    tareKg: 3850,
+    payloadKg: 26630,
+    color: '#9a3412',
+    badgeTr: 'Uzun & Üstten Yükleme',
+    badgeEn: 'Long Top-Loading Unit',
+    noteTr: '12,19 m uzunlukta üstten vinçle yükleme; kapıdan sığmayan uzun ve yüksek sanayi yükleri için.',
+    noteEn: '12.19 m crane-loaded open-top container for long, tall industrial shipments.',
+  },
+  {
+    id: '20fr',
+    kind: 'flatrack',
+    group: 'special',
+    label: "20' Flat Rack",
+    lengthM: 6.06,
+    widthM: 2.44,
+    heightM: 2.59,
+    internalLengthM: 5.8,
+    internalWidthM: 2.4,
+    internalHeightM: 2.3,
+    doorW: null,
+    doorH: null,
+    volume: null,
+    euroPallets: 10,
+    stdPallets: 8,
+    sideSlots: 5,
+    tareKg: 2740,
+    payloadKg: 31260,
+    color: '#047857',
+    badgeTr: '31,2 Ton Gabari Dışı Platform',
+    badgeEn: '31.2 t Out-of-Gauge Platform',
+    noteTr: 'Yanları ve tavanı açık çelik platform; ağır iş makineleri, boru ve mermer blokları için 31.260 kg kapasite.',
+    noteEn: 'Open-sided heavy steel platform with 31,260 kg payload for machinery, pipes and marble.',
+  },
+  {
+    id: '40fr',
+    kind: 'flatrack',
+    group: 'special',
+    label: "40' Flat Rack",
+    lengthM: 12.19,
+    widthM: 2.44,
+    heightM: 2.59,
+    internalLengthM: 11.83,
+    internalWidthM: 2.4,
+    internalHeightM: 1.96,
+    doorW: null,
+    doorH: null,
+    volume: null,
+    euroPallets: 22,
+    stdPallets: 18,
+    sideSlots: 10,
+    tareKg: 5000,
+    payloadKg: 40000,
+    color: '#065f46',
+    badgeTr: '40 Ton Ağır Proje Platformu',
+    badgeEn: '40 t Heavy Project Platform',
+    noteTr: '40.000 kg azami yük kapasiteli güçlendirilmiş 40’lık açık platform; tekne, jeneratör ve dev proje yükleri için.',
+    noteEn: 'Reinforced 40ft open platform rated up to 40,000 kg for boats, turbines and heavy project cargo.',
+  },
+  {
+    id: '20rf',
+    kind: 'reefer',
+    group: 'special',
+    label: "20' Reefer",
+    lengthM: 6.06,
+    widthM: 2.44,
+    heightM: 2.59,
+    internalLengthM: 5.44,
+    internalWidthM: 2.29,
+    internalHeightM: 2.27,
+    doorW: 2.29,
+    doorH: 2.26,
+    volume: 28.3,
+    euroPallets: 9,
+    stdPallets: 8,
+    sideSlots: 5,
+    tareKg: 3080,
+    payloadKg: 27400,
+    color: '#0284c7',
+    badgeTr: '-30°C / +30°C Soğutmalı',
+    badgeEn: '-30°C / +30°C Refrigerated',
+    noteTr: 'Entegre soğutma üniteli ve yalıtımlı 20’lik gövde; soğuk zincir gıda, ilaç ve kimyasal yükler için.',
+    noteEn: 'Insulated 20ft unit with integrated refrigeration for cold-chain food, pharma and chemicals.',
+  },
+  {
+    id: '40rf',
+    kind: 'reefer',
+    group: 'special',
+    label: "40' Reefer",
+    lengthM: 12.19,
+    widthM: 2.44,
+    heightM: 2.89,
+    internalLengthM: 11.58,
+    internalWidthM: 2.29,
+    internalHeightM: 2.5,
+    doorW: 2.29,
+    doorH: 2.49,
+    volume: 67.0,
+    euroPallets: 23,
+    stdPallets: 20,
+    sideSlots: 10,
+    tareKg: 4800,
+    payloadKg: 25680,
+    color: '#0369a1',
+    badgeTr: "40' HC Soğutmalı (-30°C/+30°C)",
+    badgeEn: "40' HC Refrigerated (-30°C/+30°C)",
+    noteTr: 'High Cube yüksekliğinde (2,89 m) 67 m³ soğutmalı hacim; büyük ölçekli yaş sebze-meyve ve donuk ürün sevkiyatı için.',
+    noteEn: 'High Cube height (2.89 m) refrigerated container with 67 m³ capacity for bulk cold-chain export.',
+  },
 ];
 
-// Scale reference: 45' HC (13.72m × 2.90m) = 100% width / 100% height of stage
 const MAX_LENGTH = 13.72;
 const MAX_HEIGHT = 2.9;
 const HUMAN_HEIGHT_M = 1.78;
 
 export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale }) {
   const isTr = locale === 'tr';
-  const [activeId, setActiveId] = useState<MorphSpec['id']>('20dc');
-  const [prevId, setPrevId] = useState<MorphSpec['id'] | null>(null);
+  const [activeId, setActiveId] = useState<MorphId>('20dc');
+  const [prevId, setPrevId] = useState<MorphId | null>(null);
   const [showPallets, setShowPallets] = useState(true);
   const [palletType, setPalletType] = useState<'euro' | 'std'>('euro');
 
@@ -162,9 +331,9 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
       : prev.stdPallets
     : null;
   const palletDiff = prevPalletCount !== null ? activePalletCount - prevPalletCount : 0;
-  const isHighCube = active.id === '40hc' || active.id === '45hc';
+  const isHighCube = active.heightM >= 2.89;
 
-  const handleSelect = (id: MorphSpec['id']) => {
+  const handleSelect = (id: MorphId) => {
     if (id === activeId) return;
     setPrevId(activeId);
     setActiveId(id);
@@ -176,56 +345,97 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
   const prevHeightPct = prev ? (prev.heightM / MAX_HEIGHT) * 100 : null;
   const humanHeightPct = (HUMAN_HEIGHT_M / MAX_HEIGHT) * 100;
 
-  // Delta calculation against previous selection
   const lengthDiff = prev ? +(active.lengthM - prev.lengthM).toFixed(2) : 0;
   const heightDiffCm = prev ? Math.round((active.heightM - prev.heightM) * 100) : 0;
-  const volumeDiff = prev ? +(active.volume - prev.volume).toFixed(1) : 0;
+  const volumeDiff =
+    prev && active.volume !== null && prev.volume !== null
+      ? +(active.volume - prev.volume).toFixed(1)
+      : 0;
 
   const fmt = (n: number) =>
     n.toLocaleString(isTr ? 'tr-TR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const drySpecs = SPECS.filter((s) => s.group === 'dry');
+  const specialSpecs = SPECS.filter((s) => s.group === 'special');
+
+  const isReefer = active.kind === 'reefer';
+  const isFlatRack = active.kind === 'flatrack';
+  const isOpenTop = active.kind === 'opentop';
 
   return (
     <section
       aria-label={isTr ? 'İnteraktif konteyner ebat karşılaştırması' : 'Interactive container size comparison'}
       className="rounded-3xl bg-white border border-gray-200 shadow-xl p-5 sm:p-8 text-dark-900 overflow-hidden"
     >
-      {/* Header + Selector Pills */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1 rounded-full mb-2">
-            {isTr ? 'Canlı Ölçekli Karşılaştırma' : 'Live True-to-Scale Comparison'}
-          </span>
-          <h3 className="text-xl sm:text-2xl font-display font-black tracking-tight text-dark-900">
-            {isTr ? 'Konteyner Ebat Farkını Canlı Görün' : 'See Container Size Differences Live'}
-          </h3>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">
-            {isTr
-              ? 'Tiplere tıklayın; konteynerin gerçek oranlarda nasıl büyüyüp küçüldüğünü izleyin.'
-              : 'Click each type to watch the container smoothly grow and shrink to true scale.'}
-          </p>
+      {/* Header + 2-Row Selector Pills */}
+      <div className="space-y-4 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1 rounded-full mb-2">
+              {isTr ? 'Canlı Ölçekli Karşılaştırma' : 'Live True-to-Scale Comparison'}
+            </span>
+            <h3 className="text-xl sm:text-2xl font-display font-black tracking-tight text-dark-900">
+              {isTr ? 'Konteyner Ebat Farkını Canlı Görün' : 'See Container Size Differences Live'}
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-600 mt-1">
+              {isTr
+                ? 'Standart, High Cube, Open Top, Flat Rack ve Reefer tiplerine tıklayarak gerçek oranları ve palet yerleşimini izleyin.'
+                : 'Click Standard, High Cube, Open Top, Flat Rack and Reefer units to watch true-scale dimensions and pallet loading.'}
+            </p>
+          </div>
         </div>
 
-        {/* Interactive Type Buttons */}
-        <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
-          {SPECS.map((spec) => {
-            const selected = spec.id === activeId;
-            return (
-              <button
-                key={spec.id}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => handleSelect(spec.id)}
-                className={`relative px-3 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
-                  selected
-                    ? 'text-white shadow-md scale-[1.03]'
-                    : 'bg-gray-100 text-dark-800 border border-gray-200 hover:bg-gray-200/80'
-                }`}
-                style={selected ? { backgroundColor: spec.color } : undefined}
-              >
-                {spec.label}
-              </button>
-            );
-          })}
+        {/* Row 1: Dry & High Cube + Row 2: Special 20' / 40' */}
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+              {isTr ? 'Standart:' : 'Standard:'}
+            </span>
+            {drySpecs.map((spec) => {
+              const selected = spec.id === activeId;
+              return (
+                <button
+                  key={spec.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => handleSelect(spec.id)}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                    selected
+                      ? 'text-white shadow-md scale-[1.03]'
+                      : 'bg-gray-100 text-dark-800 border border-gray-200 hover:bg-gray-200/80'
+                  }`}
+                  style={selected ? { backgroundColor: spec.color } : undefined}
+                >
+                  {spec.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+              {isTr ? 'Özel Tipler:' : 'Special:'}
+            </span>
+            {specialSpecs.map((spec) => {
+              const selected = spec.id === activeId;
+              return (
+                <button
+                  key={spec.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => handleSelect(spec.id)}
+                  className={`px-3 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-[13px] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                    selected
+                      ? 'text-white shadow-md scale-[1.03]'
+                      : 'bg-slate-50 text-dark-800 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                  style={selected ? { backgroundColor: spec.color } : undefined}
+                >
+                  {spec.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -243,7 +453,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
         {/* Delta comparison pill (top-right) */}
         <AnimatePresence mode="wait">
-          {prev && (lengthDiff !== 0 || heightDiffCm !== 0) && (
+          {prev && (lengthDiff !== 0 || heightDiffCm !== 0 || volumeDiff !== 0 || palletDiff !== 0) && (
             <motion.div
               key={`${prev.id}-${active.id}`}
               initial={{ opacity: 0, y: -8, scale: 0.95 }}
@@ -363,7 +573,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
           {/* Container Scale Box (100% = 13.72m × 2.90m) */}
           <div className="relative flex-1 h-full flex items-end">
-            {/* Ghost dashed outline of previous container for instant visual delta */}
+            {/* Ghost dashed outline of previous container */}
             {prevWidthPct !== null && prevHeightPct !== null && (
               <div
                 aria-hidden="true"
@@ -379,30 +589,71 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               </div>
             )}
 
-            {/* Animated True-to-Scale PEKCON Container */}
+            {/* Animated True-to-Scale PEKCON Container (structurally adapts per kind!) */}
             <motion.div
               animate={{
                 width: `${widthPct}%`,
                 height: `${heightPct}%`,
-                backgroundColor: active.color,
+                backgroundColor: isFlatRack
+                  ? 'rgba(4, 120, 87, 0.12)'
+                  : isReefer
+                  ? '#e2e8f0'
+                  : active.color,
               }}
               transition={{ type: 'spring', stiffness: 170, damping: 22 }}
-              className="relative rounded-md shadow-2xl overflow-visible flex items-center justify-center border border-white/25"
+              className={`relative rounded-md shadow-2xl overflow-visible flex items-center justify-center ${
+                isFlatRack
+                  ? 'border-x-[6px] border-b-[14px] border-t-0 border-emerald-600'
+                  : isOpenTop
+                  ? 'border-x border-b border-t-2 border-t-dashed border-white/40 border-t-amber-300'
+                  : isReefer
+                  ? 'border-2 border-sky-400'
+                  : 'border border-white/25'
+              }`}
             >
-              {/* Corrugated ribs overlay */}
-              <div
-                className="absolute inset-x-2 inset-y-2 rounded-sm opacity-35 pointer-events-none"
-                style={{
-                  backgroundImage:
-                    'repeating-linear-gradient(to right, rgba(0,0,0,0.45) 0px, rgba(0,0,0,0.45) 4px, transparent 4px, transparent 14px)',
-                }}
-              />
+              {/* Corrugated ribs (hidden on Flat Rack open sides) */}
+              {!isFlatRack && (
+                <div
+                  className="absolute inset-x-2 inset-y-2 rounded-sm pointer-events-none"
+                  style={{
+                    opacity: isReefer ? 0.12 : 0.35,
+                    backgroundImage:
+                      'repeating-linear-gradient(to right, rgba(0,0,0,0.45) 0px, rgba(0,0,0,0.45) 4px, transparent 4px, transparent 14px)',
+                  }}
+                />
+              )}
+
+              {/* Reefer Left Cooling Machinery Unit */}
+              {isReefer && (
+                <div className="absolute left-0 inset-y-0 w-7 sm:w-9 bg-slate-800 border-r-2 border-sky-400 rounded-l-md flex flex-col items-center justify-center gap-1 z-20 pointer-events-none">
+                  <Snowflake size={14} className="text-sky-300 animate-spin [animation-duration:10s]" />
+                  <span className="text-[7px] font-mono font-bold text-sky-200">-30°</span>
+                </div>
+              )}
+
+              {/* Open Top Tarpaulin Roof Label */}
+              {isOpenTop && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-30 px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] sm:text-[10px] font-black uppercase tracking-wide whitespace-nowrap shadow">
+                  {isTr ? '▲ Üstü Açılır Branda' : '▲ Removable Roof'}
+                </div>
+              )}
+
+              {/* Flat Rack Open Sides Badge */}
+              {isFlatRack && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-30 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[9px] sm:text-[10px] font-black uppercase tracking-wide whitespace-nowrap shadow">
+                  {isTr ? 'Yanları & Üstü Açık Platform' : 'Open Sides & Top Platform'}
+                </div>
+              )}
 
               {/* Corner castings */}
-              <span className="absolute top-0 left-0 w-2.5 h-2.5 bg-white/40 rounded-tl-md" />
-              <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-white/40 rounded-tr-md" />
-              <span className="absolute bottom-0 left-0 w-2.5 h-2.5 bg-white/40 rounded-bl-md" />
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-white/40 rounded-br-md" />
+              {!isFlatRack && (
+                <>
+                  <span className="absolute top-0 left-0 w-2.5 h-2.5 bg-white/40 rounded-tl-md" />
+                  <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-white/40 rounded-tr-md" />
+                  <span className="absolute bottom-0 left-0 w-2.5 h-2.5 bg-white/40 rounded-bl-md" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-white/40 rounded-br-md" />
+                </>
+              )}
 
               {/* Animated Side-View X-Ray 2-Tier Pallets Loading Inside */}
               <AnimatePresence>
@@ -412,9 +663,10 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-x-1.5 bottom-1.5 top-1.5 z-10 flex flex-col justify-end gap-1 pointer-events-none"
+                    className={`absolute bottom-1.5 top-1.5 z-10 flex flex-col justify-end gap-1 pointer-events-none ${
+                      isReefer ? 'left-9 sm:left-11 right-1.5' : 'inset-x-1.5'
+                    }`}
                   >
-                    {/* High Cube extra headroom callout */}
                     {isHighCube && (
                       <motion.div
                         initial={{ opacity: 0, y: -4 }}
@@ -511,11 +763,13 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
               {/* Center label */}
               <div className="relative z-20 text-center px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-xs border border-white/25 shadow-xl">
-                <div className="text-xs sm:text-base md:text-lg font-display font-black tracking-tight text-white leading-none">
+                <div className="text-xs sm:text-base md:text-lg font-display font-black tracking-tight text-white leading-none whitespace-nowrap">
                   PEKCON {active.label}
                 </div>
                 <div className="text-[10px] sm:text-xs font-mono text-sky-200 mt-0.5">
-                  {active.volume} m³
+                  {active.volume !== null
+                    ? `${active.volume} m³`
+                    : `${(active.payloadKg / 1000).toFixed(1)} t`}
                 </div>
               </div>
 
@@ -634,7 +888,11 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             {isTr ? 'Kapı (G × Y)' : 'Door (W × H)'}
           </div>
           <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
-            {fmt(active.doorW)} × {fmt(active.doorH)} m
+            {active.doorW !== null && active.doorH !== null
+              ? `${fmt(active.doorW)} × ${fmt(active.doorH)} m`
+              : isTr
+              ? 'Açık Platform'
+              : 'Open Platform'}
           </div>
         </div>
 
@@ -644,7 +902,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             {isTr ? 'Hacim' : 'Volume'}
           </div>
           <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
-            {active.volume} m³
+            {active.volume !== null ? `${active.volume} m³` : isTr ? 'Gabari Dışı' : 'Out-of-Gauge'}
           </div>
         </div>
 
