@@ -42,11 +42,11 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
     const isDesktop =
       typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
 
-    if (isDesktop) {
-      setFormSpotlight(true);
-      if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
-      spotlightTimerRef.current = setTimeout(() => setFormSpotlight(false), 1200);
+    setFormSpotlight(true);
+    if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
+    spotlightTimerRef.current = setTimeout(() => setFormSpotlight(false), isDesktop ? 1200 : 1600);
 
+    if (isDesktop) {
       const firstInput = document.querySelector<HTMLInputElement>(
         '#quote-form input[name="fullName"]'
       );
@@ -159,7 +159,7 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
           <div className="w-full lg:col-span-4 order-4 lg:order-2" id="quote-form">
             <div
               className={`relative group transition-transform duration-500 ease-out ${
-                formSpotlight ? 'lg:scale-[1.03]' : ''
+                formSpotlight ? 'scale-[1.02] lg:scale-[1.03]' : ''
               }`}
             >
               <div
@@ -171,7 +171,7 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
               />
               <div
                 className={`relative bg-white rounded-2xl shadow-2xl p-0 overflow-hidden transition-all duration-500 ${
-                  formSpotlight ? 'lg:ring-4 lg:ring-primary-400' : ''
+                  formSpotlight ? 'ring-4 ring-primary-400' : ''
                 }`}
               >
                 <MemoQuoteForm
@@ -207,12 +207,20 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
             <a
               href="#quote-form"
               onClick={handleQuoteClick}
-              className="inline-flex items-center justify-center rounded-xl transition-all duration-200 px-8 py-3.5 w-full bg-primary-600 hover:bg-primary-500 text-white shadow-lg text-sm font-bold group relative overflow-hidden"
+              className={`inline-flex items-center justify-center rounded-xl transition-all duration-300 px-8 py-3.5 w-full bg-primary-600 hover:bg-primary-500 text-white shadow-lg text-sm font-bold group relative overflow-hidden ${
+                formSpotlight
+                  ? 'scale-95 ring-4 ring-primary-300/70 shadow-[0_0_24px_rgba(51,150,207,0.7)]'
+                  : ''
+              }`}
             >
               <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent z-10 pointer-events-none animate-cta-sweep" />
               <span className="relative z-20 flex items-center justify-center">
                 {t.nav.quote}
-                <span className="ml-2 inline-flex animate-nudge-y">
+                <span
+                  className={`ml-2 inline-flex transition-transform duration-300 ${
+                    formSpotlight ? 'translate-y-1.5' : 'animate-nudge-y'
+                  }`}
+                >
                   <ChevronDown size={18} aria-hidden="true" />
                 </span>
               </span>
