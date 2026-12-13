@@ -23,7 +23,12 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
   const [variant, setVariant] = useState<StickyBarVariant>('control');
   const pathname = usePathname();
 
+  const cleanPath = pathname?.replace(/\/$/, '') ?? '';
   const isQuotePage = !!pathname && (pathname.includes('teklif-al') || pathname.includes('/quote'));
+  const isContainersPage =
+    cleanPath === '/tr/konteynerler' ||
+    cleanPath === '/en/containers' ||
+    cleanPath === '/en/konteynerler';
 
   const texts = {
     tr: {
@@ -32,6 +37,8 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
       call: 'Hemen Ara',
       quote: 'Teklif Al',
       quoteHref: '/tr/teklif-al',
+      sales: 'Satılık Konteyner',
+      salesHref: '/tr/satilik-konteyner',
     },
     en: {
       label: 'Need a container?',
@@ -39,10 +46,15 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
       call: 'Call Now',
       quote: 'Get Quote',
       quoteHref: '/en/quote',
+      sales: 'Containers for Sale',
+      salesHref: '/en/containers-for-sale',
     },
   };
 
   const t = texts[locale as keyof typeof texts] ?? texts.tr;
+  const useSalesCta = isMobile && isContainersPage;
+  const primaryCtaHref = useSalesCta ? t.salesHref : t.quoteHref;
+  const primaryCtaLabel = useSalesCta ? t.sales : t.quote;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -179,7 +191,7 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
             </a>
 
             <a
-              href={t.quoteHref}
+              href={primaryCtaHref}
               data-cta-location="sticky_bar"
               tabIndex={shown ? 0 : -1}
               onClick={() => trackStickyBarEvent('cta_click', locale)}
@@ -187,8 +199,12 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
                 variant === 'whatsapp-bar' ? 'text-[13px] sm:text-sm px-2.5 sm:px-4' : 'text-[15px] sm:text-sm px-3 sm:px-4'
               }`}
             >
-              <FileText size={17} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-              <span>{t.quote}</span>
+              {useSalesCta ? (
+                <Package size={17} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+              ) : (
+                <FileText size={17} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+              )}
+              <span>{primaryCtaLabel}</span>
             </a>
 
             <button
