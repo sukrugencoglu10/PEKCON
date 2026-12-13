@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import {
   Mail,
   Images,
+  Gamepad2,
   LogOut,
   ExternalLink,
   RotateCcw,
@@ -20,6 +21,7 @@ import ContactsFetcher from './ContactsFetcher';
 import EmailTemplatePreview from './EmailTemplatePreview';
 import SendProgress from './SendProgress';
 import ContainerImagesManager from './ContainerImagesManager';
+import ContainerCraneGame from './ContainerCraneGame';
 import type { StockRow, Contact } from '@/lib/send-session';
 
 const STEPS = [
@@ -29,7 +31,7 @@ const STEPS = [
   { id: 4, label: 'Gönder' },
 ];
 
-type AdminSection = 'email' | 'images';
+type AdminSection = 'email' | 'images' | 'game';
 
 export default function AdminDashboard() {
   const searchParams = useSearchParams();
@@ -132,11 +134,10 @@ export default function AdminDashboard() {
                 setActiveSection('email');
                 setSidebarOpen(false);
               }}
-              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all ${
-                activeSection === 'email'
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all ${activeSection === 'email'
                   ? 'bg-[#0069b4] text-white shadow-md shadow-[#0069b4]/25 ring-1 ring-white/10'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
+                }`}
             >
               <Mail size={18} className="shrink-0" />
               <span className="tracking-tight">Toplu E-posta</span>
@@ -147,14 +148,30 @@ export default function AdminDashboard() {
                 setActiveSection('images');
                 setSidebarOpen(false);
               }}
-              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all ${
-                activeSection === 'images'
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all ${activeSection === 'images'
                   ? 'bg-[#0069b4] text-white shadow-md shadow-[#0069b4]/25 ring-1 ring-white/10'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
+                }`}
             >
               <Images size={18} className="shrink-0" />
               <span className="tracking-tight">Konteyner Görselleri</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveSection('game');
+                setSidebarOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all ${activeSection === 'game'
+                  ? 'bg-[#0069b4] text-white shadow-md shadow-[#0069b4]/25 ring-1 ring-white/10'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+            >
+              <Gamepad2 size={18} className="shrink-0" />
+              <span className="tracking-tight">Konteyner Oyunu</span>
+              <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">
+                Beta
+              </span>
             </button>
           </nav>
         </div>
@@ -268,9 +285,8 @@ export default function AdminDashboard() {
         </header>
 
         <main
-          className={`flex-1 w-full mx-auto px-5 sm:px-8 lg:px-10 py-8 lg:py-12 ${
-            activeSection === 'images' ? 'max-w-5xl' : 'max-w-4xl'
-          }`}
+          className={`flex-1 w-full mx-auto px-5 sm:px-8 lg:px-10 py-8 lg:py-12 ${activeSection === 'images' || activeSection === 'game' ? 'max-w-5xl' : 'max-w-4xl'
+            }`}
         >
           {activeSection === 'email' ? (
             <>
@@ -347,7 +363,7 @@ export default function AdminDashboard() {
                 )}
               </div>
             </>
-          ) : (
+          ) : activeSection === 'images' ? (
             <>
               <div className="mb-8">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#0069b4] bg-[#0069b4]/10 px-3 py-1 rounded-full mb-3">
@@ -362,6 +378,22 @@ export default function AdminDashboard() {
                 </p>
               </div>
               <ContainerImagesManager />
+            </>
+          ) : (
+            <>
+              <div className="mb-8">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-amber-700 bg-amber-100 px-3 py-1 rounded-full mb-3">
+                  <Gamepad2 size={13} />
+                  Beta • Yalnızca Admin
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                  PEKCON Liman Vinci — Konteyner İstifleme
+                </h1>
+                <p className="text-slate-500 mt-2 text-sm sm:text-base leading-relaxed">
+                  Olgunlaştığında herkese açılabilecek PEKCON konteyner arcade oyunu.
+                </p>
+              </div>
+              <ContainerCraneGame />
             </>
           )}
         </main>
