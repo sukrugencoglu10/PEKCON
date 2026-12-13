@@ -7,6 +7,7 @@ import DeferredWidgets from '@/components/layout/DeferredWidgets';
 import { VercelToolbar } from '@vercel/toolbar/next';
 import { Inter, Outfit, Satisfy } from 'next/font/google';
 import type { Locale } from '@/lib/i18n';
+import { CONSENT_DEFAULT_SCRIPT } from '@/lib/consent';
 
 export const viewport: Viewport = {
   themeColor: '#0069b4',
@@ -88,6 +89,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${outfit.variable} ${satisfy.variable}`}>
       <head>
+        {/* Consent Mode v2 varsayılanı: GTM ve diğer tüm etiketlerden önce çalışmalı */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
       </head>

@@ -2,20 +2,65 @@
 
 import { useEffect, Suspense } from 'react';
 import { useSearchParams, usePathname } from 'next/navigation';
+import { onConsentGranted } from '@/lib/consent';
+
+interface Signal {
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+  utmTerm: string | null;
+  gclid: string | null;
+  fbclid: string | null;
+  referrer: string;
+  pageUrl: string;
+  locale: string;
+}
+
+// Onay verilmeden önce gelen reklam sinyali yalnızca bellekte tutulur (depolamaya
+// yazılmaz). Ziyaretçi sonradan pazarlama çerezlerine onay verirse kaydedilir.
+let pendingSignal: Signal | null = null;
 
 function TrackingLogic() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
   useEffect(() => {
+    const signal: Signal = {
+      utmSource: searchParams.get('utm_source'),
+      utmMedium: searchParams.get('utm_medium'),
+      utmCampaign: searchParams.get('utm_campaign'),
+      utmTerm: searchParams.get('utm_term'),
+      gclid: searchParams.get('gclid'),
+      fbclid: searchParams.get('fbclid'),
+      referrer: document.referrer,
+      pageUrl: window.location.href,
+      locale: pathname.split('/')[1] ?? 'tr',
+    };
+    // Reklam sinyali taşıyan ilk sayfa, sonraki sinyalsiz sayfalarla ezilmesin
+    if (signal.utmSource || signal.gclid || !pendingSignal) pendingSignal = signal;
+
+    // KVKK: reklam ilişkilendirme kaydı yalnızca pazarlama onayıyla tutulur
+    return onConsentGranted('marketing', () => {
+      if (pendingSignal) recordSignal(pendingSignal);
+      pendingSignal = null;
+    });
+  }, [searchParams, pathname]);
+
+  return null;
+}
+
+function recordSignal({
+  utmSource,
+  utmMedium,
+  utmCampaign,
+  utmTerm,
+  gclid,
+  fbclid,
+  referrer,
+  pageUrl,
+  locale,
+}: Signal) {
     try {
-      const utmSource = searchParams.get('utm_source');
-      const utmMedium = searchParams.get('utm_medium');
-      const utmCampaign = searchParams.get('utm_campaign');
-      const utmTerm = searchParams.get('utm_term');
-      const gclid = searchParams.get('gclid');
-      const fbclid = searchParams.get('fbclid');
-      const referrer = document.referrer;
 
       const hasNewUtmSignal = !!(utmSource || gclid);
 
@@ -58,8 +103,8 @@ function TrackingLogic() {
           gclid: gclid ?? trackingData.gclid ?? null,
           fbclid: fbclid ?? trackingData.fbclid ?? null,
           originalReferrer: referrer || trackingData.originalReferrer || 'Direct',
-          pageUrl: window.location.href,
-          locale: pathname.split('/')[1] ?? 'tr',
+          pageUrl,
+          locale,
         };
 
         fetch('/api/analytics/pageview', {
@@ -73,9 +118,6 @@ function TrackingLogic() {
     } catch {
       // Silent fail — tracking must never break UX
     }
-  }, [searchParams, pathname]);
-
-  return null;
 }
 
 export function TrackingProvider() {

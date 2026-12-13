@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { CONSENT_EVENT, onConsentGranted, type ConsentState } from '@/lib/consent';
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
@@ -41,15 +42,32 @@ export default function MetaPixel() {
     };
 
     const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-    events.forEach((ev) => window.addEventListener(ev, loadPixel, { passive: true, once: true }));
-    const timer = window.setTimeout(loadPixel, 5500);
+    let timer: number | undefined;
 
     function cleanup() {
       window.clearTimeout(timer);
       events.forEach((ev) => window.removeEventListener(ev, loadPixel));
     }
 
-    return cleanup;
+    // KVKK: Pixel yalnızca pazarlama çerezlerine onay verildikten sonra yüklenir
+    const stopWaiting = onConsentGranted('marketing', () => {
+      events.forEach((ev) => window.addEventListener(ev, loadPixel, { passive: true, once: true }));
+      timer = window.setTimeout(loadPixel, 5500);
+    });
+
+    // Onay sonradan geri çekilirse Pixel'in veri göndermesini durdur
+    const onChange = (e: Event) => {
+      const f = window as unknown as { fbq?: (...args: unknown[]) => void };
+      if (typeof f.fbq !== 'function') return;
+      f.fbq('consent', (e as CustomEvent<ConsentState>).detail?.marketing ? 'grant' : 'revoke');
+    };
+    window.addEventListener(CONSENT_EVENT, onChange);
+
+    return () => {
+      stopWaiting();
+      cleanup();
+      window.removeEventListener(CONSENT_EVENT, onChange);
+    };
   }, []);
 
   if (!PIXEL_ID) return null;

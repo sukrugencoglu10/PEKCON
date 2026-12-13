@@ -57,6 +57,8 @@ const nextConfig: NextConfig = {
       { source: '/en/teklif-al',    destination: '/en/quote',      permanent: true },
       { source: '/en/maliyet-hesaplayici', destination: '/en/cost-calculator', permanent: true },
       { source: '/en/satilik-konteyner', destination: '/en/containers-for-sale', permanent: true },
+      { source: '/en/kvkk-aydinlatma-metni', destination: '/en/privacy-notice', permanent: true },
+      { source: '/en/cerez-politikasi', destination: '/en/cookie-policy', permanent: true },
       { source: '/en.html', destination: '/en', permanent: true },
 
       // Search Console (Ara 2026): ana sayfa kalıcı olarak /tr'ye gider
@@ -81,6 +83,8 @@ const nextConfig: NextConfig = {
       { source: '/en/quote',      destination: '/en/teklif-al' },
       { source: '/en/cost-calculator', destination: '/en/maliyet-hesaplayici' },
       { source: '/en/containers-for-sale', destination: '/en/satilik-konteyner' },
+      { source: '/en/privacy-notice', destination: '/en/kvkk-aydinlatma-metni' },
+      { source: '/en/cookie-policy', destination: '/en/cerez-politikasi' },
     ];
   },
 };

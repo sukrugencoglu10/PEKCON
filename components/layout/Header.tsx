@@ -30,6 +30,8 @@ const ROUTE_PAIRS: [string, string][] = [
   ['/tr/hakkimizda', '/en/about'],
   ['/tr/iletisim', '/en/contact'],
   ['/tr/teklif-al', '/en/quote'],
+  ['/tr/kvkk-aydinlatma-metni', '/en/privacy-notice'],
+  ['/tr/cerez-politikasi', '/en/cookie-policy'],
 ];
 
 function getLocalizedHref(pathname: string, targetLocale: 'tr' | 'en'): string {

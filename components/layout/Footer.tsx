@@ -2,9 +2,12 @@ import Link from 'next/link';
 import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
 import { getTranslations, type Locale } from '@/lib/i18n';
 import FooterLogo from './FooterLogo';
+import { LEGAL_PATHS } from '@/lib/legal';
+import CookiePreferencesButton from '@/components/legal/CookiePreferencesButton';
 
 export default function Footer({ locale = 'tr' }: { locale?: string }) {
   const t = getTranslations(locale as Locale);
+  const lang = locale === 'en' ? 'en' : 'tr';
   return (
     <footer className="bg-white text-dark-900 border-t border-gray-200">
       <div className="container mx-auto px-4 py-12">
@@ -118,7 +121,22 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
           </div>
         </div>
 
-        <div className="border-t border-gray-200 mt-8 pt-8 text-center text-gray-600">
+        <div className="border-t border-gray-200 mt-8 pt-8 text-center text-gray-600 space-y-3">
+          <nav
+            aria-label={locale === 'en' ? 'Legal' : 'Yasal'}
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm"
+          >
+            <Link href={LEGAL_PATHS.privacy[lang]} className="hover:text-primary-600 underline-offset-2 hover:underline">
+              {locale === 'en' ? 'Privacy Notice' : 'KVKK Aydınlatma Metni'}
+            </Link>
+            <Link href={LEGAL_PATHS.cookies[lang]} className="hover:text-primary-600 underline-offset-2 hover:underline">
+              {locale === 'en' ? 'Cookie Policy' : 'Çerez Politikası'}
+            </Link>
+            <CookiePreferencesButton
+              label={locale === 'en' ? 'Cookie Preferences' : 'Çerez Tercihleri'}
+              className="hover:text-primary-600 underline-offset-2 hover:underline"
+            />
+          </nav>
           <p>&copy; 2026 {t.footer.copyright}</p>
         </div>
       </div>

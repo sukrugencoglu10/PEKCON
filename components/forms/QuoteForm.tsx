@@ -10,6 +10,9 @@ import FormTextarea from './FormTextarea';
 import Button from '../ui/Button';
 import { getTranslations, type Locale } from '@/lib/i18n';
 import { Check, ChevronDown } from 'lucide-react';
+import Link from 'next/link';
+import { LEGAL_PATHS } from '@/lib/legal';
+import { hasConsent } from '@/lib/consent';
 import type { ContainerType } from '@/components/home/KonteynerScene';
 import {
   trackQuoteFormSubmit,
@@ -308,6 +311,7 @@ export default function QuoteForm({
         originalReferrer: trackingData.originalReferrer,
         fbclid: trackingData.fbclid,   // Meta _fbc için
         event_id: eventIdRef.current,  // CAPI / GA4 deduplikasyon ID'si
+        marketingConsent: hasConsent('marketing'), // KVKK: Meta CAPI yalnızca onayla
       };
 
       const response = await fetch('/api/quote', {
@@ -631,7 +635,14 @@ export default function QuoteForm({
         </Button>
 
         <p className="text-xs text-gray-500 text-center leading-relaxed">
-          {f.dataNotice}
+          {f.dataNotice}{' '}
+          <Link
+            href={LEGAL_PATHS.privacy[locale === 'en' ? 'en' : 'tr']}
+            target="_blank"
+            className="underline hover:text-primary-700"
+          >
+            {locale === 'en' ? 'Privacy Notice' : 'KVKK Aydınlatma Metni'}
+          </Link>
         </p>
 
         {submitStatus === 'error' && (

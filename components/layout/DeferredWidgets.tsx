@@ -13,6 +13,7 @@ const TrackingProvider = dynamic(
 );
 const ExitIntentPopup = dynamic(() => import('@/components/widgets/ExitIntentPopup'), { ssr: false });
 const ChatWidget = dynamic(() => import('@/components/widgets/ChatWidget'), { ssr: false });
+const CookieConsent = dynamic(() => import('@/components/widgets/CookieConsent'), { ssr: false });
 
 export default function DeferredWidgets({ locale }: { locale: Locale }) {
   return (
@@ -25,6 +26,7 @@ export default function DeferredWidgets({ locale }: { locale: Locale }) {
       </Suspense>
       <ExitIntentPopup locale={locale} />
       <ChatWidget />
+      <CookieConsent locale={locale} />
     </>
   );
 }

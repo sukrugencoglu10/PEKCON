@@ -25,6 +25,7 @@ export const quoteFormSchema = z.object({
   originalReferrer: z.string().optional(),
   event_id: z.string().optional(),  // Meta CAPI / GA4 deduplikasyon ID'si
   fbclid: z.string().optional(),    // Facebook tıklama ID'si (_fbc için)
+  marketingConsent: z.boolean().optional(), // Çerez panelinde pazarlama onayı (Meta CAPI için)
 });
 
 // Contact form validation schema

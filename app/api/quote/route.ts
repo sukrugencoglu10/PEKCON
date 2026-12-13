@@ -375,8 +375,9 @@ export async function POST(request: NextRequest) {
     const nameParts = (validatedData.fullName ?? '').split(' ');
     const leadValue = estimateLeadValueServer(validatedData.containerType, validatedData.quantity);
 
-    // Meta CAPI — Lead eventi (client pixel ile aynı event_id → deduplikasyon)
-    sendMetaCAPI({
+    // Meta CAPI — Lead eventi (client pixel ile aynı event_id → deduplikasyon).
+    // KVKK: yalnızca ziyaretçi çerez panelinde pazarlamaya onay verdiyse gönderilir.
+    if (validatedData.marketingConsent === true) sendMetaCAPI({
       event_id: validatedData.event_id ?? crypto.randomUUID(),
       email: validatedData.email,
       phone: validatedData.phone,

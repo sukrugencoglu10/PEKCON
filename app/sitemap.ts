@@ -9,6 +9,8 @@ const trRoutes = [
   { slug: 'iletisim',            changeFreq: 'weekly' as const,  priority: 0.8 },
   { slug: 'teklif-al',           changeFreq: 'daily'  as const,  priority: 0.9 },
   { slug: 'maliyet-hesaplayici', changeFreq: 'monthly' as const, priority: 0.7 },
+  { slug: 'kvkk-aydinlatma-metni', changeFreq: 'yearly' as const, priority: 0.2 },
+  { slug: 'cerez-politikasi',    changeFreq: 'yearly' as const, priority: 0.2 },
 ];
 
 const enRoutes = [
@@ -20,6 +22,8 @@ const enRoutes = [
   { slug: 'contact',   changeFreq: 'weekly' as const, priority: 0.8 },
   { slug: 'quote',     changeFreq: 'daily' as const,  priority: 0.9 },
   { slug: 'cost-calculator', changeFreq: 'monthly' as const, priority: 0.7 },
+  { slug: 'privacy-notice',  changeFreq: 'yearly' as const, priority: 0.2 },
+  { slug: 'cookie-policy',   changeFreq: 'yearly' as const, priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
