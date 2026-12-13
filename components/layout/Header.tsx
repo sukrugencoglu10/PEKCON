@@ -128,7 +128,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
   return (
     <header className="sticky top-0 left-0 right-0 z-50 transition-all duration-300 bg-white">
       {/* Top Bar */}
-      <div className="bg-secondary-500 text-white py-1.5">
+      <div className="bg-secondary-500 text-white py-2">
         <div className="container mx-auto px-4 lg:px-12 xl:px-20">
           <div className="flex flex-wrap justify-center md:justify-end items-center gap-x-4 gap-y-1 md:space-x-4 text-[12px] sm:text-[13px] md:text-sm font-medium">
             <a
@@ -150,7 +150,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
       </div>
 
       {/* Main Header */}
-      <div className="bg-white border-b-2 border-gray-300 shadow-md py-3 md:py-2">
+      <div className="bg-white border-b-2 border-gray-300 shadow-md py-3.5 md:py-3.5">
         <div className="container mx-auto px-4 lg:px-12 xl:px-20">
           <div className="flex items-center justify-between">
             {/* Logo */}
@@ -164,7 +164,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                   alt="PEKCON Container & Logistics"
                   width={207}
                   height={69}
-                  className="h-11 md:h-12 w-auto select-none"
+                  className="h-[53px] md:h-[58px] w-auto select-none"
                   draggable={false}
                   onDoubleClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push('/admin'); }}
                 />

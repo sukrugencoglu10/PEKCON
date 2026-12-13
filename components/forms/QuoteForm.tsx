@@ -90,9 +90,11 @@ function sendOnExit(url: string, payload: unknown) {
 
 export default function QuoteForm({
   locale = 'tr',
+  compact = false,
   onContainerTypeChange,
 }: {
   locale?: Locale;
+  compact?: boolean;
   onContainerTypeChange?: (type: ContainerType | null) => void;
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -411,7 +413,7 @@ export default function QuoteForm({
     <div ref={formTopRef} className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
       <form
         ref={formRef}
-        className="p-6 md:p-8 space-y-5"
+        className={compact ? 'p-4 xl:p-5 space-y-3' : 'p-6 md:p-8 space-y-5'}
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
@@ -427,11 +429,12 @@ export default function QuoteForm({
         </div>
 
         {/* İletişim bilgileri en başta: en değerli bilgi önce alınır */}
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className={compact ? 'grid sm:grid-cols-2 gap-2.5' : 'grid sm:grid-cols-2 gap-4'}>
           <FormInput
             type="text"
             label={`${f.fullName} *`}
             autoComplete="name"
+            className={compact ? 'py-2 px-3 text-sm' : undefined}
             {...register('fullName')}
             error={errors.fullName?.message}
           />
@@ -441,6 +444,7 @@ export default function QuoteForm({
             autoComplete="tel"
             label={`${f.phone} *`}
             placeholder={locale === 'en' ? '+44 7XXX XXXXXX' : '+90 5XX XXX XX XX'}
+            className={compact ? 'py-2 px-3 text-sm' : undefined}
             {...phoneRegistration}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               let val = e.target.value;
@@ -509,11 +513,11 @@ export default function QuoteForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className={compact ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 gap-4'}>
           <FormInput
             type="number"
             inputMode="numeric"
-            className="h-12 py-0"
+            className={compact ? 'h-10 py-0 px-3 text-sm' : 'h-12 py-0'}
             label={`${f.quantity} *`}
             {...register('quantity', { valueAsNumber: true })}
             error={errors.quantity?.message}
@@ -528,7 +532,7 @@ export default function QuoteForm({
                 <span className="hidden sm:inline">{f.region}</span>
               </>
             }
-            className="h-12 py-0"
+            className={compact ? 'h-10 py-0 px-3 text-sm' : 'h-12 py-0'}
             {...register('region')}
             error={errors.region?.message}
             options={
