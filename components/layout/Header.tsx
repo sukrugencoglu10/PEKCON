@@ -308,7 +308,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
             <div className="hidden lg:flex items-center gap-4">
               <Link
                 href={quoteHref}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-secondary-500 hover:bg-secondary-600 text-white text-sm font-semibold px-4 py-2 shadow-sm hover:shadow-md transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 shadow-sm hover:shadow-md transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
               >
                 <FileText size={15} aria-hidden="true" />
                 <span>{t.nav.quote}</span>
@@ -433,7 +433,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                   <Link
                     href={quoteHref}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-2 w-full rounded-lg bg-secondary-500 hover:bg-secondary-600 text-white font-semibold py-3 px-4 shadow-sm transition-colors"
+                    className="flex items-center justify-center gap-2 w-full rounded-lg bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-4 shadow-sm transition-colors"
                   >
                     <FileText size={16} aria-hidden="true" />
                     <span>{t.nav.quote}</span>
