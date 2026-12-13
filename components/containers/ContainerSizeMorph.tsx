@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeftRight, ArrowUpDown, Box, Layers } from 'lucide-react';
+import { ArrowLeftRight, ArrowUpDown, Box, Layers, Eye, EyeOff } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 
 interface MorphSpec {
@@ -14,6 +14,8 @@ interface MorphSpec {
   internalHeightM: number;
   volume: number;
   euroPallets: number;
+  stdPallets: number;
+  sideSlots: number;
   payloadKg: number;
   color: string;
   ribColor: string;
@@ -33,6 +35,8 @@ const SPECS: MorphSpec[] = [
     internalHeightM: 2.39,
     volume: 33.2,
     euroPallets: 11,
+    stdPallets: 10,
+    sideSlots: 5,
     payloadKg: 28180,
     color: '#0069b4',
     ribColor: '#00528c',
@@ -50,6 +54,8 @@ const SPECS: MorphSpec[] = [
     internalHeightM: 2.39,
     volume: 67.7,
     euroPallets: 25,
+    stdPallets: 21,
+    sideSlots: 10,
     payloadKg: 26730,
     color: '#aa1917',
     ribColor: '#881412',
@@ -67,6 +73,8 @@ const SPECS: MorphSpec[] = [
     internalHeightM: 2.7,
     volume: 76.3,
     euroPallets: 25,
+    stdPallets: 21,
+    sideSlots: 10,
     payloadKg: 26580,
     color: '#0f766e',
     ribColor: '#115e59',
@@ -84,6 +92,8 @@ const SPECS: MorphSpec[] = [
     internalHeightM: 2.7,
     volume: 86.0,
     euroPallets: 27,
+    stdPallets: 24,
+    sideSlots: 12,
     payloadKg: 25680,
     color: '#d97706',
     ribColor: '#b45309',
@@ -103,9 +113,19 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
   const isTr = locale === 'tr';
   const [activeId, setActiveId] = useState<MorphSpec['id']>('20dc');
   const [prevId, setPrevId] = useState<MorphSpec['id'] | null>(null);
+  const [showPallets, setShowPallets] = useState(true);
+  const [palletType, setPalletType] = useState<'euro' | 'std'>('euro');
 
   const active = SPECS.find((s) => s.id === activeId) ?? SPECS[0];
   const prev = prevId ? SPECS.find((s) => s.id === prevId) ?? null : null;
+  const activePalletCount = palletType === 'euro' ? active.euroPallets : active.stdPallets;
+  const prevPalletCount = prev
+    ? palletType === 'euro'
+      ? prev.euroPallets
+      : prev.stdPallets
+    : null;
+  const palletDiff = prevPalletCount !== null ? activePalletCount - prevPalletCount : 0;
+  const isHighCube = active.id === '40hc' || active.id === '45hc';
 
   const handleSelect = (id: MorphSpec['id']) => {
     if (id === activeId) return;
@@ -227,9 +247,64 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                   {volumeDiff > 0 ? `+${volumeDiff}` : volumeDiff} m³
                 </span>
               )}
+              {palletDiff !== 0 && (
+                <span className="px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-200 border border-orange-400/30">
+                  {palletDiff > 0 ? `+${palletDiff}` : palletDiff}{' '}
+                  {isTr ? 'palet' : 'pallets'}
+                </span>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Pallet X-Ray Controls */}
+        <div className="relative z-10 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowPallets((v) => !v)}
+              aria-pressed={showPallets}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                showPallets
+                  ? 'bg-amber-500/20 border-amber-400/40 text-amber-200'
+                  : 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/10'
+              }`}
+            >
+              {showPallets ? <Eye size={13} /> : <EyeOff size={13} />}
+              {isTr ? 'Palet Yükleme (X-Ray)' : 'Pallet Loading (X-Ray)'}
+            </button>
+
+            {showPallets && (
+              <div className="inline-flex rounded-lg bg-white/5 border border-white/10 p-0.5 text-[11px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setPalletType('euro')}
+                  className={`px-2.5 py-1 rounded-md transition-colors ${
+                    palletType === 'euro' ? 'bg-sky-500 text-white' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  Euro (120×80)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPalletType('std')}
+                  className={`px-2.5 py-1 rounded-md transition-colors ${
+                    palletType === 'std' ? 'bg-sky-500 text-white' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {isTr ? 'Standart (120×100)' : 'ISO (120×100)'}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {showPallets && (
+            <span className="text-xs font-mono text-amber-300 font-bold">
+              {activePalletCount} {palletType === 'euro' ? 'Euro' : isTr ? 'Standart' : 'ISO'}{' '}
+              {isTr ? 'Palet' : 'Pallets'}
+            </span>
+          )}
+        </div>
 
         {/* Stage Row: Human Reference + Scaling Container Area */}
         <div className="relative z-10 flex items-end gap-3 sm:gap-5 h-[145px] sm:h-[185px] md:h-[210px] border-b-2 border-slate-600/80 pb-0.5">
@@ -291,8 +366,74 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               <span className="absolute bottom-0 left-0 w-2.5 h-2.5 bg-white/40 rounded-bl-md" />
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-white/40 rounded-br-md" />
 
+              {/* Animated Side-View X-Ray Pallets Loading Inside */}
+              <AnimatePresence>
+                {showPallets && (
+                  <motion.div
+                    key={`${active.id}-${palletType}-side`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute inset-x-1.5 bottom-1.5 top-2 z-10 flex flex-col justify-end pointer-events-none"
+                  >
+                    {/* High Cube extra headroom callout */}
+                    {isHighCube && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.25 }}
+                        className="mb-auto flex items-center justify-center"
+                      >
+                        <span className="px-2 py-0.5 rounded bg-amber-400/25 border border-amber-300/50 text-[9px] sm:text-[10px] font-bold text-amber-200 tracking-wide">
+                          {isTr ? '+31 cm HC Tavan Boşluğu' : '+31 cm HC Extra Headroom'}
+                        </span>
+                      </motion.div>
+                    )}
+
+                    {/* Staggered cargo boxes + wooden pallet bases */}
+                    <div
+                      className="grid gap-1 w-full items-end"
+                      style={{
+                        gridTemplateColumns: `repeat(${active.sideSlots}, minmax(0, 1fr))`,
+                      }}
+                    >
+                      {Array.from({ length: active.sideSlots }).map((_, idx) => (
+                        <motion.div
+                          key={`${active.id}-${palletType}-${idx}`}
+                          initial={{ opacity: 0, x: 18, scaleY: 0.4 }}
+                          animate={{ opacity: 1, x: 0, scaleY: 1 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 260,
+                            damping: 20,
+                            delay: idx * 0.035,
+                          }}
+                          className="origin-bottom flex flex-col items-stretch"
+                        >
+                          {/* Cargo carton stack */}
+                          <div
+                            className={`rounded-t-[3px] border border-amber-200/50 bg-gradient-to-b from-amber-300/85 to-amber-500/85 shadow-inner ${
+                              isHighCube ? 'h-12 sm:h-16 md:h-[74px]' : 'h-10 sm:h-12 md:h-14'
+                            }`}
+                          />
+                          {/* Wooden pallet base */}
+                          <div className="h-1.5 sm:h-2 bg-amber-900/95 border-t border-amber-200/40 rounded-b-[2px] flex items-center justify-around px-0.5">
+                            <span className="w-1 h-1 bg-amber-950 rounded-full" />
+                            <span className="w-1 h-1 bg-amber-950 rounded-full" />
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               {/* Center label */}
-              <div className="relative z-10 text-center px-2 py-1 rounded-lg bg-slate-950/55 backdrop-blur-xs border border-white/15">
+              <div
+                className={`relative z-20 text-center px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/20 transition-transform ${
+                  showPallets ? '-translate-y-4 sm:-translate-y-6' : ''
+                }`}
+              >
                 <div className="text-xs sm:text-base md:text-lg font-display font-black tracking-tight text-white leading-none">
                   PEKCON {active.label}
                 </div>
@@ -328,6 +469,51 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
           {/* Right spacer for height ruler */}
           <div className="w-10 sm:w-12 shrink-0" aria-hidden="true" />
         </div>
+
+        {/* Top-Down Animated Pallet Floor Grid */}
+        <AnimatePresence>
+          {showPallets && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="relative z-10 mt-11 pt-4 border-t border-white/10"
+            >
+              <div className="flex items-center justify-between text-[11px] text-slate-300 mb-2">
+                <span className="font-semibold">
+                  {isTr ? 'Kuş Bakışı Taban Palet Dizilimi' : 'Top-Down Floor Pallet Layout'}
+                </span>
+                <span className="font-mono text-amber-300 font-bold">
+                  {activePalletCount} {isTr ? 'Adet' : 'Units'}
+                </span>
+              </div>
+              <motion.div
+                animate={{ width: `${widthPct}%` }}
+                transition={{ type: 'spring', stiffness: 170, damping: 22 }}
+                className="rounded-lg border border-white/20 bg-slate-900/90 p-1.5"
+              >
+                <div className="grid grid-flow-col grid-rows-2 gap-1">
+                  {Array.from({ length: activePalletCount }).map((_, idx) => (
+                    <motion.div
+                      key={`${active.id}-${palletType}-floor-${idx}`}
+                      initial={{ opacity: 0, scale: 0.4 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 320,
+                        damping: 22,
+                        delay: idx * 0.018,
+                      }}
+                      className="h-4 sm:h-5 rounded-[3px] bg-gradient-to-br from-amber-300 to-amber-500 border border-amber-800/60 flex items-center justify-center text-[8px] sm:text-[9px] font-bold text-amber-950 tabular-nums"
+                    >
+                      {idx + 1}
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Bottom Live Stats Strip */}
@@ -367,10 +553,16 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
         <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-semibold uppercase">
             <Layers size={13} className="text-rose-400" />
-            {isTr ? 'Euro Palet' : 'Euro Pallets'}
+            {palletType === 'euro'
+              ? isTr
+                ? 'Euro Palet'
+                : 'Euro Pallets'
+              : isTr
+              ? 'Standart Palet'
+              : 'ISO Pallets'}
           </div>
           <div className="text-base sm:text-lg font-black text-white mt-1 tabular-nums">
-            {active.euroPallets} {isTr ? 'Adet' : 'Units'}
+            {activePalletCount} {isTr ? 'Adet' : 'Units'}
           </div>
         </div>
       </div>
