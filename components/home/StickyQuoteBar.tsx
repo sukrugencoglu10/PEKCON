@@ -52,9 +52,8 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
   };
 
   const t = texts[locale as keyof typeof texts] ?? texts.tr;
-  const useSalesCta = isMobile && isContainersPage;
-  const primaryCtaHref = useSalesCta ? t.salesHref : t.quoteHref;
-  const primaryCtaLabel = useSalesCta ? t.sales : t.quote;
+  const showSalesMidBtn = isMobile && isContainersPage;
+  const isCompactThree = variant === 'whatsapp-bar' || showSalesMidBtn;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -183,28 +182,37 @@ export default function StickyQuoteBar({ locale }: { locale: string }) {
               data-cta-location="sticky_bar"
               tabIndex={shown ? 0 : -1}
               className={`pointer-events-auto shadow-lg shadow-black/30 sm:shadow-none flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 bg-secondary-500 hover:bg-secondary-600 text-white font-semibold py-3 sm:py-2 rounded-xl sm:rounded-lg transition-colors duration-150 whitespace-nowrap ${
-                variant === 'whatsapp-bar' ? 'text-[13px] sm:text-sm px-2.5 sm:px-4' : 'text-[15px] sm:text-sm px-3 sm:px-4'
+                isCompactThree ? 'text-[13px] sm:text-sm px-2.5 sm:px-4' : 'text-[15px] sm:text-sm px-3 sm:px-4'
               }`}
             >
-              <Phone size={17} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-              <span>{variant === 'whatsapp-bar' && locale === 'tr' ? 'Ara' : t.call}</span>
+              <Phone size={16} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+              <span>{isCompactThree ? (locale === 'en' ? 'Call' : 'Ara') : t.call}</span>
             </a>
 
+            {showSalesMidBtn && (
+              <a
+                href={t.salesHref}
+                data-cta-location="sticky_bar_sales"
+                tabIndex={shown ? 0 : -1}
+                onClick={() => trackStickyBarEvent('cta_click', locale)}
+                className="pointer-events-auto shadow-lg shadow-black/30 flex-1 flex items-center justify-center gap-1.5 bg-dark-900 hover:bg-dark-800 text-white font-semibold text-[13px] px-2.5 py-3 rounded-xl transition-colors duration-150 whitespace-nowrap"
+              >
+                <Package size={16} className="flex-shrink-0" aria-hidden="true" />
+                <span>{locale === 'en' ? 'For Sale' : 'Satılık'}</span>
+              </a>
+            )}
+
             <a
-              href={primaryCtaHref}
+              href={t.quoteHref}
               data-cta-location="sticky_bar"
               tabIndex={shown ? 0 : -1}
               onClick={() => trackStickyBarEvent('cta_click', locale)}
               className={`pointer-events-auto shadow-lg shadow-black/30 sm:shadow-none flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 sm:py-2 rounded-xl sm:rounded-lg transition-colors duration-150 whitespace-nowrap ${
-                variant === 'whatsapp-bar' ? 'text-[13px] sm:text-sm px-2.5 sm:px-4' : 'text-[15px] sm:text-sm px-3 sm:px-4'
+                isCompactThree ? 'text-[13px] sm:text-sm px-2.5 sm:px-4' : 'text-[15px] sm:text-sm px-3 sm:px-4'
               }`}
             >
-              {useSalesCta ? (
-                <Package size={17} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-              ) : (
-                <FileText size={17} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-              )}
-              <span>{primaryCtaLabel}</span>
+              <FileText size={16} className="sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+              <span>{t.quote}</span>
             </a>
 
             <button
