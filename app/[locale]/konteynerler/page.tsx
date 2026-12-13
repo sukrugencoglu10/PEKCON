@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { type Locale } from '@/lib/i18n';
-import ContainerDimensionsSection from '@/components/containers/ContainerDimensionsSection';
 import ContainerSizeMorph from '@/components/containers/ContainerSizeMorph';
 import ContainerSpecsTable from '@/components/containers/ContainerSpecsTable';
 import ContainerFAQ from '@/components/containers/ContainerFAQ';
@@ -56,12 +55,11 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
             </h2>
             <p className="text-sm md:text-base text-dark-700 max-w-2xl mx-auto leading-relaxed">
               {locale === 'tr'
-                ? 'Kategoriye göre filtreleyin; her konteyner tipinin teknik çizimini, iç-dış ölçülerini ve palet yerleşimini inceleyin.'
-                : 'Filter by category to inspect technical drawings, internal/external dimensions and pallet plans for each container type.'}
+                ? 'Tüm konteyner tiplerinin gerçek ölçülerle büyüme-küçülme farkını, çift kat palet yerleşimini ve teknik kapasitelerini canlı inceleyin.'
+                : 'Explore true-to-scale size differences, double-tier pallet loading and full technical specs across all container types.'}
             </p>
           </div>
           <ContainerSizeMorph locale={locale} />
-          <ContainerDimensionsSection locale={locale} />
         </div>
 
         <ContainerFAQ locale={locale} />
