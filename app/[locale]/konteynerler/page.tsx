@@ -46,14 +46,22 @@ export default async function ContainersPage({ params }: { params: Promise<{ loc
       </div>
       <BreadcrumbJsonLd locale={locale} slug="konteynerler" />
       <div className="relative z-10 max-w-7xl mx-auto space-y-14 md:space-y-20">
-        <div className="space-y-6 md:space-y-10">
-          <h1 className="text-3xl md:text-5xl font-display font-black text-dark-900 text-center">
-            {locale === 'tr' ? 'Konteyner Ölçüleri ve Tipleri' : 'Container Dimensions & Types'}
-          </h1>
+        <ContainerSpecsTable locale={locale} asPageTitle />
 
-          <ContainerSpecsTable locale={locale} />
+        <div className="space-y-6 md:space-y-8">
+          <div className="text-center">
+            <h2 className="text-2xl md:text-4xl font-display font-black text-dark-900 tracking-tight mb-2.5">
+              {locale === 'tr' ? 'Konteyner Ölçüleri ve Tipleri' : 'Container Dimensions & Types'}
+            </h2>
+            <p className="text-sm md:text-base text-dark-700 max-w-2xl mx-auto leading-relaxed">
+              {locale === 'tr'
+                ? 'Kategoriye göre filtreleyin; her konteyner tipinin teknik çizimini, iç-dış ölçülerini ve palet yerleşimini inceleyin.'
+                : 'Filter by category to inspect technical drawings, internal/external dimensions and pallet plans for each container type.'}
+            </p>
+          </div>
+          <ContainerDimensionsSection locale={locale} />
         </div>
-        <ContainerDimensionsSection locale={locale} />
+
         <ContainerFAQ locale={locale} />
       </div>
       <FloatingStockWhatsAppCard locale={locale} />

@@ -75,16 +75,30 @@ function fmtVolume(n: number, locale: Locale): string {
   });
 }
 
-export default function ContainerSpecsTable({ locale = 'tr' }: { locale?: Locale }) {
+export default function ContainerSpecsTable({
+  locale = 'tr',
+  asPageTitle = false,
+}: {
+  locale?: Locale;
+  asPageTitle?: boolean;
+}) {
   const l = LABELS[locale] || LABELS.tr;
+  const Heading = asPageTitle ? 'h1' : 'h2';
 
   return (
     <section aria-labelledby="specs-table-title">
-      <div className="text-center mb-8">
-        <h2 id="specs-table-title" className="text-3xl md:text-4xl font-display font-black text-dark-900 mb-3">
+      <div className="text-center mb-8 md:mb-10">
+        <Heading
+          id="specs-table-title"
+          className={
+            asPageTitle
+              ? 'text-3xl md:text-5xl font-display font-black text-dark-900 tracking-tight leading-tight mb-3'
+              : 'text-2xl md:text-4xl font-display font-black text-dark-900 tracking-tight mb-3'
+          }
+        >
           {l.title}
-        </h2>
-        <p className="text-base md:text-lg text-dark-700 max-w-3xl mx-auto">{l.subtitle}</p>
+        </Heading>
+        <p className="text-base md:text-lg text-dark-700 max-w-3xl mx-auto leading-relaxed">{l.subtitle}</p>
       </div>
 
       <div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-200 bg-white">
