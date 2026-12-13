@@ -162,6 +162,14 @@ function buildContent(
           a: "20' DC yaklaşık 33 m³ hacim ve 28 ton civarı yük kapasitesiyle ağır ve genel kuru yük için idealdir. 40' DC yaklaşık 68 m³ hacim sunar; hacimli yükler için uygundur. Hacimli ama hafif yükler için 30 cm daha yüksek olan 40' HC (~76 m³) tercih edilir. Tüm ölçüler için konteyner ölçüleri sayfamıza bakabilirsiniz.",
         },
         {
+          q: "40' DC ile 40' HC konteyner arasındaki ebat farkı nedir?",
+          a: "İkisinin de uzunluğu (dış 12,19 m / iç 12,03 m) ve genişliği (dış 2,44 m / iç 2,35 m) aynıdır; temel fark yüksekliktedir. Standart 40' DC'nin dış yüksekliği 2,59 m (iç 2,39 m, kapı yüksekliği 2,28 m) iken 40' HC (High Cube) dış 2,90 m (iç 2,70 m, kapı yüksekliği 2,58 m) yüksekliğindedir. Bu yaklaşık 30 cm'lik ekstra yükseklik, 40' HC'ye 67,7 m³ yerine 76,3 m³ (+8,6 m³) iç hacim kazandırır; hacimli veya yüksek istiflenen yükler için 40' HC tercih edilir.",
+        },
+        {
+          q: "40' HC ile 45' HC konteyner arasındaki ebat farkı nedir?",
+          a: "Her ikisi de High Cube olduğu için yükseklikleri (dış 2,90 m / iç 2,70 m, kapı 2,58 m) ve iç genişlikleri (2,35 m) aynıdır; temel fark uzunluktadır. 40' HC'nin dış uzunluğu 12,19 m (iç 12,03 m) iken 45' HC'nin dış uzunluğu 13,72 m (iç 13,56 m)'dir — yani yaklaşık 1,53 metre daha uzundur. Bu fark sayesinde 45' HC, 76,3 m³ yerine 86 m³ (~10 m³ ekstra) hacim sunar ve Euro palet kapasitesini 25'ten 27'ye çıkarır; maksimum hacim gereken sevkiyatlar ve geniş depolama için idealdir.",
+        },
+        {
           q: 'İkinci el konteyner alırken nelere dikkat etmeliyim?',
           a: 'Konteynerin CSC plakasının bulunmasına, su ve rüzgar geçirmez (wind & watertight) olmasına ve taşımacılığa uygun (cargo worthy) durumda olmasına dikkat edin. Satın almadan önce güncel stok fotoğraflarını WhatsApp üzerinden gönderiyoruz; konteyneri görerek karar verebilirsiniz.',
         },
@@ -239,6 +247,14 @@ function buildContent(
       {
         q: 'Should I buy a 20ft or a 40ft container?',
         a: "A 20' DC offers about 33 m³ and roughly 28 t payload, ideal for heavy and general dry cargo. A 40' DC offers about 68 m³ for voluminous cargo. For voluminous but light cargo, the 40' HC is 30 cm taller (~76 m³). See our container dimensions page for full specs.",
+      },
+      {
+        q: "What is the size difference between a 40' DC and a 40' HC container?",
+        a: "Both share the same length (12.19 m external / 12.03 m internal) and width (2.44 m external / 2.35 m internal); the key difference is height. A standard 40' DC is 2.59 m tall externally (2.39 m internal, 2.28 m door height), whereas a 40' HC (High Cube) is 2.90 m tall externally (2.70 m internal, 2.58 m door height). That extra ~30 cm increases internal volume from 67.7 m³ to 76.3 m³ (+8.6 m³), making the 40' HC ideal for tall or bulky loads.",
+      },
+      {
+        q: "What is the size difference between a 40' HC and a 45' HC container?",
+        a: "Both are High Cube units with the same height (2.90 m external / 2.70 m internal, 2.58 m door height) and internal width (2.35 m); the main difference is length. A 40' HC is 12.19 m long externally (12.03 m internal), while a 45' HC is 13.72 m externally (13.56 m internal) — roughly 1.53 m longer. This adds nearly 10 m³ of volume (86 m³ vs 76.3 m³) and raises Euro pallet capacity from 25 to 27, ideal for maximum-volume shipments and spacious storage.",
       },
       {
         q: 'What should I check when buying a used container?',
