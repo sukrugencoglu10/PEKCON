@@ -2,20 +2,36 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeftRight, ArrowUpDown, Box, Layers, Eye, EyeOff } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  ArrowUpDown,
+  Box,
+  Layers,
+  Eye,
+  EyeOff,
+  MoveHorizontal,
+  Scale,
+  Weight,
+  DoorOpen,
+} from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 
 interface MorphSpec {
   id: '20dc' | '40dc' | '40hc' | '45hc';
   label: string;
   lengthM: number;
+  widthM: number;
   heightM: number;
   internalLengthM: number;
+  internalWidthM: number;
   internalHeightM: number;
+  doorW: number;
+  doorH: number;
   volume: number;
   euroPallets: number;
   stdPallets: number;
   sideSlots: number;
+  tareKg: number;
   payloadKg: number;
   color: string;
   ribColor: string;
@@ -30,13 +46,18 @@ const SPECS: MorphSpec[] = [
     id: '20dc',
     label: "20' DC",
     lengthM: 6.06,
+    widthM: 2.44,
     heightM: 2.59,
     internalLengthM: 5.9,
+    internalWidthM: 2.35,
     internalHeightM: 2.39,
+    doorW: 2.34,
+    doorH: 2.28,
     volume: 33.2,
     euroPallets: 11,
     stdPallets: 10,
     sideSlots: 5,
+    tareKg: 2300,
     payloadKg: 28180,
     color: '#0069b4',
     ribColor: '#00528c',
@@ -49,13 +70,18 @@ const SPECS: MorphSpec[] = [
     id: '40dc',
     label: "40' DC",
     lengthM: 12.19,
+    widthM: 2.44,
     heightM: 2.59,
     internalLengthM: 12.03,
+    internalWidthM: 2.35,
     internalHeightM: 2.39,
+    doorW: 2.34,
+    doorH: 2.28,
     volume: 67.7,
     euroPallets: 25,
     stdPallets: 21,
     sideSlots: 10,
+    tareKg: 3750,
     payloadKg: 26730,
     color: '#aa1917',
     ribColor: '#881412',
@@ -68,13 +94,18 @@ const SPECS: MorphSpec[] = [
     id: '40hc',
     label: "40' HC",
     lengthM: 12.19,
+    widthM: 2.44,
     heightM: 2.9,
     internalLengthM: 12.03,
+    internalWidthM: 2.35,
     internalHeightM: 2.7,
+    doorW: 2.34,
+    doorH: 2.58,
     volume: 76.3,
     euroPallets: 25,
     stdPallets: 21,
     sideSlots: 10,
+    tareKg: 3900,
     payloadKg: 26580,
     color: '#0f766e',
     ribColor: '#115e59',
@@ -87,13 +118,18 @@ const SPECS: MorphSpec[] = [
     id: '45hc',
     label: "45' HC",
     lengthM: 13.72,
+    widthM: 2.5,
     heightM: 2.9,
     internalLengthM: 13.56,
+    internalWidthM: 2.35,
     internalHeightM: 2.7,
+    doorW: 2.34,
+    doorH: 2.58,
     volume: 86.0,
     euroPallets: 27,
     stdPallets: 24,
     sideSlots: 12,
+    tareKg: 4800,
     payloadKg: 25680,
     color: '#d97706',
     ribColor: '#b45309',
@@ -557,12 +593,23 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
         </AnimatePresence>
       </div>
 
-      {/* Bottom Live Stats Strip */}
-      <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* Bottom Live Stats Strip (Full ISO Specs: 8 cards) */}
+      <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <MoveHorizontal size={13} className="text-primary-600" />
+            {isTr ? 'Genişlik (Dış / İç)' : 'Width (Ext / Int)'}
+          </div>
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
+            {fmt(active.widthM)} m{' '}
+            <span className="text-xs font-medium text-slate-500">/ {fmt(active.internalWidthM)} m</span>
+          </div>
+        </div>
+
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
             <ArrowLeftRight size={13} className="text-primary-600" />
-            {isTr ? 'Dış / İç Uzunluk' : 'Ext / Int Length'}
+            {isTr ? 'Uzunluk (Dış / İç)' : 'Length (Ext / Int)'}
           </div>
           <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {fmt(active.lengthM)} m{' '}
@@ -573,7 +620,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
             <ArrowUpDown size={13} className="text-amber-600" />
-            {isTr ? 'Dış / İç Yükseklik' : 'Ext / Int Height'}
+            {isTr ? 'Yükseklik (Dış / İç)' : 'Height (Ext / Int)'}
           </div>
           <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {fmt(active.heightM)} m{' '}
@@ -583,11 +630,41 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <DoorOpen size={13} className="text-indigo-600" />
+            {isTr ? 'Kapı (G × Y)' : 'Door (W × H)'}
+          </div>
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
+            {fmt(active.doorW)} × {fmt(active.doorH)} m
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
             <Box size={13} className="text-emerald-600" />
-            {isTr ? 'İç Hacim' : 'Internal Volume'}
+            {isTr ? 'Hacim' : 'Volume'}
           </div>
           <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
             {active.volume} m³
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold uppercase">
+            <Scale size={13} className="text-slate-600" />
+            {isTr ? 'Boş Ağırlık (Dara)' : 'Tare Weight'}
+          </div>
+          <div className="text-base sm:text-lg font-black text-dark-900 mt-1 tabular-nums">
+            {active.tareKg.toLocaleString(isTr ? 'tr-TR' : 'en-US')} kg
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-primary-50/80 border border-primary-200 p-3.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-primary-700 font-semibold uppercase">
+            <Weight size={13} className="text-primary-600" />
+            {isTr ? 'Yük Kapasitesi' : 'Max Payload'}
+          </div>
+          <div className="text-base sm:text-lg font-black text-primary-700 mt-1 tabular-nums">
+            {active.payloadKg.toLocaleString(isTr ? 'tr-TR' : 'en-US')} kg
           </div>
         </div>
 
