@@ -119,6 +119,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
   const active = SPECS.find((s) => s.id === activeId) ?? SPECS[0];
   const prev = prevId ? SPECS.find((s) => s.id === prevId) ?? null : null;
   const activePalletCount = palletType === 'euro' ? active.euroPallets : active.stdPallets;
+  const totalStackedPallets = activePalletCount * 2;
   const prevPalletCount = prev
     ? palletType === 'euro'
       ? prev.euroPallets
@@ -300,8 +301,9 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
 
           {showPallets && (
             <span className="text-xs font-mono text-amber-300 font-bold">
-              {activePalletCount} {palletType === 'euro' ? 'Euro' : isTr ? 'Standart' : 'ISO'}{' '}
-              {isTr ? 'Palet' : 'Pallets'}
+              {isTr
+                ? `Tek Kat: ${activePalletCount} • Çift Kat: ${totalStackedPallets} Palet`
+                : `1-Tier: ${activePalletCount} • 2-Tier: ${totalStackedPallets} Pallets`}
             </span>
           )}
         </div>
@@ -366,7 +368,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               <span className="absolute bottom-0 left-0 w-2.5 h-2.5 bg-white/40 rounded-bl-md" />
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-white/40 rounded-br-md" />
 
-              {/* Animated Side-View X-Ray Pallets Loading Inside */}
+              {/* Animated Side-View X-Ray 2-Tier Pallets Loading Inside */}
               <AnimatePresence>
                 {showPallets && (
                   <motion.div
@@ -374,50 +376,93 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-x-1.5 bottom-1.5 top-2 z-10 flex flex-col justify-end pointer-events-none"
+                    className="absolute inset-x-1.5 bottom-1.5 top-1.5 z-10 flex flex-col justify-end gap-1 pointer-events-none"
                   >
                     {/* High Cube extra headroom callout */}
                     {isHighCube && (
                       <motion.div
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.25 }}
-                        className="mb-auto flex items-center justify-center"
+                        transition={{ delay: 0.35 }}
+                        className="flex items-center justify-center shrink-0"
                       >
-                        <span className="px-2 py-0.5 rounded bg-amber-400/25 border border-amber-300/50 text-[9px] sm:text-[10px] font-bold text-amber-200 tracking-wide">
-                          {isTr ? '+31 cm HC Tavan Boşluğu' : '+31 cm HC Extra Headroom'}
+                        <span className="px-2 py-0.5 rounded bg-slate-950/75 border border-amber-300/60 text-[9px] sm:text-[10px] font-bold text-amber-200 tracking-wide">
+                          {isTr ? '+31 cm HC Üst Kat Avantajı' : '+31 cm HC Top-Tier Advantage'}
                         </span>
                       </motion.div>
                     )}
 
-                    {/* Staggered cargo boxes + wooden pallet bases */}
+                    {/* 2. Kat (Üst Palet Sırası) */}
                     <div
-                      className="grid gap-1 w-full items-end"
+                      className="grid gap-1 w-full flex-1 items-stretch min-h-0"
+                      style={{
+                        gridTemplateColumns: `repeat(${active.sideSlots}, minmax(0, 1fr))`,
+                      }}
+                    >
+                      {Array.from({ length: active.sideSlots }).map((_, idx) => {
+                        const isFinalPallet = idx === active.sideSlots - 1;
+                        return (
+                          <motion.div
+                            key={`${active.id}-${palletType}-top-${idx}`}
+                            initial={{ opacity: 0, y: -14, scaleY: 0.4 }}
+                            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                            transition={{
+                              type: 'spring',
+                              stiffness: 250,
+                              damping: 20,
+                              delay: 0.16 + idx * 0.03,
+                            }}
+                            className="origin-bottom flex flex-col items-stretch h-full"
+                          >
+                            <div
+                              className={`relative flex-1 rounded-t-[3px] border shadow-inner flex flex-col items-center justify-center overflow-hidden ${
+                                isFinalPallet
+                                  ? 'border-white bg-gradient-to-b from-slate-900 to-slate-950 shadow-lg'
+                                  : 'border-amber-100/60 bg-gradient-to-b from-amber-200/90 to-amber-400/90'
+                              }`}
+                            >
+                              {isFinalPallet && (
+                                <div className="text-center leading-none px-0.5">
+                                  <div className="text-[11px] sm:text-sm font-black text-amber-300 tabular-nums">
+                                    {totalStackedPallets}
+                                  </div>
+                                  <div className="text-[7px] sm:text-[9px] font-bold text-white/90 uppercase tracking-tight mt-0.5">
+                                    {isTr ? 'Palet' : 'Plt'}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                            <div className="h-1.5 bg-amber-900/95 border-t border-amber-200/40 rounded-b-[2px] flex items-center justify-around px-0.5 shrink-0">
+                              <span className="w-1 h-1 bg-amber-950 rounded-full" />
+                              <span className="w-1 h-1 bg-amber-950 rounded-full" />
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+
+                    {/* 1. Kat (Alt Palet Sırası) */}
+                    <div
+                      className="grid gap-1 w-full flex-1 items-stretch min-h-0"
                       style={{
                         gridTemplateColumns: `repeat(${active.sideSlots}, minmax(0, 1fr))`,
                       }}
                     >
                       {Array.from({ length: active.sideSlots }).map((_, idx) => (
                         <motion.div
-                          key={`${active.id}-${palletType}-${idx}`}
+                          key={`${active.id}-${palletType}-bot-${idx}`}
                           initial={{ opacity: 0, x: 18, scaleY: 0.4 }}
                           animate={{ opacity: 1, x: 0, scaleY: 1 }}
                           transition={{
                             type: 'spring',
                             stiffness: 260,
                             damping: 20,
-                            delay: idx * 0.035,
+                            delay: idx * 0.028,
                           }}
-                          className="origin-bottom flex flex-col items-stretch"
+                          className="origin-bottom flex flex-col items-stretch h-full"
                         >
-                          {/* Cargo carton stack */}
-                          <div
-                            className={`rounded-t-[3px] border border-amber-200/50 bg-gradient-to-b from-amber-300/85 to-amber-500/85 shadow-inner ${
-                              isHighCube ? 'h-12 sm:h-16 md:h-[74px]' : 'h-10 sm:h-12 md:h-14'
-                            }`}
-                          />
-                          {/* Wooden pallet base */}
-                          <div className="h-1.5 sm:h-2 bg-amber-900/95 border-t border-amber-200/40 rounded-b-[2px] flex items-center justify-around px-0.5">
+                          <div className="flex-1 rounded-t-[3px] border border-amber-200/50 bg-gradient-to-b from-amber-300/90 to-amber-500/90 shadow-inner" />
+                          <div className="h-1.5 sm:h-2 bg-amber-900/95 border-t border-amber-200/40 rounded-b-[2px] flex items-center justify-around px-0.5 shrink-0">
                             <span className="w-1 h-1 bg-amber-950 rounded-full" />
                             <span className="w-1 h-1 bg-amber-950 rounded-full" />
                           </div>
@@ -429,11 +474,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               </AnimatePresence>
 
               {/* Center label */}
-              <div
-                className={`relative z-20 text-center px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/20 transition-transform ${
-                  showPallets ? '-translate-y-4 sm:-translate-y-6' : ''
-                }`}
-              >
+              <div className="relative z-20 text-center px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-xs border border-white/25 shadow-xl">
                 <div className="text-xs sm:text-base md:text-lg font-display font-black tracking-tight text-white leading-none">
                   PEKCON {active.label}
                 </div>
@@ -555,14 +596,15 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             <Layers size={13} className="text-rose-400" />
             {palletType === 'euro'
               ? isTr
-                ? 'Euro Palet'
-                : 'Euro Pallets'
+                ? 'Euro Palet (1 / 2 Kat)'
+                : 'Euro Pallets (1 / 2 Tier)'
               : isTr
-              ? 'Standart Palet'
-              : 'ISO Pallets'}
+              ? 'Standart Palet (1 / 2 Kat)'
+              : 'ISO Pallets (1 / 2 Tier)'}
           </div>
           <div className="text-base sm:text-lg font-black text-white mt-1 tabular-nums">
-            {activePalletCount} {isTr ? 'Adet' : 'Units'}
+            {activePalletCount}{' '}
+            <span className="text-xs font-semibold text-amber-300">/ {totalStackedPallets} {isTr ? 'Adet' : 'Units'}</span>
           </div>
         </div>
       </div>
