@@ -33,13 +33,13 @@ export default function CTASection({ locale = 'tr' }: { locale?: Locale }) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href={locale === 'en' ? '/en/quote' : `/${locale}/teklif-al`}
-              className="inline-flex items-center justify-center rounded-lg font-bold px-8 py-4 text-lg min-w-[200px] bg-white text-red-700 hover:bg-red-50 hover:text-red-800 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center justify-center rounded-lg font-bold px-8 py-4 text-lg min-w-[200px] bg-white text-secondary-600 hover:bg-secondary-50 hover:text-secondary-700 transition-all duration-200 shadow-lg"
             >
               {t.cta.button}
             </Link>
             <Link
               href={locale === 'en' ? '/en/contact' : `/${locale}/iletisim`}
-              className="inline-flex items-center justify-center rounded-lg font-bold px-8 py-4 text-lg min-w-[200px] bg-red-700 border-2 border-white/80 text-white hover:bg-red-800 hover:shadow-lg transition-all duration-300"
+              className="inline-flex items-center justify-center rounded-lg font-bold px-8 py-4 text-lg min-w-[200px] bg-secondary-600 border-2 border-white/80 text-white hover:bg-secondary-700 hover:shadow-lg transition-all duration-200"
             >
               {locale === 'tr' ? 'İletişime Geçiniz' : 'Contact Us'}
             </Link>

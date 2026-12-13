@@ -13,6 +13,7 @@ export default function ExitIntentPopup({ locale = 'tr' }: { locale?: Locale }) 
   const [hasTriggered, setHasTriggered] = useState(false);
   // WhatsApp / telefon / form ile iletişime geçen ziyaretçiye pop-up gösterilmez
   const contactedRef = useRef(false);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const t = getTranslations(locale);
 
   useEffect(() => {
@@ -91,18 +92,46 @@ export default function ExitIntentPopup({ locale = 'tr' }: { locale?: Locale }) 
   useEffect(() => {
     if (!show) return;
     const prevOverflow = document.body.style.overflow;
+    const prevFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
+
+    const getFocusable = () =>
+      dialogRef.current
+        ? Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    const rafId = requestAnimationFrame(() => {
+      getFocusable()[0]?.focus();
+    });
 
     const onKeyDown = (ev: KeyboardEvent) => {
       if (ev.key === 'Escape') {
         setShow(false);
         markAsShown();
+      } else if (ev.key === 'Tab') {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      prevFocused?.focus();
     };
   }, [show]);
 
@@ -121,7 +150,7 @@ export default function ExitIntentPopup({ locale = 'tr' }: { locale?: Locale }) 
         aria-label={e.title}
         className="fixed inset-0 z-[10000] flex items-center justify-center p-4 pointer-events-none"
       >
-        <div className="relative w-full max-w-md pointer-events-auto animate-scale-in" onClick={(ev) => ev.stopPropagation()}>
+        <div ref={dialogRef} className="relative w-full max-w-md pointer-events-auto animate-scale-in" onClick={(ev) => ev.stopPropagation()}>
           <div className="absolute -inset-1 bg-gradient-to-r from-red-600/40 via-red-500/30 to-red-700/40 rounded-2xl blur-lg opacity-60" />
 
           <div className="relative bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xl">

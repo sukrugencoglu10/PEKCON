@@ -39,9 +39,9 @@ export default async function CostCalculatorPage({ params }: { params: Promise<{
   const { locale } = await params;
 
   return (
-    <main className="pt-0">
+    <div className="pt-0">
       <BreadcrumbJsonLd locale={locale} slug="maliyet-hesaplayici" />
       <TransportCalculator locale={locale} />
-    </main>
+    </div>
   );
 }

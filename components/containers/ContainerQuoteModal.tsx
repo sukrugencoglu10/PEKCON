@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -34,6 +34,7 @@ export default function ContainerQuoteModal({
   const gallery = item?.images && item.images.length > 0 ? item.images : item?.image ? [item.image] : [];
   const [activeIdx, setActiveIdx] = useState(0);
   const [shareMsg, setShareMsg] = useState('');
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setActiveIdx(item?.initialIndex ?? 0);
@@ -43,7 +44,21 @@ export default function ContainerQuoteModal({
   useEffect(() => {
     if (!item) return;
     const prevOverflow = document.body.style.overflow;
+    const prevFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
+
+    const getFocusable = () =>
+      dialogRef.current
+        ? Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    const rafId = requestAnimationFrame(() => {
+      getFocusable()[0]?.focus();
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -52,13 +67,27 @@ export default function ContainerQuoteModal({
         setActiveIdx((i) => (i - 1 + gallery.length) % gallery.length);
       } else if (e.key === 'ArrowRight' && gallery.length > 1) {
         setActiveIdx((i) => (i + 1) % gallery.length);
+      } else if (e.key === 'Tab') {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      prevFocused?.focus();
     };
   }, [item, gallery.length, onClose]);
 
@@ -111,6 +140,7 @@ export default function ContainerQuoteModal({
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 cursor-zoom-out overflow-y-auto"
         >
           <motion.div
+            ref={dialogRef}
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}

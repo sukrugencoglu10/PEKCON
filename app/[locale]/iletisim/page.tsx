@@ -96,7 +96,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-24 md:pt-32 pb-20">
+    <div className="min-h-screen bg-gray-50 pt-10 md:pt-14 pb-20">
       <JsonLd data={localBusinessSchema} />
       <BreadcrumbJsonLd locale={locale} slug="iletisim" />
       <div className="container mx-auto px-4">

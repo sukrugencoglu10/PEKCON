@@ -120,6 +120,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Skip all internal paths (_next, api, static files, public assets)
-    '/((?!admin|api|\\.well-known|_next/static|_next/image|favicon.ico|sitemap\\.xml|robots\\.txt|llms\\.txt|images|icons|.*\\.jpg|.*\\.jpeg|.*\\.png|.*\\.svg|.*\\.gif|.*\\.webp|.*\\.ico).*)',
+    '/((?!admin|api|\\.well-known|_next/static|_next/image|favicon.ico|manifest\\.json|sitemap\\.xml|robots\\.txt|llms\\.txt|images|icons|.*\\.jpg|.*\\.jpeg|.*\\.png|.*\\.svg|.*\\.gif|.*\\.webp|.*\\.ico).*)',
   ],
 };

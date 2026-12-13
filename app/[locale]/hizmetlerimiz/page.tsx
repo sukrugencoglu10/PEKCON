@@ -79,10 +79,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 py-20">
+    <div className="min-h-screen bg-gray-50 pt-10 md:pt-14 pb-20">
       <JsonLd data={serviceSchema} />
       <BreadcrumbJsonLd locale={locale} slug="hizmetlerimiz" />
-      <div className="container mx-auto px-4 pt-20">
+      <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-display font-black text-dark-900 mb-4">
             {t.servicesPage.title}
