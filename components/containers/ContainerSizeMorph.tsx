@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeftRight,
@@ -14,6 +15,8 @@ import {
   Weight,
   DoorOpen,
   Snowflake,
+  FileText,
+  ArrowRight,
 } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 
@@ -314,6 +317,19 @@ const MAX_LENGTH = 13.72;
 const MAX_HEIGHT = 2.9;
 const HUMAN_HEIGHT_M = 1.78;
 
+const PREFILL_TIP: Record<MorphId, string> = {
+  '20dc': '20DC',
+  '40dc': '40DC',
+  '40hc': '40HC',
+  '45hc': '45HC',
+  '20ot': 'OPENTOP',
+  '40ot': 'OPENTOP',
+  '20fr': 'FLATRACK',
+  '40fr': 'FLATRACK',
+  '20rf': '40REEFER',
+  '40rf': '40REEFER',
+};
+
 export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale }) {
   const isTr = locale === 'tr';
   const [activeId, setActiveId] = useState<MorphId>('20dc');
@@ -361,15 +377,16 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
   const isReefer = active.kind === 'reefer';
   const isFlatRack = active.kind === 'flatrack';
   const isOpenTop = active.kind === 'opentop';
+  const quoteHref = `${isTr ? '/tr/teklif-al' : '/en/quote'}?tip=${PREFILL_TIP[active.id]}`;
 
   return (
     <section
       aria-label={isTr ? 'İnteraktif konteyner ebat karşılaştırması' : 'Interactive container size comparison'}
       className="rounded-3xl bg-white border border-gray-200 shadow-xl p-5 sm:p-8 text-dark-900 overflow-hidden"
     >
-      {/* Header + 2-Row Selector Pills */}
+      {/* Header + Dynamic Quote CTA + 2-Row Selector Pills */}
       <div className="space-y-4 mb-6">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1 rounded-full mb-2">
               {isTr ? 'Canlı Ölçekli Karşılaştırma' : 'Live True-to-Scale Comparison'}
@@ -383,6 +400,17 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                 : 'Click Standard, High Cube, Open Top, Flat Rack and Reefer units to watch true-scale dimensions and pallet loading.'}
             </p>
           </div>
+
+          <Link
+            href={quoteHref}
+            className="inline-flex items-center justify-center gap-2 shrink-0 rounded-xl bg-secondary-500 hover:bg-secondary-600 text-white font-bold text-sm px-5 py-3.5 shadow-md hover:shadow-lg transition-all group whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+          >
+            <FileText size={16} aria-hidden="true" />
+            <span>
+              {isTr ? `${active.label} İçin Teklif Al` : `Get Quote for ${active.label}`}
+            </span>
+            <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
 
         {/* Row 1: Dry & High Cube + Row 2: Special 20' / 40' */}
