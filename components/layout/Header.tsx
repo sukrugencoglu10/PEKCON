@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, Phone, Mail, ChevronDown, Calculator, Layers, FileText } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronDown, Calculator, Layers, FileText, Ruler } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getTranslations, type Locale } from "@/lib/i18n";
 import { trackLanguageSwitch } from "@/lib/gtm";
@@ -66,6 +66,9 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
     return pathname.startsWith(href);
   };
 
+  const isNavActive = (link: NavLink) =>
+    isActive(link.href) || (link.dropdown?.some((item) => isActive(item.href)) ?? false);
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -107,6 +110,11 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
       icon: <Layers size={16} aria-hidden="true" />,
     },
     {
+      href: `/en/containers`,
+      label: 'Container Dimensions',
+      icon: <Ruler size={16} aria-hidden="true" />,
+    },
+    {
       href: `/en/cost-calculator`,
       label: t.calculator?.title || 'Cost Calculator',
       icon: <Calculator size={16} aria-hidden="true" />,
@@ -116,6 +124,11 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
       href: `/${locale}/hizmetlerimiz`,
       label: t.nav.services || 'Hizmetlerimiz',
       icon: <Layers size={16} aria-hidden="true" />,
+    },
+    {
+      href: `/${locale}/konteynerler`,
+      label: 'Konteyner Ölçüleri',
+      icon: <Ruler size={16} aria-hidden="true" />,
     },
     {
       href: `/${locale}/maliyet-hesaplayici`,
@@ -131,14 +144,12 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
   const navLinks: NavLink[] = locale === 'en' ? [
     { href: `/en`, label: t.nav.home },
     { href: `/en/containers-for-sale`, label: 'For Sale' },
-    { href: `/en/containers`, label: t.nav.containers },
     { href: `/en/services`, label: t.nav.services, dropdown: servicesDropdown },
     { href: `/en/about`, label: t.nav.about },
     { href: `/en/contact`, label: t.nav.contact },
   ] : [
     { href: `/${locale}`, label: t.nav.home },
     { href: `/${locale}/satilik-konteyner`, label: 'Satılık Konteyner' },
-    { href: `/${locale}/konteynerler`, label: t.nav.containers },
     { href: `/${locale}/hizmetlerimiz`, label: t.nav.services, dropdown: servicesDropdown },
     { href: `/${locale}/hakkimizda`, label: t.nav.about },
     { href: `/${locale}/iletisim`, label: t.nav.contact },
@@ -216,8 +227,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
             </Link>
 
             {/* Desktop Navigation */}
-            {/* xl+: tüm menü butonları en geniş butonun genişliğinde (grid auto-cols-fr) */}
-            <nav className="hidden lg:flex xl:grid xl:grid-flow-col xl:auto-cols-fr items-center space-x-1 xl:space-x-0 xl:gap-0.5" aria-label={locale === 'en' ? 'Main navigation' : 'Ana menü'} ref={dropdownRef}>
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-3 2xl:gap-5" aria-label={locale === 'en' ? 'Main navigation' : 'Ana menü'} ref={dropdownRef}>
               {navLinks.map((link) => (
                 <div key={link.href} className="relative">
                   {link.dropdown ? (
@@ -231,30 +241,27 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                         }
                       }}
                     >
-                      <div className="inline-flex xl:flex items-center">
+                      <div className="inline-flex items-center">
                         <Link
                           href={link.href}
                           aria-haspopup="menu"
                           aria-expanded={openDropdown === link.href}
                           className={cn(
-                            "inline-flex items-center px-2 2xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] xl:w-full xl:justify-center rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
-                            isActive(link.href)
+                            "inline-flex items-center gap-1 px-2 xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                            isNavActive(link)
                               ? "text-secondary-600 underline decoration-2 underline-offset-[6px] decoration-secondary-500"
                               : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
                           )}
                         >
-                          {/* xl+: ok işareti yazının sağına asılır, böylece yazının kendisi kutuda ortalanır */}
-                          <span className="relative inline-flex items-center gap-1">
-                            {link.label}
-                            <ChevronDown
-                              size={15}
-                              aria-hidden="true"
-                              className={cn(
-                                "transition-transform duration-200 xl:absolute xl:left-full xl:top-1/2 xl:-translate-y-1/2 xl:ml-0.5",
-                                openDropdown === link.href ? "rotate-180" : ""
-                              )}
-                            />
-                          </span>
+                          <span>{link.label}</span>
+                          <ChevronDown
+                            size={15}
+                            aria-hidden="true"
+                            className={cn(
+                              "transition-transform duration-200",
+                              openDropdown === link.href ? "rotate-180" : ""
+                            )}
+                          />
                         </Link>
                       </div>
 
@@ -291,7 +298,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                     <Link
                       href={link.href}
                       className={cn(
-                        "inline-flex items-center px-2 2xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] xl:w-full xl:justify-center rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                        "inline-flex items-center px-2 xl:px-3 py-2 text-[13px] xl:text-sm 2xl:text-[15px] rounded-lg font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
                         isActive(link.href)
                           ? "text-secondary-600 underline decoration-2 underline-offset-[6px] decoration-secondary-500"
                           : "text-dark-800 hover:bg-secondary-50 hover:text-secondary-600"
@@ -368,7 +375,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                             href={link.href}
                             className={cn(
                               "block flex-1 px-4 py-2.5 rounded-md font-medium transition-all",
-                              isActive(link.href)
+                              isNavActive(link)
                                 ? "bg-secondary-500 text-white"
                                 : "text-secondary-500 hover:bg-secondary-500 hover:text-white"
                             )}
