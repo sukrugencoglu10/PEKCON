@@ -446,7 +446,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             <span className="block sm:inline text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 sm:mb-0 sm:mr-1">
               {isTr ? 'Özel Tipler:' : 'Special:'}
             </span>
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
               {specialSpecs.map((spec) => {
                 const selected = spec.id === activeId;
                 return (
@@ -455,7 +455,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                     type="button"
                     aria-pressed={selected}
                     onClick={() => handleSelect(spec.id)}
-                    className={`px-2.5 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-[13px] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                    className={`px-1.5 sm:px-3.5 py-2 rounded-xl font-bold text-[11px] sm:text-[13px] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                       selected
                         ? 'text-white shadow-md scale-[1.02]'
                         : 'bg-slate-50 text-dark-800 border border-slate-200 hover:bg-slate-100'
@@ -468,11 +468,63 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
               })}
             </div>
           </div>
+
+          <div className="sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+            <span className="block sm:inline text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 sm:mb-0 sm:mr-1">
+              {isTr ? 'Palet Yerleştirme:' : 'Pallet Loading:'}
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setShowPallets((v) => !v)}
+                aria-pressed={showPallets}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-[13px] font-bold border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                  showPallets
+                    ? 'bg-amber-600 border-amber-600 text-white shadow-md'
+                    : 'bg-slate-50 border-slate-200 text-dark-800 hover:bg-slate-100'
+                }`}
+              >
+                {showPallets ? <Eye size={14} /> : <EyeOff size={14} />}
+                <span>{isTr ? 'Palet Yükleme (X-Ray)' : 'Pallet Loading (X-Ray)'}</span>
+              </button>
+
+              {showPallets && (
+                <>
+                  <div className="inline-flex rounded-xl bg-slate-100 border border-slate-200 p-0.5 text-[11px] sm:text-xs font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setPalletType('euro')}
+                      className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
+                        palletType === 'euro' ? 'bg-primary-600 text-white shadow-sm' : 'text-slate-600 hover:text-dark-900'
+                      }`}
+                    >
+                      Euro (120×80)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPalletType('std')}
+                      className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
+                        palletType === 'std' ? 'bg-primary-600 text-white shadow-sm' : 'text-slate-600 hover:text-dark-900'
+                      }`}
+                    >
+                      {isTr ? 'Std (120×100)' : 'ISO (120×100)'}
+                    </button>
+                  </div>
+
+                  <span className="text-[11px] sm:text-xs font-mono text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 font-bold">
+                    {isTr
+                      ? `Tek Kat: ${activePalletCount} • Çift Kat: ${totalStackedPallets} Palet`
+                      : `1-Tier: ${activePalletCount} • 2-Tier: ${totalStackedPallets} Pallets`}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Live Morphing Blueprint Stage (Dark inner viewport) */}
-      <div className="relative rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0A1628] via-[#0f203a] to-[#0A1628] border border-slate-800 px-3 sm:px-8 pt-4 sm:pt-6 pb-8 sm:pb-10 overflow-hidden shadow-inner">
+      <div className="relative rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0A1628] via-[#0f203a] to-[#0A1628] border border-slate-800 px-3 sm:px-8 pt-6 sm:pt-7 pb-8 sm:pb-10 overflow-hidden shadow-inner">
         {/* Dark blueprint grid background */}
         <div
           className="absolute inset-0 opacity-25 pointer-events-none"
@@ -536,61 +588,11 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
           )}
         </AnimatePresence>
 
-        {/* Pallet X-Ray Controls */}
-        <div className="relative z-10 mb-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setShowPallets((v) => !v)}
-              aria-pressed={showPallets}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold border transition-colors ${
-                showPallets
-                  ? 'bg-amber-500/20 border-amber-400/45 text-amber-200'
-                  : 'bg-white/10 border-white/20 text-slate-200 hover:bg-white/15'
-              }`}
-            >
-              {showPallets ? <Eye size={13} /> : <EyeOff size={13} />}
-              <span>{isTr ? 'Palet Yükleme (X-Ray)' : 'Pallet Loading (X-Ray)'}</span>
-            </button>
-
-            {showPallets && (
-              <div className="inline-flex rounded-lg bg-white/10 border border-white/15 p-0.5 text-[10px] sm:text-[11px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setPalletType('euro')}
-                  className={`px-2 sm:px-2.5 py-1 rounded-md transition-colors whitespace-nowrap ${
-                    palletType === 'euro' ? 'bg-sky-500 text-white' : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  Euro (120×80)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPalletType('std')}
-                  className={`px-2 sm:px-2.5 py-1 rounded-md transition-colors whitespace-nowrap ${
-                    palletType === 'std' ? 'bg-sky-500 text-white' : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  {isTr ? 'Std (120×100)' : 'ISO (120×100)'}
-                </button>
-              </div>
-            )}
-          </div>
-
-          {showPallets && (
-            <span className="text-[11px] sm:text-xs font-mono text-amber-300 font-bold">
-              {isTr
-                ? `Tek Kat: ${activePalletCount} • Çift Kat: ${totalStackedPallets} Palet`
-                : `1-Tier: ${activePalletCount} • 2-Tier: ${totalStackedPallets} Pallets`}
-            </span>
-          )}
-        </div>
-
         {/* Stage Row: Human Reference + Scaling Container Area */}
-        <div className="relative z-10 flex items-end gap-2 sm:gap-5 h-[135px] sm:h-[185px] md:h-[210px] border-b-2 border-slate-600/80 pb-0.5">
+        <div className="relative z-10 flex items-end gap-2 sm:gap-5 h-[82px] sm:h-[125px] md:h-[155px] lg:h-[190px] border-b-2 border-slate-600/80 pb-0.5">
           {/* 1.78m Human Scale Silhouette */}
           <div
-            className="relative flex flex-col items-center justify-end shrink-0 w-5 sm:w-9 select-none"
+            className="relative flex flex-col items-center justify-end shrink-0 w-4 sm:w-7 md:w-8 lg:w-9 select-none"
             style={{ height: `${humanHeightPct}%` }}
             title={isTr ? 'İnsan boyu referansı (1,78 m)' : 'Human height reference (1.78 m)'}
           >
@@ -861,7 +863,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                 </span>
               </div>
               <div className="flex items-stretch gap-2 sm:gap-5">
-                <div className="w-5 sm:w-9 shrink-0" aria-hidden="true" />
+                <div className="w-4 sm:w-7 md:w-8 lg:w-9 shrink-0" aria-hidden="true" />
                 <div className="flex-1 min-w-0">
                   <motion.div
                     animate={{ width: `${widthPct}%` }}
