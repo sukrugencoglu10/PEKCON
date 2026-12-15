@@ -151,10 +151,10 @@ export default function QuoteForm({
   const regionValue = watch('region');
   const showRegionDetail = REGIONS_WITH_DETAIL.includes(regionValue ?? '');
 
-  // "Diğer" / "Yurt Dışı" dışında bir bölge seçilince ek yer bilgisini temizle
+  // Bölge her değiştiğinde ek yer bilgisini temizle (Diğer ↔ Yurt Dışı geçişi dahil)
   useEffect(() => {
-    if (!showRegionDetail) setValue('regionDetail', '');
-  }, [showRegionDetail, setValue]);
+    setValue('regionDetail', '');
+  }, [regionValue, setValue]);
 
   // Sync selected container type with parent (3D scene)
   useEffect(() => {
