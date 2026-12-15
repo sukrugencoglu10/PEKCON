@@ -226,7 +226,7 @@ export const translations = {
         custom: 'Özel Üretim',
         type: 'Konteyner Tipi',
         quantity: 'Miktar',
-        region: 'Konteynerin Alınacağı Bölge',
+        region: 'Hangi Bölgeden',
         regionPlaceholder: 'Ör: İstanbul, Mersin, Hamburg...',
         deliveryLocation: 'Teslimat Konumu',
         locationPlaceholder: 'Şehir, Ülke',

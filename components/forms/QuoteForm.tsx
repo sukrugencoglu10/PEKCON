@@ -536,7 +536,7 @@ export default function QuoteForm({
           <FormSelect
             label={
               <>
-                <span className="sm:hidden">{locale === 'en' ? 'Pickup Region' : 'Alınacak Bölge'}</span>
+                <span className="sm:hidden">{locale === 'en' ? 'Pickup Region' : f.region}</span>
                 <span className="hidden sm:inline">{f.region}</span>
               </>
             }
