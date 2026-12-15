@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { CheckCircle2, Package, Snowflake, Boxes, ShieldCheck, Truck, Globe2, FileText } from 'lucide-react';
+import { CheckCircle2, Package, Snowflake, Boxes, ShieldCheck, Clock, Globe2, FileText } from 'lucide-react';
 import { type Locale } from '@/lib/i18n';
 import type { SalesPriceBoxVariant } from '@/flags';
 import JsonLd from '@/components/seo/JsonLd';
@@ -136,19 +136,19 @@ function buildContent(
       why: [
         'CSC plakalı, wind & watertight ve cargo worthy sertifikalı konteynerler',
         'Sıfır ve ikinci el seçenekleriyle her bütçeye uygun stok',
-        '24 saat içinde net teklif, hazır stoktan 2–5 iş gününde teslimat',
+        '24 saat içinde net teklif, hazır stoktan 2–5 iş gününde teslime hazır',
         'Türkiye genelinde ve 100+ ülkeye lojistik desteğiyle tedarik',
         '15 yılı aşkın tecrübe ve küresel depo ağı',
       ],
       priceTitle: 'Satılık Konteyner Fiyatları',
       priceBody:
-        'Konteyner fiyatları; tipe (20ft / 40ft / HC / Reefer vb.), kondisyona (sıfır / ikinci el), adete ve teslimat lokasyonuna göre değişir. Piyasa koşullarına göre güncel ve şeffaf fiyatı size özel teklif olarak iletiyoruz — formu doldurun, 24 saat içinde dönüş yapalım.',
+        'Konteyner fiyatları; tipe (20ft / 40ft / HC / Reefer vb.), kondisyona (sıfır / ikinci el), adete ve depo lokasyonuna göre değişir; fiyatlarımıza nakliye dahil değildir. Piyasa koşullarına göre güncel ve şeffaf fiyatı size özel teklif olarak iletiyoruz — formu doldurun, 24 saat içinde dönüş yapalım.',
       priceCta: 'Fiyat Teklifi Al',
       processTitle: 'Satın Alma Süreci',
       process: [
         { step: '1', title: 'Talebinizi İletin', desc: 'Tip, adet, kondisyon ve teslimat lokasyonunu formla paylaşın.' },
         { step: '2', title: 'Teklifinizi Alın', desc: 'Uzman ekibimiz 24 saat içinde size özel fiyat teklifi hazırlar.' },
-        { step: '3', title: 'Teslimat', desc: 'Onay sonrası hazır stoktan 2–5 iş günü içinde teslimat sağlanır.' },
+        { step: '3', title: 'Teslim', desc: 'Onay sonrası hazır stoktaki konteyner 2–5 iş günü içinde size en yakın depomuzda teslime hazır olur.' },
       ],
       specsLink: 'Tüm konteyner ölçüleri ve teknik tablosunu inceleyin',
       faqTitle: 'Satılık Konteyner Hakkında Sık Sorulanlar',
@@ -175,7 +175,7 @@ function buildContent(
         },
         {
           q: 'Satılık konteyner ne kadar sürede teslim edilir?',
-          a: 'Teklifiniz 24 saat içinde hazırlanır. Onayın ardından hazır stoktaki konteynerler 2–5 iş günü içinde teslim edilir. Sıfır üretim veya özel talepler için süre siparişe göre belirlenir.',
+          a: 'Teklifiniz 24 saat içinde hazırlanır. Onayın ardından hazır stoktaki konteynerler 2–5 iş günü içinde size en yakın depomuzda teslime hazır olur. Fiyatlarımıza nakliye dahil değildir. Sıfır üretim veya özel talepler için süre siparişe göre belirlenir.',
         },
         {
           q: 'Konteyneri depo olarak kullanabilir miyim?',
@@ -223,19 +223,19 @@ function buildContent(
     why: [
       'CSC-plated, wind & watertight and cargo-worthy certified containers',
       'New and used options to suit every budget',
-      'Clear quote within 24 hours, delivery in 2–5 business days from stock',
+      'Clear quote within 24 hours, ready for handover in 2–5 business days from stock',
       'Supply across Türkiye and to 100+ countries with logistics support',
       'Over 15 years of experience and a global depot network',
     ],
     priceTitle: 'Shipping Container Prices',
     priceBody:
-      'Container prices vary by type (20ft / 40ft / HC / Reefer etc.), condition (new / used), quantity and delivery location. We provide an up-to-date, transparent price as a tailored quote — fill in the form and we will respond within 24 hours.',
+      'Container prices vary by type (20ft / 40ft / HC / Reefer etc.), condition (new / used), quantity and depot location; prices exclude transport. We provide an up-to-date, transparent price as a tailored quote — fill in the form and we will respond within 24 hours.',
     priceCta: 'Request a Price Quote',
     processTitle: 'Buying Process',
     process: [
       { step: '1', title: 'Send Your Request', desc: 'Share the type, quantity, condition and delivery location via the form.' },
       { step: '2', title: 'Receive Your Quote', desc: 'Our team prepares a tailored price quote within 24 hours.' },
-      { step: '3', title: 'Delivery', desc: 'After approval, delivery is made from stock within 2–5 business days.' },
+      { step: '3', title: 'Handover', desc: 'After approval, the in-stock container is ready for handover at our depot nearest to you within 2–5 business days.' },
     ],
     specsLink: 'See the full container dimensions and technical table',
     faqTitle: 'Containers for Sale: Frequently Asked Questions',
@@ -262,7 +262,7 @@ function buildContent(
       },
       {
         q: 'How long does delivery take?',
-        a: 'Your quote is prepared within 24 hours. After approval, in-stock containers are delivered within 2–5 business days. Factory-new or custom orders are scheduled per order.',
+        a: 'Your quote is prepared within 24 hours. After approval, in-stock containers are ready for handover at our depot nearest to you within 2–5 business days. Prices exclude transport. Factory-new or custom orders are scheduled per order.',
       },
       {
         q: 'Can I use a container for storage?',
@@ -515,7 +515,7 @@ export default async function ContainersForSaleContent({
           </ul>
           <div className="flex flex-wrap justify-center gap-6 mt-10 text-dark-600">
             <span className="inline-flex items-center gap-2"><ShieldCheck size={20} className="text-primary-600" /> CSC / Cargo Worthy</span>
-            <span className="inline-flex items-center gap-2"><Truck size={20} className="text-primary-600" /> 2–5 {locale === 'tr' ? 'iş günü' : 'business days'}</span>
+            <span className="inline-flex items-center gap-2"><Clock size={20} className="text-primary-600" /> {locale === 'tr' ? '2–5 iş gününde hazır' : 'Ready in 2–5 business days'}</span>
             <span className="inline-flex items-center gap-2"><Globe2 size={20} className="text-primary-600" /> 100+ {locale === 'tr' ? 'ülke' : 'countries'}</span>
           </div>
         </section>
