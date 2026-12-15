@@ -23,26 +23,7 @@ import {
   trackFormAbandoned,
   trackFormFieldDwell,
 } from '@/lib/gtm';
-
-const REGION_OPTIONS = [
-  { value: 'istanbul_avrupa', tr: 'İstanbul (Avrupa)', en: 'Istanbul (Europe)' },
-  { value: 'istanbul_anadolu', tr: 'İstanbul (Anadolu)', en: 'Istanbul (Asia)' },
-  { value: 'kocaeli', tr: 'Kocaeli', en: 'Kocaeli' },
-  { value: 'ankara', tr: 'Ankara', en: 'Ankara' },
-  { value: 'izmir', tr: 'İzmir', en: 'Izmir' },
-  { value: 'bursa', tr: 'Bursa', en: 'Bursa' },
-  { value: 'mersin', tr: 'Mersin', en: 'Mersin' },
-  { value: 'adana', tr: 'Adana', en: 'Adana' },
-  { value: 'hatay_iskenderun', tr: 'Hatay (İskenderun)', en: 'Hatay (Iskenderun)' },
-  { value: 'antalya', tr: 'Antalya', en: 'Antalya' },
-  { value: 'konya', tr: 'Konya', en: 'Konya' },
-  { value: 'kayseri', tr: 'Kayseri', en: 'Kayseri' },
-  { value: 'gaziantep', tr: 'Gaziantep', en: 'Gaziantep' },
-  { value: 'samsun', tr: 'Samsun', en: 'Samsun' },
-  { value: 'trabzon', tr: 'Trabzon', en: 'Trabzon' },
-  { value: 'yurt_disi', tr: 'Yurt Dışı', en: 'Outside Turkey' },
-  { value: 'diger', tr: 'Diğer', en: 'Other' },
-];
+import { REGION_OPTIONS, REGIONS_WITH_DETAIL } from '@/lib/regions';
 
 const FORM_TO_SCENE_TYPE: Record<string, Record<string, ContainerType>> = {
   standard_cargo: {
@@ -167,6 +148,13 @@ export default function QuoteForm({
 
   const containerCategory = watch('containerCategory');
   const containerTypeValue = watch('containerType');
+  const regionValue = watch('region');
+  const showRegionDetail = REGIONS_WITH_DETAIL.includes(regionValue ?? '');
+
+  // "Diğer" / "Yurt Dışı" dışında bir bölge seçilince ek yer bilgisini temizle
+  useEffect(() => {
+    if (!showRegionDetail) setValue('regionDetail', '');
+  }, [showRegionDetail, setValue]);
 
   // Sync selected container type with parent (3D scene)
   useEffect(() => {
@@ -564,6 +552,21 @@ export default function QuoteForm({
             ]}
           />
         </div>
+
+        {showRegionDetail && (
+          <FormInput
+            type="text"
+            maxLength={100}
+            autoComplete="off"
+            className={compact ? 'h-10 py-0 px-3 text-sm' : 'h-12 py-0'}
+            label={f.regionDetail}
+            placeholder={
+              regionValue === 'yurt_disi' ? f.regionDetailAbroadPlaceholder : f.regionDetailOtherPlaceholder
+            }
+            {...register('regionDetail')}
+            error={errors.regionDetail?.message}
+          />
+        )}
 
         {/* İsteğe bağlı ek bilgiler */}
         <div className="border-t border-gray-100 pt-4">

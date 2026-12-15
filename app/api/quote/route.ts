@@ -7,6 +7,7 @@ import {
 } from '@/lib/server-tracking';
 import { insertConversion } from '@/lib/analytics-db';
 import { escapeHtml, getClientIp, isRateLimited } from '@/lib/rate-limit';
+import { formatRegion } from '@/lib/regions';
 
 export const dynamic = 'force-dynamic';
 
@@ -335,8 +336,13 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const parsed = quoteFormSchema.parse(body);
-    // E-posta isteğe bağlı: boş string'i "yok" olarak ele al
-    const validatedData = { ...parsed, email: parsed.email?.trim() || undefined };
+    // E-posta isteğe bağlı: boş string'i "yok" olarak ele al.
+    // Bölge kodu okunur ada çevrilir; "Diğer" / "Yurt Dışı" ise yer bilgisi eklenir.
+    const validatedData = {
+      ...parsed,
+      email: parsed.email?.trim() || undefined,
+      region: formatRegion(parsed.region, parsed.regionDetail),
+    };
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
