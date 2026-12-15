@@ -110,7 +110,7 @@ function buildEmailHtml(raw: {
                 </tr>
                 ${data.region ? `
                 <tr>
-                  <td style="padding:6px 0;color:#6b7a8d;font-size:14px;">Bölge</td>
+                  <td style="padding:6px 0;color:#6b7a8d;font-size:14px;">Teslimat Bölgesi</td>
                   <td style="padding:6px 0;color:#1a2e44;font-size:14px;font-weight:600;">${data.region}</td>
                 </tr>` : ''}
               </table>

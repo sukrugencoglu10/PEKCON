@@ -534,12 +534,7 @@ export default function QuoteForm({
           />
 
           <FormSelect
-            label={
-              <>
-                <span className="sm:hidden">{locale === 'en' ? 'Pickup Region' : f.region}</span>
-                <span className="hidden sm:inline">{f.region}</span>
-              </>
-            }
+            label={f.region}
             className={compact ? 'h-10 py-0 px-3 text-sm' : 'h-12 py-0'}
             {...register('region')}
             error={errors.region?.message}
