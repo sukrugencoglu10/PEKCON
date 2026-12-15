@@ -391,7 +391,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
             <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-primary-700 bg-primary-50 border border-primary-200 px-2.5 sm:px-3 py-1 rounded-full mb-2">
               {isTr ? 'Canlı Ölçekli Karşılaştırma' : 'Live True-to-Scale Comparison'}
             </span>
-            <h3 className="text-lg sm:text-2xl font-display font-black tracking-tight text-dark-900">
+            <h3 className="text-lg sm:text-2xl font-display font-black text-dark-900">
               {isTr ? 'Konteyner Ebat Farkını Canlı Görün' : 'See Container Size Differences Live'}
             </h3>
             <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
@@ -806,7 +806,7 @@ export default function ContainerSizeMorph({ locale = 'tr' }: { locale?: Locale 
                   isReefer ? 'ml-4 sm:ml-7' : ''
                 }`}
               >
-                <div className="text-[10px] sm:text-base md:text-lg font-display font-black tracking-tight text-white leading-tight whitespace-nowrap">
+                <div className="text-[10px] sm:text-base md:text-lg font-display font-black text-white leading-tight whitespace-nowrap">
                   <span className="hidden sm:inline">PEKCON </span>
                   {active.label}
                 </div>

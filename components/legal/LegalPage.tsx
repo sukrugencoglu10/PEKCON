@@ -28,7 +28,7 @@ export default function LegalPage({
 
         {doc.sections.map((section) => (
           <section key={section.heading} className="mb-10">
-            <h2 className="text-xl md:text-2xl font-display font-bold text-dark-900 mb-4">{section.heading}</h2>
+            <h2 className="text-xl md:text-2xl font-poppins font-bold text-dark-900 mb-4">{section.heading}</h2>
             <div className="space-y-4">
               {section.blocks.map((block, i) => {
                 if (block.type === 'p') {

@@ -11,6 +11,11 @@
     font-size: 16px;
   }
 }
+
+/* Anton'un tek kalınlığı var: font-bold/font-black ile sahte kalınlık üretilmesin */
+.font-display {
+  font-synthesis: none;
+}
 @layer utilities {
   /* PEKCON Gradient Utilities */
   .gradient-pekcon-primary {

@@ -113,7 +113,7 @@ export default function ContainerShowcase({ locale = 'tr' }: { locale?: Locale }
                   <div className="inline-block px-2 py-1 bg-primary-500/30 text-white rounded-full text-xs font-medium mb-2">
                     {container.type}
                   </div>
-                  <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 group-hover:text-primary-300 transition-colors">
+                  <h3 className="text-xl md:text-2xl font-poppins font-bold text-white mb-2 group-hover:text-primary-300 transition-colors">
                     {container.name}
                   </h3>
                   <p className="text-sm text-gray-200 mb-4 leading-relaxed">{container.description}</p>

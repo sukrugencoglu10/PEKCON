@@ -182,7 +182,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               <div className="w-16 h-16 border-2 border-primary-500 rounded-xl flex items-center justify-center mb-6 transition-colors group-hover:bg-primary-50">
                 <Train className="w-8 h-8 text-primary-500" />
               </div>
-              <h3 className="text-xl font-display font-bold text-dark-900 mb-3">
+              <h3 className="text-xl font-poppins font-bold text-dark-900 mb-3">
                 {t.servicesPage.rail.title}
               </h3>
               <p className="text-dark-700 mb-4">{t.servicesPage.rail.desc}</p>
@@ -208,7 +208,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               <div className="w-16 h-16 border-2 border-primary-500 rounded-xl flex items-center justify-center mb-6 transition-colors group-hover:bg-primary-50">
                 <Route className="w-8 h-8 text-primary-500" />
               </div>
-              <h3 className="text-xl font-display font-bold text-dark-900 mb-3">
+              <h3 className="text-xl font-poppins font-bold text-dark-900 mb-3">
                 {t.servicesPage.intermodal.title}
               </h3>
               <p className="text-dark-700 mb-4">{t.servicesPage.intermodal.desc}</p>
@@ -234,7 +234,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               <div className="w-16 h-16 border-2 border-primary-500 rounded-xl flex items-center justify-center mb-6 transition-colors group-hover:bg-primary-50">
                 <ClipboardCheck className="w-8 h-8 text-primary-500" />
               </div>
-              <h3 className="text-xl font-display font-bold text-dark-900 mb-3">
+              <h3 className="text-xl font-poppins font-bold text-dark-900 mb-3">
                 {t.servicesPage.project.title}
               </h3>
               <p className="text-dark-700 mb-4">{t.servicesPage.project.desc}</p>

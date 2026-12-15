@@ -233,7 +233,7 @@ export default function ContainerQuoteModal({
                     {item.type}
                   </div>
                 )}
-                <h3 className="text-2xl font-display font-bold text-dark-900">{item.name}</h3>
+                <h3 className="text-2xl font-poppins font-bold text-dark-900">{item.name}</h3>
                 {item.desc && <p className="mt-2 text-sm md:text-base text-gray-600 leading-relaxed">{item.desc}</p>}
               </div>
 

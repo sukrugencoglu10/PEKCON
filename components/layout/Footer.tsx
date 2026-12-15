@@ -41,7 +41,7 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
 
           {/* Hizmetler */}
           <div className="text-center md:text-left">
-            <p className="text-lg font-display font-bold mb-4 text-dark-900">{t.footer.services}</p>
+            <p className="text-lg font-poppins font-bold mb-4 text-dark-900">{t.footer.services}</p>
             <ul className="space-y-2">
               <li>
                 <Link href={locale === 'en' ? '/en/services' : `/${locale}/hizmetlerimiz`} className="text-dark-700 hover:text-primary-600 transition-colors">
@@ -68,7 +68,7 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
 
           {/* Kurumsal */}
           <div className="text-center md:text-left">
-            <p className="text-lg font-display font-bold mb-4 text-dark-900">{t.footer.corporate}</p>
+            <p className="text-lg font-poppins font-bold mb-4 text-dark-900">{t.footer.corporate}</p>
             <ul className="space-y-2">
               <li>
                 <Link href={locale === 'en' ? '/en/about' : `/${locale}/hakkimizda`} className="text-dark-700 hover:text-primary-600 transition-colors">
@@ -90,7 +90,7 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
 
           {/* İletişim */}
           <div className="text-center md:text-left">
-            <p className="text-lg font-display font-bold mb-4 text-dark-900">{t.footer.contact}</p>
+            <p className="text-lg font-poppins font-bold mb-4 text-dark-900">{t.footer.contact}</p>
             <ul className="space-y-3">
               <li className="flex items-center justify-center md:justify-start space-x-3">
                 <Phone size={20} className="text-primary-600 flex-shrink-0" aria-hidden="true" />

@@ -5,7 +5,7 @@ import WhatsAppButton from '@/components/widgets/WhatsAppButton';
 import StickyQuoteBar from '@/components/home/StickyQuoteBar';
 import DeferredWidgets from '@/components/layout/DeferredWidgets';
 import { VercelToolbar } from '@vercel/toolbar/next';
-import { Inter, Poppins, Satisfy } from 'next/font/google';
+import { Anton, Inter, Poppins, Satisfy } from 'next/font/google';
 import type { Locale } from '@/lib/i18n';
 import { CONSENT_DEFAULT_SCRIPT } from '@/lib/consent';
 
@@ -19,11 +19,19 @@ const inter = Inter({
   display: 'swap',
 });
 
-// Başlık fontu (font-display): tüm başlıklar + hero alt metni ve rozetleri
-const poppins = Poppins({
-  weight: ['500', '700', '900'],
+// Büyük başlık fontu (font-display): h1/h2 ve bölüm başlıkları. Tek kalınlık (400).
+const anton = Anton({
+  weight: '400',
   subsets: ['latin'],
   variable: '--font-display',
+  display: 'swap',
+});
+
+// Küçük başlıklar, kart başlıkları, hero alt metni ve rozetler (font-poppins)
+const poppins = Poppins({
+  weight: ['500', '700'],
+  subsets: ['latin'],
+  variable: '--font-poppins',
   display: 'swap',
 });
 
@@ -88,7 +96,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale} className={`${inter.variable} ${poppins.variable} ${satisfy.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${anton.variable} ${poppins.variable} ${satisfy.variable}`}>
       <head>
         {/* Consent Mode v2 varsayılanı: GTM ve diğer tüm etiketlerden önce çalışmalı */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />

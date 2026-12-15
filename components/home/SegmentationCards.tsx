@@ -54,7 +54,7 @@ export default function SegmentationCards({ locale = 'tr' }: { locale?: Locale }
                   {card.icon}
                 </div>
 
-                <h3 className="text-xl font-display font-bold text-dark-900 mb-3">
+                <h3 className="text-xl font-poppins font-bold text-dark-900 mb-3">
                   {card.title}
                 </h3>
 

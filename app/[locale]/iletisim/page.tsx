@@ -168,7 +168,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <div className="w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
               <Phone className="w-8 h-8 text-primary-500" />
             </div>
-            <h3 className="text-xl font-display font-bold text-dark-900 mb-2">{t.contactPage.phone}</h3>
+            <h3 className="text-xl font-poppins font-bold text-dark-900 mb-2">{t.contactPage.phone}</h3>
             <a
               href="tel:+902122979758"
               data-cta-location="contact_page_card"
@@ -183,7 +183,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <div className="w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
               <Mail className="w-8 h-8 text-primary-500" />
             </div>
-            <h3 className="text-xl font-display font-bold text-dark-900 mb-2">{t.contactPage.email}</h3>
+            <h3 className="text-xl font-poppins font-bold text-dark-900 mb-2">{t.contactPage.email}</h3>
             <a
               href="mailto:info@pekcon.com"
               className="text-primary-500 hover:text-primary-600 font-medium"
@@ -197,7 +197,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <div className="w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
               <MapPin className="w-8 h-8 text-primary-500" />
             </div>
-            <h3 className="text-xl font-display font-bold text-dark-900 mb-2">{t.contactPage.address}</h3>
+            <h3 className="text-xl font-poppins font-bold text-dark-900 mb-2">{t.contactPage.address}</h3>
             <p className="text-dark-700">
               {t.contactPage.addressLine}
             </p>

@@ -87,7 +87,7 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
         <div className="max-w-[1440px] mx-auto flex flex-col lg:grid lg:grid-cols-12 items-center gap-7 lg:gap-5 xl:gap-7">
           {/* ─── COL 1: Value Proposition + Trust Badges + CTAs ─── */}
           <div className="lg:col-span-4 text-center lg:text-left order-1">
-            <h1 className="text-2xl sm:text-3xl lg:text-[24px] xl:text-[30px] 2xl:text-[34px] font-display font-black tracking-tight text-white mb-3.5 leading-[1.12] flex flex-col drop-shadow-lg">
+            <h1 className="text-[32px] sm:text-[40px] lg:text-[30px] xl:text-[37px] 2xl:text-[43px] font-display font-black text-white mb-3.5 leading-[1.08] flex flex-col drop-shadow-lg">
               <span
                 className="lg:whitespace-nowrap"
                 dangerouslySetInnerHTML={{ __html: kwConfig?.heroTitle1 || t.hero.title1 }}
@@ -102,12 +102,12 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
             </h1>
 
             <h2
-              className="text-sm xl:text-[15px] text-gray-200 mb-4 font-display font-medium leading-relaxed drop-shadow-md"
+              className="text-sm xl:text-[15px] text-gray-200 mb-4 font-poppins font-medium leading-relaxed drop-shadow-md"
               dangerouslySetInnerHTML={{ __html: t.hero.heroH2 }}
             />
 
             {/* Güven Rozetleri */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-1.5 text-xs text-white/90 font-display font-medium mb-5">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-1.5 text-xs text-white/90 font-poppins font-medium mb-5">
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck size={14} className="text-primary-300 flex-shrink-0" aria-hidden="true" />
                 CSC / Cargo Worthy

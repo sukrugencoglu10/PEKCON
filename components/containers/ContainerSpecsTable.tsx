@@ -92,8 +92,8 @@ export default function ContainerSpecsTable({
           id="specs-table-title"
           className={
             asPageTitle
-              ? 'text-3xl md:text-5xl font-display font-black text-dark-900 tracking-tight leading-tight mb-3'
-              : 'text-2xl md:text-4xl font-display font-black text-dark-900 tracking-tight mb-3'
+              ? 'text-3xl md:text-5xl font-display font-black text-dark-900 leading-tight mb-3'
+              : 'text-2xl md:text-4xl font-display font-black text-dark-900 mb-3'
           }
         >
           {l.title}

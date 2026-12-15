@@ -73,7 +73,7 @@ export default function ServicesOverview({ locale }: ServicesOverviewProps) {
                   <div className="w-20 h-20 border-2 border-primary-500 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-primary-500 group-hover:border-primary-500 transition-all duration-300">
                     <Icon className="w-10 h-10 text-primary-500 group-hover:text-white transition-colors duration-300" aria-hidden="true" />
                   </div>
-                  <h3 className="text-2xl font-display font-bold text-dark-900 mb-4 group-hover:text-primary-600 transition-colors">
+                  <h3 className="text-2xl font-poppins font-bold text-dark-900 mb-4 group-hover:text-primary-600 transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-dark-700 mb-8 leading-relaxed text-lg">
