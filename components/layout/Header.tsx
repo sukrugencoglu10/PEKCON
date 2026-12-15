@@ -89,7 +89,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
     };
   }, []);
 
-  // Logo hover ismi: logonun solunda isme yetecek boşluk varsa solda, yoksa sağda göster
+  // Logo hover ismi: logonun solunda isme yetecek boşluk varsa solda göster, yoksa gizle
   useEffect(() => {
     const update = () => {
       const logo = logoRef.current;
@@ -198,16 +198,20 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
                   draggable={false}
                   onDoubleClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push('/admin'); }}
                 />
-                {/* Hover'da isim logonun solunda belirir (logoya binmeden); solda yer yoksa sağda */}
+                {/* Hover'da isim logonun solunda belirir (logoya binmeden); solda yer yoksa gösterilmez */}
                 <div
                   ref={managerLabelRef}
                   className={cn(
-                    "absolute top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:translate-x-0 pointer-events-none w-max",
-                    managerLabelLeft ? "right-[105%] translate-x-[10px]" : "left-[105%] translate-x-[-10px]",
+                    "absolute top-1/2 -translate-y-1/2 right-[105%] translate-x-[10px] opacity-0 transition-all duration-500 transform pointer-events-none w-max",
+                    // Sadece gerçek fareli cihazlarda göster (tablette dokununca takılı kalmasın);
+                    // logonun solunda yer yoksa hiç gösterme ki menünün üstüne binmesin
+                    managerLabelLeft
+                      ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0"
+                      : "invisible",
                   )}
                   aria-hidden="true"
                 >
-                  <div className={cn("flex flex-col leading-[1.1]", managerLabelLeft && "items-end text-right")}>
+                  <div className="flex flex-col items-end text-right leading-[1.1]">
                     {t.manager.split("\n").map((line, idx, arr) => (
                       <span
                         key={idx}
