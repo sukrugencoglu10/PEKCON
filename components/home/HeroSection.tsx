@@ -114,7 +114,7 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
               </span>
               <span className="inline-flex items-center gap-1">
                 <Truck size={14} className="text-primary-300 flex-shrink-0" aria-hidden="true" />
-                {locale === 'en' ? '2–5 Days Delivery' : '2–5 Günde Teslimat'}
+                {locale === 'en' ? 'Ready in 2–5 Days' : '2–5 Günde Hazır'}
               </span>
               <span className="inline-flex items-center gap-1">
                 <Globe2 size={14} className="text-primary-300 flex-shrink-0" aria-hidden="true" />
