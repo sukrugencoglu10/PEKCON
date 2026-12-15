@@ -87,7 +87,7 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
         <div className="max-w-[1440px] mx-auto flex flex-col lg:grid lg:grid-cols-12 items-center gap-7 lg:gap-5 xl:gap-7">
           {/* ─── COL 1: Value Proposition + Trust Badges + CTAs ─── */}
           <div className="lg:col-span-4 text-center lg:text-left order-1">
-            <h1 className="text-2xl sm:text-3xl lg:text-[26px] xl:text-[31px] 2xl:text-[34px] font-display font-black text-white mb-3.5 leading-[1.12] flex flex-col drop-shadow-lg">
+            <h1 className="text-2xl sm:text-3xl lg:text-[24px] xl:text-[30px] 2xl:text-[34px] font-display font-black tracking-tight text-white mb-3.5 leading-[1.12] flex flex-col drop-shadow-lg">
               <span
                 className="lg:whitespace-nowrap"
                 dangerouslySetInnerHTML={{ __html: kwConfig?.heroTitle1 || t.hero.title1 }}
