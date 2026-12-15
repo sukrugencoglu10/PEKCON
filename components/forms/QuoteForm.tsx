@@ -24,6 +24,26 @@ import {
   trackFormFieldDwell,
 } from '@/lib/gtm';
 
+const REGION_OPTIONS = [
+  { value: 'istanbul_avrupa', tr: 'İstanbul (Avrupa)', en: 'Istanbul (Europe)' },
+  { value: 'istanbul_anadolu', tr: 'İstanbul (Anadolu)', en: 'Istanbul (Asia)' },
+  { value: 'kocaeli', tr: 'Kocaeli', en: 'Kocaeli' },
+  { value: 'ankara', tr: 'Ankara', en: 'Ankara' },
+  { value: 'izmir', tr: 'İzmir', en: 'Izmir' },
+  { value: 'bursa', tr: 'Bursa', en: 'Bursa' },
+  { value: 'mersin', tr: 'Mersin', en: 'Mersin' },
+  { value: 'adana', tr: 'Adana', en: 'Adana' },
+  { value: 'hatay_iskenderun', tr: 'Hatay (İskenderun)', en: 'Hatay (Iskenderun)' },
+  { value: 'antalya', tr: 'Antalya', en: 'Antalya' },
+  { value: 'konya', tr: 'Konya', en: 'Konya' },
+  { value: 'kayseri', tr: 'Kayseri', en: 'Kayseri' },
+  { value: 'gaziantep', tr: 'Gaziantep', en: 'Gaziantep' },
+  { value: 'samsun', tr: 'Samsun', en: 'Samsun' },
+  { value: 'trabzon', tr: 'Trabzon', en: 'Trabzon' },
+  { value: 'yurt_disi', tr: 'Yurt Dışı', en: 'Outside Turkey' },
+  { value: 'diger', tr: 'Diğer', en: 'Other' },
+];
+
 const FORM_TO_SCENE_TYPE: Record<string, Record<string, ContainerType>> = {
   standard_cargo: {
     '20DC': '20dc',
@@ -538,39 +558,10 @@ export default function QuoteForm({
             className={compact ? 'h-10 py-0 px-3 text-sm' : 'h-12 py-0'}
             {...register('region')}
             error={errors.region?.message}
-            options={
-              locale === 'en'
-                ? [
-                    { value: '', label: f.select },
-                    { value: 'istanbul_avrupa', label: 'Istanbul (Europe)' },
-                    { value: 'istanbul_anadolu', label: 'Istanbul (Asia)' },
-                    { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
-                    { value: 'izmir_aliaga', label: 'Izmir (Aliaga)' },
-                    { value: 'mersin', label: 'Mersin' },
-                    { value: 'gemlik', label: 'Bursa (Gemlik)' },
-                    { value: 'iskenderun', label: 'Iskenderun' },
-                    { value: 'samsun', label: 'Samsun' },
-                    { value: 'antalya', label: 'Antalya' },
-                    { value: 'hamburg', label: 'Hamburg (Germany)' },
-                    { value: 'rotterdam', label: 'Rotterdam (Netherlands)' },
-                    { value: 'diger', label: 'Other / Unspecified' },
-                  ]
-                : [
-                    { value: '', label: f.select },
-                    { value: 'istanbul_avrupa', label: 'İstanbul (Avrupa)' },
-                    { value: 'istanbul_anadolu', label: 'İstanbul (Anadolu)' },
-                    { value: 'kocaeli_gebze', label: 'Kocaeli (Gebze)' },
-                    { value: 'izmir_aliaga', label: 'İzmir (Aliağa)' },
-                    { value: 'mersin', label: 'Mersin' },
-                    { value: 'gemlik', label: 'Bursa (Gemlik)' },
-                    { value: 'iskenderun', label: 'İskenderun' },
-                    { value: 'samsun', label: 'Samsun' },
-                    { value: 'antalya', label: 'Antalya' },
-                    { value: 'hamburg', label: 'Hamburg (Almanya)' },
-                    { value: 'rotterdam', label: 'Rotterdam (Hollanda)' },
-                    { value: 'diger', label: 'Diğer / Belirtilmemiş' },
-                  ]
-            }
+            options={[
+              { value: '', label: f.select },
+              ...REGION_OPTIONS.map((r) => ({ value: r.value, label: locale === 'en' ? r.en : r.tr })),
+            ]}
           />
         </div>
 
