@@ -5,7 +5,7 @@ import WhatsAppButton from '@/components/widgets/WhatsAppButton';
 import StickyQuoteBar from '@/components/home/StickyQuoteBar';
 import DeferredWidgets from '@/components/layout/DeferredWidgets';
 import { VercelToolbar } from '@vercel/toolbar/next';
-import { Inter, Outfit, Satisfy } from 'next/font/google';
+import { Inter, Poppins, Satisfy } from 'next/font/google';
 import type { Locale } from '@/lib/i18n';
 import { CONSENT_DEFAULT_SCRIPT } from '@/lib/consent';
 
@@ -19,10 +19,11 @@ const inter = Inter({
   display: 'swap',
 });
 
-const outfit = Outfit({
-  weight: ['600', '700', '800', '900'],
+// Başlık fontu (font-display): tüm başlıklar + hero alt metni ve rozetleri
+const poppins = Poppins({
+  weight: ['500', '700', '900'],
   subsets: ['latin'],
-  variable: '--font-outfit',
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -87,7 +88,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale} className={`${inter.variable} ${outfit.variable} ${satisfy.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${poppins.variable} ${satisfy.variable}`}>
       <head>
         {/* Consent Mode v2 varsayılanı: GTM ve diğer tüm etiketlerden önce çalışmalı */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />

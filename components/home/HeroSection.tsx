@@ -102,12 +102,12 @@ export default function HeroSection({ locale = 'tr', keyword }: { locale?: Local
             </h1>
 
             <h2
-              className="text-sm xl:text-[15px] text-gray-200 mb-4 font-medium leading-relaxed drop-shadow-md"
+              className="text-sm xl:text-[15px] text-gray-200 mb-4 font-display font-medium leading-relaxed drop-shadow-md"
               dangerouslySetInnerHTML={{ __html: t.hero.heroH2 }}
             />
 
             {/* Güven Rozetleri */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-1.5 text-xs text-white/90 font-medium mb-5">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-1.5 text-xs text-white/90 font-display font-medium mb-5">
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck size={14} className="text-primary-300 flex-shrink-0" aria-hidden="true" />
                 CSC / Cargo Worthy
