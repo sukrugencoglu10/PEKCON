@@ -9,7 +9,7 @@ import FormSelect from './FormSelect';
 import FormTextarea from './FormTextarea';
 import Button from '../ui/Button';
 import { getTranslations, type Locale } from '@/lib/i18n';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, Info } from 'lucide-react';
 import Link from 'next/link';
 import { LEGAL_PATHS } from '@/lib/legal';
 import { hasConsent } from '@/lib/consent';
@@ -567,6 +567,11 @@ export default function QuoteForm({
             error={errors.regionDetail?.message}
           />
         )}
+
+        <p className="flex items-start gap-1.5 text-xs leading-snug text-gray-500 -mt-1">
+          <Info className="h-3.5 w-3.5 mt-px shrink-0 text-gray-400" aria-hidden="true" />
+          <span>{f.shippingNote}</span>
+        </p>
 
         {/* İsteğe bağlı ek bilgiler */}
         <div className="border-t border-gray-100 pt-4">
