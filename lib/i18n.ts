@@ -97,10 +97,10 @@ export const translations = {
       },
       land: {
         title: 'Karayolu Taşımacılık',
-        desc: 'Parsiyel ve komple yük çözümleri ile hızlı teslimat',
+        desc: 'Parsiyel ve komple yük çözümleri',
         f1: 'FTL (Tam Kamyon Yükü)',
         f2: 'LTL (Parsiyel Kamyon Yükü)',
-        f3: 'Kapıdan Kapıya Teslimat',
+        f3: 'Esnek Rotalama',
       },
       rail: {
         title: 'Demiryolu Taşımacılık',
@@ -420,10 +420,10 @@ export const translations = {
       },
       land: {
         title: 'Land Transport',
-        desc: 'Fast delivery with partial and complete load solutions',
+        desc: 'Partial and complete load solutions',
         f1: 'FTL (Full Truck Load)',
         f2: 'LTL (Less than Truck Load)',
-        f3: 'Door-to-Door Delivery',
+        f3: 'Flexible Routing',
       },
       rail: {
         title: 'Rail Freight',

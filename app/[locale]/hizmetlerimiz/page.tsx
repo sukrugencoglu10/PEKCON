@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   if (locale === 'tr') {
     return {
       title: 'Lojistik Hizmetlerimiz | Denizyolu, Karayolu, Demiryolu | PEKCON',
-      description: 'FCL/LCL denizyolu taşımacılığı, karayolu TIR, demiryolu ve intermodal taşımacılık hizmetleri. Gümrük işlemleri ve kapıdan kapıya teslimat. Ücretsiz teklif alın.',
+      description: 'FCL/LCL denizyolu taşımacılığı, karayolu TIR, demiryolu ve intermodal taşımacılık hizmetleri. Gümrük işlemleri desteği. Ücretsiz teklif alın.',
       alternates: { canonical: 'https://pekcon.com/tr/hizmetlerimiz', languages: { 'tr-TR': 'https://pekcon.com/tr/hizmetlerimiz', 'en-US': 'https://pekcon.com/en/services', 'x-default': 'https://pekcon.com/tr/hizmetlerimiz' } },
       openGraph: {
         title: 'Lojistik Hizmetlerimiz | Denizyolu, Karayolu, Demiryolu | PEKCON',
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   }
   return {
     title: 'Logistics Services | Sea, Road & Rail Freight | PEKCON',
-    description: 'FCL/LCL sea freight, road freight (TIR), rail and intermodal transport services. Customs clearance and door-to-door delivery. Get a free quote.',
+    description: 'FCL/LCL sea freight, road freight (TIR), rail and intermodal transport services. Customs clearance support. Get a free quote.',
     alternates: { canonical: 'https://pekcon.com/en/services', languages: { 'tr-TR': 'https://pekcon.com/tr/hizmetlerimiz', 'en-US': 'https://pekcon.com/en/services', 'x-default': 'https://pekcon.com/tr/hizmetlerimiz' } },
     openGraph: {
       title: 'Logistics Services | Sea, Road & Rail Freight | PEKCON',
@@ -50,8 +50,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
       name: locale === 'tr' ? 'Denizyolu Taşımacılık' : 'Sea Freight',
       provider: { '@type': 'Organization', name: 'PEKCON Container & Logistics' },
       description: locale === 'tr'
-        ? 'FCL ve LCL denizyolu taşımacılık hizmetleri. Konteyner konsolidasyonu, gümrük işlemleri ve kapıdan kapıya teslimat.'
-        : 'FCL and LCL sea freight services. Container consolidation, customs clearance and door-to-door delivery.',
+        ? 'FCL ve LCL denizyolu taşımacılık hizmetleri. Konteyner konsolidasyonu ve gümrük işlemleri.'
+        : 'FCL and LCL sea freight services. Container consolidation and customs clearance.',
       areaServed: { '@type': 'Place', name: 'Worldwide' },
       serviceType: 'Sea Freight / Ocean Freight',
       url: `https://pekcon.com/${locale}/hizmetlerimiz`,
@@ -112,13 +112,13 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
             <div className="prose max-w-none text-dark-700 mb-6">
               <p className="mb-4">
                 {locale === 'tr' 
-                  ? 'PEKCON olarak, global denizyolu taşımacılığında uzman ekibimiz ve geniş liman ağımızla hizmet vermekteyiz. FCL (Full Container Load) ve LCL (Less than Container Load) seçenekleriyle her ölçekte kargo ihtiyacınıza çözüm sunuyoruz. Dünya çapındaki güvenilir nakliye hatlarımız sayesinde yükünüz güvenle ve zamanında varış noktasına ulaşır.'
-                  : 'As PEKCON, we provide services in global sea freight with our expert team and extensive port network. We offer solutions for cargo needs of all sizes with FCL (Full Container Load) and LCL (Less than Container Load) options. Thanks to our reliable shipping lines worldwide, your cargo reaches its destination safely and on time.'}
+                  ? 'PEKCON olarak, global denizyolu taşımacılığında uzman ekibimiz ve geniş liman ağımızla hizmet vermekteyiz. FCL (Full Container Load) ve LCL (Less than Container Load) seçenekleriyle her ölçekte kargo ihtiyacınıza çözüm sunuyoruz.'
+                  : 'As PEKCON, we provide services in global sea freight with our expert team and extensive port network. We offer solutions for cargo needs of all sizes with FCL (Full Container Load) and LCL (Less than Container Load) options.'}
               </p>
               <p>
                 {locale === 'tr'
-                  ? 'Denizyolu taşımacılığında sunduğumuz hizmetler arasında konteyner konsolidasyonu, gümrük işlemleri, sigortalama ve kapıdan kapıya teslimat bulunmaktadır. Deneyimli operasyon ekibimiz, yükünüzün her aşamasını takip ederek size anlık bilgi sağlar.'
-                  : 'Our sea freight services include container consolidation, customs clearance, insurance, and door-to-door delivery. Our experienced operations team tracks every stage of your cargo and provides you with real-time information.'}
+                  ? 'Denizyolu taşımacılığında sunduğumuz hizmetler arasında konteyner konsolidasyonu, gümrük işlemleri ve sigortalama bulunmaktadır. Deneyimli operasyon ekibimiz, yükünüzün her aşamasını takip ederek size anlık bilgi sağlar.'
+                  : 'Our sea freight services include container consolidation, customs clearance and insurance. Our experienced operations team tracks every stage of your cargo and provides you with real-time information.'}
               </p>
             </div>
 
@@ -158,8 +158,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               </p>
               <p>
                 {locale === 'tr'
-                  ? 'Karayolu taşımacılığında hızlı teslimat, esnek rotalama ve kapıdan kapıya hizmet avantajlarından yararlanın. ADR belgeli araçlarımızla tehlikeli madde taşımacılığı ve soğuk zincir taşımacılığı için de hizmet vermekteyiz.'
-                  : 'Benefit from fast delivery, flexible routing, and door-to-door service in road transportation. We also provide services for dangerous goods transportation with ADR-certified vehicles and cold chain transportation.'}
+                  ? 'Karayolu taşımacılığında esnek rotalama avantajından yararlanın. ADR belgeli araçlarımızla tehlikeli madde taşımacılığı ve soğuk zincir taşımacılığı için de hizmet vermekteyiz.'
+                  : 'Benefit from flexible routing in road transportation. We also provide services for dangerous goods transportation with ADR-certified vehicles and cold chain transportation.'}
               </p>
             </div>
 
