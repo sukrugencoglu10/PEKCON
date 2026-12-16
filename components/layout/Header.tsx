@@ -144,6 +144,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
   const navLinks: NavLink[] = locale === 'en' ? [
     { href: `/en`, label: t.nav.home },
     { href: `/en/containers-for-sale`, label: 'For Sale' },
+    { href: `/en/export`, label: 'Export' },
     { href: `/en/services`, label: t.nav.services, dropdown: servicesDropdown },
     { href: `/en/about`, label: t.nav.about },
     { href: `/en/contact`, label: t.nav.contact },

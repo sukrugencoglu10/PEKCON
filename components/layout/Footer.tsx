@@ -58,6 +58,13 @@ export default function Footer({ locale = 'tr' }: { locale?: string }) {
                   {t.footer.containerSales}
                 </Link>
               </li>
+              {locale === 'en' && (
+                <li>
+                  <Link href="/en/export" className="text-dark-700 hover:text-primary-600 transition-colors">
+                    Export
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href={locale === 'en' ? '/en/cost-calculator' : `/${locale}/maliyet-hesaplayici`} className="text-dark-700 hover:text-primary-600 transition-colors">
                   {locale === 'en' ? 'Cost Calculator' : 'Maliyet Hesaplayıcı'}

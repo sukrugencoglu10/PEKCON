@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import JsonLd from '@/components/seo/JsonLd';
 import type { Locale } from '@/lib/i18n';
 
-const FAQ_DATA: Record<Locale, { heading: string; items: { q: string; a: string }[] }> = {
+const FAQ_DATA: Record<Locale, { heading: string; items: { q: string; a: string; link?: { href: string; label: string } }[] }> = {
   tr: {
     heading: 'Sıkça Sorulan Sorular',
     items: [
@@ -53,6 +54,7 @@ const FAQ_DATA: Record<Locale, { heading: string; items: { q: string; a: string 
       {
         q: 'Do you deliver outside Türkiye?',
         a: 'Yes — we sell containers and provide logistics support to 100+ countries from Türkiye. With our global depot network, worldwide supply is available.',
+        link: { href: '/en/export', label: 'See how export orders work' },
       },
       {
         q: 'Do you offer container rental?',
@@ -100,6 +102,14 @@ export default function FAQSection({ locale = 'tr' }: { locale?: Locale }) {
               </summary>
               <div className="px-5 pb-5 pt-0 text-gray-700 leading-relaxed">
                 {item.a}
+                {item.link && (
+                  <>
+                    {' '}
+                    <Link href={item.link.href} className="text-primary-600 font-semibold underline">
+                      {item.link.label}
+                    </Link>
+                  </>
+                )}
               </div>
             </details>
           ))}
