@@ -1,4 +1,4 @@
-import { Ship, Truck, Train, Route, ClipboardCheck } from 'lucide-react';
+import { Ship, Truck, Train, Route, ClipboardCheck, Globe } from 'lucide-react';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import { getTranslations, type Locale } from '@/lib/i18n';
@@ -174,6 +174,36 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               ))}
             </div>
           </div>
+
+          {/* Export (English site only) */}
+          {locale === 'en' && (
+            <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+              <div className="flex items-start gap-6 mb-6">
+                <div className="w-20 h-20 border-2 border-primary-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Globe className="w-10 h-10 text-primary-500" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-display font-bold text-dark-900 mb-3">Export</h2>
+                  <p className="text-dark-700 text-lg mb-4">
+                    New and used containers for buyers abroad. Collect at our depots in Istanbul, Izmir or Iskenderun, or we deliver them to the port for your forwarder. Quotes in USD on request.
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                {['EXW / FCA depot pickup', 'FCA port delivery', 'Invoice, packing list and export declaration'].map((feat, i) => (
+                  <div key={i} className="flex items-start bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    <svg className="w-5 h-5 text-primary-500 mr-2 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span className="text-dark-700 font-medium">{feat}</span>
+                  </div>
+                ))}
+              </div>
+              <Link href="/en/export">
+                <Button variant="primary">See export details</Button>
+              </Link>
+            </div>
+          )}
 
           {/* Diğer Hizmetler - Kart Formatında */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
