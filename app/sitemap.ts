@@ -19,6 +19,7 @@ const enRoutes = [
   { slug: 'services',  changeFreq: 'weekly' as const, priority: 0.8 },
   { slug: 'containers',changeFreq: 'weekly' as const, priority: 0.8 },
   { slug: 'containers-for-sale', changeFreq: 'weekly' as const, priority: 0.9 },
+  { slug: 'export',    changeFreq: 'weekly' as const, priority: 0.8 },
   { slug: 'contact',   changeFreq: 'weekly' as const, priority: 0.8 },
   { slug: 'quote',     changeFreq: 'daily' as const,  priority: 0.9 },
   { slug: 'cost-calculator', changeFreq: 'monthly' as const, priority: 0.7 },

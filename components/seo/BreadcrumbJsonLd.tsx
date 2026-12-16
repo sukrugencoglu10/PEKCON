@@ -9,6 +9,7 @@ const PAGE_NAMES: Record<string, { tr: string; en: string }> = {
   'containers-for-sale': { tr: 'Containers for Sale', en: 'Containers for Sale' },
   'teklif-al': { tr: 'Teklif Al', en: 'Get a Quote' },
   'maliyet-hesaplayici': { tr: 'Maliyet Hesaplayıcı', en: 'Cost Calculator' },
+  ihracat: { tr: 'İhracat', en: 'Export' },
 };
 
 // EN sayfalarının herkese açık slug'ları (next.config.ts'teki redirect/rewrite'larla aynı).
@@ -21,6 +22,7 @@ const EN_SLUGS: Record<string, string> = {
   'satilik-konteyner': 'containers-for-sale',
   'teklif-al': 'quote',
   'maliyet-hesaplayici': 'cost-calculator',
+  ihracat: 'export',
 };
 
 export default function BreadcrumbJsonLd({
