@@ -60,6 +60,7 @@ const nextConfig: NextConfig = {
       { source: '/en/satilik-konteyner', destination: '/en/containers-for-sale', permanent: true },
       { source: '/en/kvkk-aydinlatma-metni', destination: '/en/privacy-notice', permanent: true },
       { source: '/en/cerez-politikasi', destination: '/en/cookie-policy', permanent: true },
+      { source: '/en/ihracat', destination: '/en/export', permanent: true },
       { source: '/en.html', destination: '/en', permanent: true },
 
       // Search Console (Ara 2026): ana sayfa kalıcı olarak /tr'ye gider
@@ -86,6 +87,7 @@ const nextConfig: NextConfig = {
       { source: '/en/containers-for-sale', destination: '/en/satilik-konteyner' },
       { source: '/en/privacy-notice', destination: '/en/kvkk-aydinlatma-metni' },
       { source: '/en/cookie-policy', destination: '/en/cerez-politikasi' },
+      { source: '/en/export', destination: '/en/ihracat' },
     ];
   },
 };
