@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, Phone, Mail, ChevronDown, Calculator, Layers, FileText, Ruler } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronDown, Calculator, Layers, FileText, Ruler, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getTranslations, type Locale } from "@/lib/i18n";
 import { trackLanguageSwitch } from "@/lib/gtm";
@@ -119,6 +119,11 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
       label: t.calculator?.title || 'Cost Calculator',
       icon: <Calculator size={16} aria-hidden="true" />,
     },
+    {
+      href: `/en/export`,
+      label: 'Export',
+      icon: <Globe size={16} aria-hidden="true" />,
+    },
   ] : [
     {
       href: `/${locale}/hizmetlerimiz`,
@@ -144,6 +149,7 @@ export default function Header({ locale = "tr" }: { locale?: string }) {
   const navLinks: NavLink[] = locale === 'en' ? [
     { href: `/en`, label: t.nav.home },
     { href: `/en/containers-for-sale`, label: 'For Sale' },
+    { href: `/en/export`, label: 'Export' },
     { href: `/en/services`, label: t.nav.services, dropdown: servicesDropdown },
     { href: `/en/about`, label: t.nav.about },
     { href: `/en/contact`, label: t.nav.contact },
