@@ -3,7 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { CheckCircle2, Package, Snowflake, Boxes, ShieldCheck, Clock, Globe2, FileText } from 'lucide-react';
 import { type Locale } from '@/lib/i18n';
-import type { SalesPriceBoxVariant } from '@/flags';
+import type { SalesPriceBoxVariant } from '@/lib/ab-constants';
 import JsonLd from '@/components/seo/JsonLd';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import CTASection from '@/components/home/CTASection';

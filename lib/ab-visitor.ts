@@ -1,4 +1,3 @@
-import { dedupe } from 'flags/next';
 import { AB_COOKIE_NAME, AB_HEADER_NAME } from '@/lib/ab-constants';
 
 export { AB_COOKIE_NAME, AB_HEADER_NAME, AB_STICKY_BAR_COOKIE } from '@/lib/ab-constants';
@@ -6,7 +5,7 @@ export { AB_COOKIE_NAME, AB_HEADER_NAME, AB_STICKY_BAR_COOKIE } from '@/lib/ab-c
 type CookieReader = { get(name: string): { value: string } | undefined };
 type HeaderReader = { get(name: string): string | null };
 
-const generateVisitorId = dedupe(async () => crypto.randomUUID());
+const generateVisitorId = async () => crypto.randomUUID();
 
 export async function getOrGenerateVisitorId(
   cookies: CookieReader,
