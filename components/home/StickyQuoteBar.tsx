@@ -6,7 +6,7 @@ import { X, FileText, Package, Phone } from 'lucide-react';
 import { trackStickyBarEvent } from '@/lib/gtm';
 import { readClientCookie } from '@/lib/ab-tracking';
 import { AB_STICKY_BAR_COOKIE } from '@/lib/ab-constants';
-import type { StickyBarVariant } from '@/flags';
+import type { StickyBarVariant } from '@/lib/ab-constants';
 
 const PHONE_HREF = 'tel:+902122979758';
 const WA_SVG_PATH =
